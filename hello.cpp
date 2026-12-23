@@ -1,0 +1,2 @@
+@inline
+alignas.cpp

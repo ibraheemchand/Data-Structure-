@@ -1,5 +1,6 @@
 #include <iostream>
 #include <unordered_map>
+#include <string>
 using namespace std;
 
 
@@ -16,8 +17,17 @@ int main(){
        else{
         int count = map.at(arr[i]);
         count++;
+        map.erase(arr[i]);
+        pair<int , int> pp(arr[i], count ); 
+         map.insert(pp);
        }
+
        
+    }
+    unordered_map<int , int > :: iterator it = map.begin();
+    while (it != map.end())
+    {
+       cout << "The key " << it->first << "has came "  << it->second << endl; 
     }
     
 
