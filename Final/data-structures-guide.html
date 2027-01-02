@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Structures: Concept Guide</title>
+<style>
+:root{
+  --bg:#faf9f6; --fg:#1c1c1f; --muted:#5d5d68; --line:#e3e1db; --line-strong:#a9a69e;
+  --card:#ffffff; --accent:#2c5bc9; --accent-soft:#e7edfb; --ok:#1d7f47; --ok-soft:#e3f3e9;
+  --bad:#bf3a30; --bad-soft:#fbe9e7; --warn:#9a5c00; --warn-soft:#fbf1df; --code:#f2f1ec;
+  --mono: ui-monospace, "Cascadia Code", Consolas, "SF Mono", monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141417; --fg:#e8e7e3; --muted:#a3a2ab; --line:#2c2c33; --line-strong:#6b6a72;
+    --card:#1c1c21; --accent:#7ea2ff; --accent-soft:#1f2a45; --ok:#5fcf8f; --ok-soft:#173225;
+    --bad:#ff7a6e; --bad-soft:#3a1e1c; --warn:#f0b45a; --warn-soft:#3a2c14; --code:#202026;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 var(--sans)}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1180px;margin:0 auto}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px 28px 22px;border-right:1px solid var(--line);font-size:14px}
+nav.toc .brand{font-weight:700;font-size:15px;margin-bottom:14px}
+nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:3px 8px;border-radius:6px}
+nav.toc a:hover{color:var(--fg);background:var(--accent-soft)}
+nav.toc a.sub{padding-left:22px;font-size:13px}
+main{padding:32px 44px 80px;min-width:0}
+header.hero{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:10px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:26px;margin:56px 0 6px;padding-top:12px;letter-spacing:-.01em}
+h3{font-size:19px;margin:32px 0 6px}
+h4{font-size:16px;margin:22px 0 4px}
+p{margin:8px 0 12px}
+.lead{color:var(--muted);font-size:17px;max-width:70ch}
+.src{display:inline-block;font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin:2px 0 10px}
+code{font-family:var(--mono);font-size:.9em;background:var(--code);padding:1px 5px;border-radius:4px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:13.5px;line-height:1.55;margin:12px 0 18px}
+pre code{background:none;padding:0;font-size:inherit}
+pre .c{color:var(--ok)}
+.code-title{font:600 12.5px var(--sans);color:var(--muted);margin:16px 0 -6px}
+table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-size:14.5px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+td code{white-space:nowrap}
+.box{border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--card);border-radius:8px;padding:12px 16px;margin:14px 0}
+.box.idea{border-left-color:var(--accent)}
+.box.trap{border-left-color:var(--bad);background:var(--bad-soft)}
+.box.tip{border-left-color:var(--ok);background:var(--ok-soft)}
+.box.why{border-left-color:var(--warn);background:var(--warn-soft)}
+.box b.k{display:block;margin-bottom:2px}
+.box p{margin:4px 0}
+.box ul{margin:4px 0 4px 0;padding-left:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+figure{margin:14px 0;text-align:center}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:4px}
+.panel{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:16px 18px;margin:18px 0}
+.panel h4{margin:0 0 10px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+button{font:500 14px var(--sans);border:1px solid var(--line-strong);background:var(--bg);color:var(--fg);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{filter:brightness(1.08);color:#fff}
+input[type=text],select{font:14px var(--sans);padding:6px 10px;border:1px solid var(--line-strong);border-radius:8px;background:var(--bg);color:var(--fg)}
+input[type=text]{min-width:90px}
+.log{font:13px/1.55 var(--mono);background:var(--code);border-radius:8px;padding:10px 12px;max-height:190px;overflow:auto;margin-top:10px;white-space:pre-wrap}
+.log:empty::before{content:"Steps will appear here.";color:var(--muted)}
+.stat{font-size:13.5px;color:var(--muted)}
+.viz{overflow-x:auto;min-height:60px;padding:4px 0}
+.viz svg{display:block;margin:0 auto}
+.empty{color:var(--muted);text-align:center;font-style:italic}
+/* svg tree */
+.t-edge{stroke:var(--line-strong);stroke-width:1.6}
+.t-node circle{fill:var(--card);stroke:var(--accent);stroke-width:2}
+.t-node polygon{fill:var(--accent-soft);stroke:var(--line-strong);stroke-width:1.4}
+.t-node text{fill:var(--fg);font:600 14px var(--sans);text-anchor:middle;dominant-baseline:central}
+.t-node.bad circle{stroke:var(--bad);fill:var(--bad-soft)}
+.t-node.hl circle{fill:var(--accent);}
+.t-node.hl text.key{fill:#fff}
+.t-bf{fill:var(--muted)!important;font:500 11px var(--sans)!important}
+.t-bf.badtxt{fill:var(--bad)!important;font-weight:700!important}
+.t-badge circle{fill:var(--warn);stroke:none}
+.t-badge text{fill:#fff;font:700 10.5px var(--sans);text-anchor:middle;dominant-baseline:central}
+/* linked list */
+.ll-row{display:flex;align-items:flex-end;flex-wrap:wrap;gap:4px 2px;font-family:var(--mono);font-size:14px}
+.ll-node{display:flex;flex-direction:column;align-items:center}
+.ll-tag{font:600 11.5px var(--sans);color:var(--accent);height:16px}
+.ll-box{display:flex;border:2px solid var(--accent);border-radius:6px;background:var(--card);overflow:hidden}
+.ll-box span{padding:4px 8px}
+.ll-v{font-weight:700}
+.ll-p{color:var(--muted);font-size:11px;background:var(--accent-soft);display:flex;align-items:center}
+.ll-node.hl .ll-box{background:var(--warn-soft);border-color:var(--warn)}
+.ll-arrow{color:var(--line-strong);font-size:18px;padding:0 3px 4px}
+.ll-null{color:var(--muted);padding:0 2px 6px;font-size:13px}
+/* stack & queue */
+.stack-view{display:flex;flex-direction:column-reverse;align-items:center;min-height:60px;gap:3px;border-bottom:3px solid var(--line-strong);width:150px;margin:0 auto;padding-bottom:4px}
+.stack-cell{width:110px;text-align:center;border:2px solid var(--accent);border-radius:6px;background:var(--card);font:700 14px var(--mono);padding:4px 0;position:relative}
+.stack-cell.top{background:var(--accent-soft)}
+.stack-cell.top::after{content:"← top";position:absolute;left:118px;color:var(--accent);font:600 12px var(--sans);white-space:nowrap;top:6px}
+.q-row{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
+.q-cell{width:58px;text-align:center}
+.q-idx{font-size:12px;color:var(--muted)}
+.q-val{border:2px solid var(--line-strong);border-radius:6px;height:38px;display:flex;align-items:center;justify-content:center;font:700 14px var(--mono);background:var(--card)}
+.q-val.full{border-color:var(--accent);background:var(--accent-soft)}
+.q-mark{font:700 12px var(--sans);height:18px;color:var(--accent)}
+/* graph */
+.g-edge{stroke:var(--line-strong);stroke-width:2.2}
+.g-edge.on{stroke:var(--ok);stroke-width:5}
+.g-edge.skip{stroke:var(--bad);stroke-dasharray:6 5;stroke-width:3}
+.g-w{fill:var(--muted);font:600 13px var(--sans);text-anchor:middle;dominant-baseline:central}
+.g-wbg{fill:var(--bg)}
+.g-v circle{fill:var(--card);stroke:var(--accent);stroke-width:2.4}
+.g-v.on circle{fill:var(--ok);stroke:var(--ok)}
+.g-v.on text{fill:#fff}
+.g-v.cur circle{stroke:var(--warn);stroke-width:5}
+.g-v text{fill:var(--fg);font:700 16px var(--sans);text-anchor:middle;dominant-baseline:central}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:8px 0;background:var(--card)}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:6px}
+.ans{color:var(--ok);font-weight:600}
+ol.steps li,ul.tight li{margin:3px 0}
+.kbd{font:600 12px var(--mono);border:1px solid var(--line-strong);border-radius:4px;padding:0 5px}
+hr{border:none;border-top:1px solid var(--line);margin:40px 0}
+code,pre,pre *,.log,.ll-row,.ll-row *,#trav-out,#g-result{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  nav.toc{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px;padding:14px}
+  nav.toc .brand{width:100%}
+  nav.toc a.sub{display:none}
+  main{padding:20px 16px 60px}
+  .grid2,.grid4{grid-template-columns:1fr 1fr}
+  h1{font-size:27px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">Data Structures</div>
+  <a href="#found">0. Foundations</a>
+  <a href="#ll">1. Linked lists</a>
+  <a class="sub" href="#ll-single">Singly linked</a>
+  <a class="sub" href="#ll-double">Doubly linked</a>
+  <a class="sub" href="#ll-circ">Circular</a>
+  <a class="sub" href="#ll-tricks">Classic techniques</a>
+  <a class="sub" href="#ll-play">Playground</a>
+  <a href="#stack">2. Stacks</a>
+  <a class="sub" href="#stack-apps">Applications</a>
+  <a href="#queue">3. Queues &amp; deques</a>
+  <a class="sub" href="#queue-circ">Circular array</a>
+  <a href="#tree">4. Trees</a>
+  <a class="sub" href="#tree-bin">Binary trees</a>
+  <a class="sub" href="#tree-trav">Traversals</a>
+  <a href="#bst">5. Binary search trees</a>
+  <a href="#avl">6. AVL trees</a>
+  <a class="sub" href="#avl-rot">Rotations</a>
+  <a class="sub" href="#avl-play">AVL visualizer</a>
+  <a href="#graph">7. Graphs</a>
+  <a class="sub" href="#graph-rep">Representations</a>
+  <a class="sub" href="#graph-trav">BFS &amp; DFS</a>
+  <a class="sub" href="#graph-topo">Topological sort</a>
+  <a class="sub" href="#graph-sp">Dijkstra</a>
+  <a class="sub" href="#graph-mst">MST: Prim, Kruskal</a>
+  <a class="sub" href="#graph-play">Graph lab</a>
+  <a href="#cheat">8. Cheat sheet</a>
+  <a href="#traps">9. Exam traps</a>
+  <a href="#practice">10. Practice</a>
+</nav>
+
+<main>
+<header class="hero">
+  <h1>Data Structures: the concepts</h1>
+  <p class="lead">Linked lists, stacks, queues, trees, AVL trees and graphs, with the ideas behind each one, C++ code, worked examples and four interactive labs. Built from Weiss, <i>Data Structures and Algorithm Analysis in C++</i> (ch. 3, 4, 9), and Goodrich, Tamassia &amp; Mount, <i>Data Structures and Algorithms in C++</i>, 2nd ed. (ch. 3, 5, 7, 10, 13).</p>
+</header>
+
+<!-- ============================ 0. FOUNDATIONS ============================ -->
+<section id="found">
+<h2>0. Foundations</h2>
+<span class="src">Weiss §2, §3.1 · Goodrich §4, §6</span>
+
+<h3>ADT versus data structure</h3>
+<p>An <b>abstract data type (ADT)</b> says <i>what</i> operations exist and what they mean. It says nothing about how they work. A <b>data structure</b> is a concrete way of storing the data so those operations can run.</p>
+<table>
+<tr><th>ADT (the "what")</th><th>Operations</th><th>Data structures that can implement it (the "how")</th></tr>
+<tr><td>List</td><td>insert, remove, find, get k-th</td><td>array / <code>vector</code>, singly or doubly linked list</td></tr>
+<tr><td>Stack</td><td>push, pop, top</td><td>array, linked list</td></tr>
+<tr><td>Queue</td><td>enqueue, dequeue, front</td><td>circular array, linked list with tail pointer</td></tr>
+<tr><td>Ordered set / map</td><td>insert, remove, contains, min, max, in-order listing</td><td>BST, AVL tree, red-black tree, B-tree</td></tr>
+<tr><td>Graph</td><td>add vertex/edge, neighbors, adjacent?</td><td>edge list, adjacency list, adjacency matrix</td></tr>
+</table>
+
+<div class="box idea"><b class="k">The one idea behind this whole subject</b>
+<p>Every data structure is a trade-off. Fast access by position (arrays) costs slow insertion in the middle. Fast insertion anywhere (linked lists) costs slow access by position. Fast search, insert and delete together (balanced trees) costs extra pointers and rebalancing work. When you choose a structure, you are choosing which operations get to be fast.</p></div>
+
+<h3>Big-O in one table</h3>
+<table>
+<tr><th>Growth</th><th>Name</th><th>n = 1,000</th><th>Where you see it</th></tr>
+<tr><td><code>O(1)</code></td><td>constant</td><td>1</td><td>stack push/pop, array index, insert at list head</td></tr>
+<tr><td><code>O(log n)</code></td><td>logarithmic</td><td>~10</td><td>binary search, AVL search/insert/delete</td></tr>
+<tr><td><code>O(n)</code></td><td>linear</td><td>1,000</td><td>linked list search, traversals, BFS/DFS (as V+E)</td></tr>
+<tr><td><code>O(n log n)</code></td><td>linearithmic</td><td>~10,000</td><td>merge sort, heap sort, Kruskal</td></tr>
+<tr><td><code>O(n²)</code></td><td>quadratic</td><td>1,000,000</td><td>simple sorts, adjacency matrix setup</td></tr>
+</table>
+<p>Big-O drops constants and lower terms: <code>3n² + 5n + 7</code> is <code>O(n²)</code>. Logarithms show up whenever each step <b>halves</b> the remaining problem, which is exactly what a balanced tree does at each level.</p>
+</section>
+
+<!-- ============================ 1. LINKED LISTS ============================ -->
+<section id="ll">
+<h2>1. Linked lists</h2>
+<span class="src">Weiss §3.2–3.5 · Goodrich §3.2–3.4</span>
+
+<h3>Why linked lists exist</h3>
+<p>An array keeps its elements side by side in memory. That makes <code>a[i]</code> instant, because the address is just <code>start + i × size</code>. The price: to insert or delete in the middle, every later element has to shift over, which is <code>O(n)</code>. A fixed-size array also has to be reallocated and copied when it fills up.</p>
+<p>A linked list gives up "side by side". Each element lives in its own <b>node</b>, anywhere in memory, and holds a pointer to the next node. To insert, you change a couple of pointers; nothing shifts. The price: there is no address arithmetic anymore, so reaching the k-th element means walking k links, which is <code>O(k)</code>.</p>
+
+<div class="grid2">
+<div class="box why"><b class="k">Array: good at</b><ul><li>access by index, <code>O(1)</code></li><li>cache-friendly scanning</li><li>no extra pointer memory</li></ul></div>
+<div class="box tip"><b class="k">Linked list: good at</b><ul><li>insert/delete at a known spot, <code>O(1)</code></li><li>growing one node at a time</li><li>splicing lists together</li></ul></div>
+</div>
+
+<h3 id="ll-single">Singly linked list</h3>
+<p>Each node has <code>data</code> and <code>next</code>. The list is known only through a <code>head</code> pointer to the first node. The last node's <code>next</code> is <code>nullptr</code>. Many implementations also keep a <code>tail</code> pointer so that adding at the end is <code>O(1)</code>.</p>
+
+<script type="text/x-cpp" data-title="Node and the basic operations">
+struct Node {
+    int data;
+    Node* next;
+    Node(int d) : data(d), next(nullptr) {}
+};
+
+// insert at front: O(1)
+void pushFront(Node*& head, int x) {   // Node*& : we change the caller's head
+    Node* n = new Node(x);
+    n->next = head;      // 1. new node points to the old first node
+    head = n;            // 2. head now points to the new node
+}
+
+// remove from front: O(1)
+void popFront(Node*& head) {
+    if (head == nullptr) return;   // ALWAYS check before using head->
+    Node* old = head;
+    head = head->next;
+    delete old;
+}
+
+// insert after a node p you already have: O(1)
+void insertAfter(Node* p, int x) {
+    Node* n = new Node(x);
+    n->next = p->next;   // save the rest of the list FIRST
+    p->next = n;         // then link p to the new node
+}
+
+// search: O(n)
+Node* find(Node* head, int x) {
+    for (Node* cur = head; cur != nullptr; cur = cur->next)
+        if (cur->data == x) return cur;
+    return nullptr;
+}
+</script>
+
+<div class="box trap"><b class="k">Order of pointer changes matters</b>
+<p>In <code>insertAfter</code>, if you write <code>p->next = n</code> first, you overwrite the only pointer to the rest of the list, and it is lost. Rule: <b>connect the new node to the list before you disconnect anything.</b></p></div>
+
+<p><b>Deleting a node in a singly linked list needs its predecessor.</b> To remove node <code>x</code>, you must set <code>prev->next = x->next</code>. A singly linked node doesn't know its predecessor, so you have to walk from the head to find it. That's why removing the <b>last</b> node is <code>O(n)</code> even with a tail pointer: you need the second-to-last node to become the new tail.</p>
+
+<h3 id="ll-double">Doubly linked list</h3>
+<p>Each node also stores <code>prev</code>. Now every node knows both neighbors, so you can delete any node you hold in <code>O(1)</code> and walk in both directions. The cost is one extra pointer per node and twice as many links to keep correct.</p>
+<p>Both books use <b>sentinel</b> (dummy) nodes: a <code>header</code> before the first real node and a <code>trailer</code> after the last (Weiss calls them head and tail nodes). With sentinels, every real node always has a real <code>prev</code> and <code>next</code>, so insertion and deletion need no special cases for "empty list" or "first node" or "last node".</p>
+
+<script type="text/x-cpp" data-title="Doubly linked list with sentinels (Goodrich §3.3 style)">
+struct DNode {
+    int data;
+    DNode* prev;
+    DNode* next;
+};
+// List shape:  header <-> n1 <-> n2 <-> ... <-> trailer   (header, trailer are dummies)
+
+// insert a new node before v: O(1)
+void addBefore(DNode* v, int x) {
+    DNode* u = new DNode;
+    u->data = x;
+    u->next = v;            // 1. u's links first
+    u->prev = v->prev;      // 2.
+    v->prev->next = u;      // 3. old predecessor now points to u
+    v->prev = u;            // 4. must come AFTER step 3 (step 3 reads v->prev)
+}
+
+// remove node v: O(1)
+void removeNode(DNode* v) {
+    v->prev->next = v->next;   // skip over v going forward
+    v->next->prev = v->prev;   // skip over v going backward
+    delete v;
+}
+</script>
+
+<div class="box trap"><b class="k">The "invalid doubly linked list" error</b>
+<p>Walking forward can look perfect while the <code>prev</code> links are wrong. Every time you set <code>a->next = b</code>, ask whether you also need <code>b->prev = a</code>. And check <code>b != nullptr</code> first: if <code>a</code> is the last node, there is no <code>b</code>.</p></div>
+
+<h3 id="ll-circ">Circularly linked list</h3>
+<p>The last node points back to the first instead of to <code>nullptr</code>. There is no natural "end", so Goodrich keeps a <b>cursor</b> pointer: the node after the cursor is the front, and the cursor itself is the back. Moving the cursor one step forward rotates the whole list in <code>O(1)</code>.</p>
+<ul class="tight">
+<li>Use it for round-robin scheduling: give each process a turn, advance, repeat.</li>
+<li>A queue fits perfectly: enqueue after the cursor, then advance; dequeue the node after the cursor (Goodrich §5.2.5).</li>
+<li>Traversal must stop when you return to the start node, not when you hit <code>nullptr</code>, or you loop forever.</li>
+</ul>
+
+<h3>Cost comparison</h3>
+<table>
+<tr><th>Operation</th><th>Array / vector</th><th>Singly linked (head + tail)</th><th>Doubly linked</th></tr>
+<tr><td>Access k-th element</td><td><code>O(1)</code></td><td><code>O(k)</code></td><td><code>O(k)</code></td></tr>
+<tr><td>Insert / delete at front</td><td><code>O(n)</code> (shift)</td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+<tr><td>Insert at back</td><td><code>O(1)</code> amortized</td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+<tr><td>Delete at back</td><td><code>O(1)</code></td><td><code>O(n)</code> (need predecessor)</td><td><code>O(1)</code></td></tr>
+<tr><td>Insert/delete at a node you hold</td><td><code>O(n)</code></td><td>insert after: <code>O(1)</code>; delete: <code>O(n)</code></td><td><code>O(1)</code></td></tr>
+<tr><td>Search by value</td><td><code>O(n)</code> (<code>O(log n)</code> if sorted)</td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+<tr><td>Extra memory</td><td>none (maybe unused capacity)</td><td>1 pointer per node</td><td>2 pointers per node</td></tr>
+</table>
+<p>Note: a sorted linked list does <b>not</b> allow binary search, because you can't jump to the middle in <code>O(1)</code>.</p>
+
+<h3 id="ll-tricks">Classic linked-list techniques</h3>
+<h4>Reverse a list (three pointers)</h4>
+<script type="text/x-cpp">
+Node* reverse(Node* head) {
+    Node* prev = nullptr;
+    Node* cur = head;
+    while (cur != nullptr) {
+        Node* nxt = cur->next;  // 1. save the rest
+        cur->next = prev;       // 2. flip this arrow
+        prev = cur;             // 3. step prev forward
+        cur = nxt;              // 4. step cur forward
+    }
+    return prev;                // the old last node is the new head
+}
+</script>
+<h4>Slow and fast pointers</h4>
+<p>Move <code>slow</code> one step and <code>fast</code> two steps. When <code>fast</code> reaches the end, <code>slow</code> is at the middle. If the list has a cycle, <code>fast</code> laps <code>slow</code> and they meet (Floyd's algorithm).</p>
+<script type="text/x-cpp">
+Node* middle(Node* head) {
+    Node* slow = head;
+    Node* fast = head;
+    while (fast != nullptr && fast->next != nullptr) {   // check BOTH
+        slow = slow->next;
+        fast = fast->next->next;
+    }
+    return slow;
+}
+
+bool hasCycle(Node* head) {
+    Node* slow = head;
+    Node* fast = head;
+    while (fast != nullptr && fast->next != nullptr) {
+        slow = slow->next;
+        fast = fast->next->next;
+        if (slow == fast) return true;
+    }
+    return false;
+}
+</script>
+<h4>Other patterns worth knowing</h4>
+<ul class="tight">
+<li><b>Dummy head node:</b> create a fake node before the head so "delete the first node" is no longer a special case. Return <code>dummy->next</code>.</li>
+<li><b>Two pointers k apart:</b> to find the k-th node from the end, move one pointer k steps ahead, then move both until the first hits the end.</li>
+<li><b>Rotate by k:</b> join the tail to the head to make a circle, use <code>k % length</code>, then cut the circle at the right spot.</li>
+<li><b>Merge two sorted lists:</b> repeatedly attach the smaller front node to a result list.</li>
+</ul>
+
+<div class="box trap"><b class="k">The four bugs behind most linked-list crashes</b>
+<ol class="steps">
+<li><b>Using <code>p->x</code> when <code>p</code> can be null.</b> Put the null check first: <code>if (p == nullptr || p->next == nullptr)</code>. <code>||</code> stops at the first true, so the second half never runs on null.</li>
+<li><b>Losing the rest of the list</b> by overwriting a <code>next</code> before saving it.</li>
+<li><b>Forgetting to update <code>head</code></b> (or <code>tail</code>) when the first (or last) node changes.</li>
+<li><b>The last-node case</b>: the node you are working on has <code>next == nullptr</code>, so there is no "next node" to fix up.</li>
+</ol></div>
+
+<div class="panel" id="ll-play">
+<h4>Playground: linked list</h4>
+<div class="controls">
+  <select id="ll-mode" aria-label="List type"><option value="singly">Singly linked</option><option value="doubly">Doubly linked</option></select>
+  <input type="text" id="ll-in" value="7" aria-label="Value" size="4">
+  <button data-ll="pushFront">Insert front</button>
+  <button data-ll="pushBack">Insert back</button>
+  <button data-ll="popFront">Delete front</button>
+  <button data-ll="popBack">Delete back</button>
+  <button data-ll="find">Search</button>
+  <button data-ll="reverse">Reverse</button>
+</div>
+<div class="viz" id="ll-view"></div>
+<div class="log" id="ll-log"></div>
+</div>
+</section>
+
+<!-- ============================ 2. STACKS ============================ -->
+<section id="stack">
+<h2>2. Stacks</h2>
+<span class="src">Weiss §3.6 · Goodrich §5.1</span>
+<p>A <b>stack</b> is a list where you can only add and remove at one end, the <b>top</b>. The last item pushed is the first popped: <b>LIFO</b> (last in, first out). Think of a stack of plates.</p>
+<table>
+<tr><th>Operation</th><th>Meaning</th><th>Cost</th></tr>
+<tr><td><code>push(x)</code></td><td>put x on top</td><td><code>O(1)</code></td></tr>
+<tr><td><code>pop()</code></td><td>remove the top item (error if empty)</td><td><code>O(1)</code></td></tr>
+<tr><td><code>top()</code></td><td>look at the top item without removing it</td><td><code>O(1)</code></td></tr>
+<tr><td><code>empty()</code>, <code>size()</code></td><td>query</td><td><code>O(1)</code></td></tr>
+</table>
+<p>In the STL, <code>std::stack</code>'s <code>pop()</code> returns <code>void</code>. Read the value with <code>top()</code> first, then <code>pop()</code>.</p>
+
+<h3>Two implementations</h3>
+<div class="grid2">
+<div>
+<p><b>Array-based.</b> Keep index <code>t</code> of the top element, with <code>t = -1</code> meaning empty. Push is <code>S[++t] = x</code>, pop is <code>t--</code>. Fixed capacity unless you grow it like a vector.</p>
+</div>
+<div>
+<p><b>Linked list.</b> The top of the stack is the <b>head</b> of the list. Push = insert at front, pop = remove from front. Both are <code>O(1)</code> and there's no capacity limit.</p>
+</div>
+</div>
+<script type="text/x-cpp" data-title="Array stack (Goodrich §5.1.4 style)">
+class ArrayStack {
+    int* S;
+    int capacity;
+    int t;                 // index of the top element; -1 when empty
+public:
+    ArrayStack(int cap) : S(new int[cap]), capacity(cap), t(-1) {}
+    ~ArrayStack() { delete[] S; }
+    bool empty() const { return t < 0; }
+    int size() const { return t + 1; }
+    void push(int x) {
+        if (size() == capacity) throw "stack overflow";
+        S[++t] = x;        // move up, then store
+    }
+    int top() const {
+        if (empty()) throw "stack empty";
+        return S[t];
+    }
+    void pop() {
+        if (empty()) throw "stack underflow";
+        --t;               // the old value is simply ignored
+    }
+};
+</script>
+
+<div class="grid2">
+<div class="panel">
+<h4>Playground: stack</h4>
+<div class="controls">
+<input type="text" id="st-in" value="5" size="4" aria-label="Value">
+<button data-st="push" class="primary">push</button>
+<button data-st="pop">pop</button>
+<button data-st="top">top</button>
+<button data-st="clear">clear</button>
+</div>
+<div class="stack-view" id="st-view"></div>
+<div class="log" id="st-log"></div>
+</div>
+<div>
+<div class="box idea"><b class="k">When to reach for a stack</b>
+<p>Whenever the <b>most recent</b> unfinished thing must be handled first:</p>
+<ul>
+<li>matching brackets: the latest <code>(</code> must close first</li>
+<li>function calls: the latest call returns first</li>
+<li>undo: the latest action is undone first</li>
+<li>backtracking and DFS: go back to the latest choice point</li>
+<li>reversing anything: push all, then pop all</li>
+</ul></div>
+</div>
+</div>
+
+<h3 id="stack-apps">Applications</h3>
+
+<h4>1. Balancing symbols</h4>
+<p>Read the string left to right. Push each opener. On each closer, the stack must be non-empty and the popped opener must match. At the end, the stack must be empty. That gives three ways to fail: a closer with an empty stack, a wrong type, or openers left over.</p>
+<script type="text/x-cpp">
+bool balanced(const string& s) {
+    stack<char> st;
+    for (char c : s) {
+        if (c == '(' || c == '[' || c == '{') {
+            st.push(c);
+        } else if (c == ')' || c == ']' || c == '}') {
+            if (st.empty()) return false;                 // closer, nothing open
+            char o = st.top(); st.pop();
+            if ((c == ')' && o != '(') ||
+                (c == ']' && o != '[') ||
+                (c == '}' && o != '{')) return false;     // wrong type
+        }
+    }
+    return st.empty();                                    // leftover openers?
+}
+</script>
+
+<h4>2. Evaluating postfix expressions</h4>
+<p>In <b>postfix</b> (reverse Polish) notation, the operator comes after its operands: <code>a b +</code> means <code>a + b</code>. No parentheses or precedence rules are needed. Algorithm: push each number; on an operator, pop two, apply, push the result.</p>
+<p>Weiss's example: <code>6 5 2 3 + 8 * + 3 + *</code></p>
+<table>
+<tr><th>Read</th><th>Action</th><th>Stack (bottom → top)</th></tr>
+<tr><td>6 5 2 3</td><td>push each</td><td>6 5 2 3</td></tr>
+<tr><td>+</td><td>pop 3, 2 → push 2+3</td><td>6 5 5</td></tr>
+<tr><td>8</td><td>push</td><td>6 5 5 8</td></tr>
+<tr><td>*</td><td>pop 8, 5 → push 5·8</td><td>6 5 40</td></tr>
+<tr><td>+</td><td>pop 40, 5 → push 45</td><td>6 45</td></tr>
+<tr><td>3 +</td><td>push 3, then 45+3</td><td>6 48</td></tr>
+<tr><td>*</td><td>6·48</td><td><b>288</b></td></tr>
+</table>
+<div class="box trap"><b class="k">Operand order</b><p>The <b>first</b> value popped is the <b>right</b> operand. For <code>8 2 -</code>: pop 2 (b), pop 8 (a), compute <code>a - b = 6</code>, not <code>-6</code>. This matters for <code>-</code> and <code>/</code>.</p></div>
+
+<h4>3. Infix to postfix conversion</h4>
+<p>The stack holds <b>operators</b> that are waiting for their right operand.</p>
+<ol class="steps">
+<li><b>Operand:</b> write it straight to the output.</li>
+<li><b><code>(</code>:</b> push it.</li>
+<li><b><code>)</code>:</b> pop to the output until you reach <code>(</code>; discard both parentheses.</li>
+<li><b>Operator:</b> pop to the output every operator on the stack with <b>greater or equal</b> precedence (stop at a <code>(</code>), then push this operator.</li>
+<li><b>End of input:</b> pop everything to the output.</li>
+</ol>
+<p>Weiss: <code>a + b * c + ( d * e + f ) * g</code> → <code>a b c * + d e * f + g * +</code></p>
+<table>
+<tr><th>Read</th><th>Output so far</th><th>Stack</th><th>Why</th></tr>
+<tr><td>a</td><td>a</td><td></td><td>operand</td></tr>
+<tr><td>+</td><td>a</td><td>+</td><td>stack empty, push</td></tr>
+<tr><td>b</td><td>a b</td><td>+</td><td></td></tr>
+<tr><td>*</td><td>a b</td><td>+ *</td><td><code>*</code> beats <code>+</code>, so nothing pops</td></tr>
+<tr><td>c</td><td>a b c</td><td>+ *</td><td></td></tr>
+<tr><td>+</td><td>a b c * +</td><td>+</td><td>pop <code>*</code> and <code>+</code> (both ≥), push new <code>+</code></td></tr>
+<tr><td>(</td><td>a b c * +</td><td>+ (</td><td></td></tr>
+<tr><td>d * e</td><td>… d e</td><td>+ ( *</td><td><code>(</code> blocks popping</td></tr>
+<tr><td>+</td><td>… d e *</td><td>+ ( +</td><td>pop <code>*</code>, stop at <code>(</code></td></tr>
+<tr><td>f</td><td>… d e * f</td><td>+ ( +</td><td></td></tr>
+<tr><td>)</td><td>… d e * f +</td><td>+</td><td>pop until <code>(</code></td></tr>
+<tr><td>* g</td><td>… f + g</td><td>+ *</td><td></td></tr>
+<tr><td>end</td><td>a b c * + d e * f + g * +</td><td></td><td>flush</td></tr>
+</table>
+
+<h4>4. Function calls (the call stack)</h4>
+<p>When a function is called, the computer pushes an <b>activation record</b> (stack frame) holding its parameters, local variables and return address. When it returns, the frame is popped and execution continues where it left off. Recursion is just many frames of the same function stacked up. If the recursion never reaches its base case, the stack runs out of memory: a <b>stack overflow</b>. Weiss notes that any recursive algorithm can be rewritten with an explicit stack, and tail recursion can be replaced with a loop.</p>
+</section>
+
+<!-- ============================ 3. QUEUES ============================ -->
+<section id="queue">
+<h2>3. Queues and deques</h2>
+<span class="src">Weiss §3.7 · Goodrich §5.2–5.3</span>
+<p>A <b>queue</b> inserts at the <b>back</b> and removes from the <b>front</b>: <b>FIFO</b> (first in, first out), like a line at a ticket counter.</p>
+<table>
+<tr><th>Operation</th><th>Meaning</th><th>Cost</th></tr>
+<tr><td><code>enqueue(x)</code> / <code>push</code></td><td>add x at the back</td><td><code>O(1)</code></td></tr>
+<tr><td><code>dequeue()</code> / <code>pop</code></td><td>remove the front item</td><td><code>O(1)</code></td></tr>
+<tr><td><code>front()</code></td><td>look at the front item</td><td><code>O(1)</code></td></tr>
+<tr><td><code>empty()</code>, <code>size()</code></td><td>query</td><td><code>O(1)</code></td></tr>
+</table>
+
+<h3 id="queue-circ">The circular array</h3>
+<p>The naive array queue removes from index 0 and shifts everything left, which is <code>O(n)</code> per dequeue. The fix is to let <code>front</code> move instead. But then the used block drifts to the right and hits the end of the array while the start sits empty. The solution is to <b>wrap around</b>: treat the array as a circle using <code>% N</code>.</p>
+<ul class="tight">
+<li>Enqueue: <code>back = (back + 1) % N; Q[back] = x; size++;</code></li>
+<li>Dequeue: <code>front = (front + 1) % N; size--;</code></li>
+</ul>
+<div class="box trap"><b class="k">Full or empty?</b><p>With only <code>front</code> and <code>back</code>, a full queue and an empty queue can look the same. Either keep a <code>size</code> counter (Weiss and Goodrich both do), or leave one slot always unused, so "full" means <code>(back + 2) % N == front</code>.</p></div>
+
+<script type="text/x-cpp" data-title="Circular array queue">
+class ArrayQueue {
+    int* Q;
+    int N;              // capacity
+    int f, r, n;        // front index, rear (back) index, number of items
+public:
+    ArrayQueue(int cap) : Q(new int[cap]), N(cap), f(0), r(cap - 1), n(0) {}
+    ~ArrayQueue() { delete[] Q; }
+    bool empty() const { return n == 0; }
+    int size() const { return n; }
+    void enqueue(int x) {
+        if (n == N) throw "queue full";
+        r = (r + 1) % N;      // wrap around
+        Q[r] = x;
+        n++;
+    }
+    int front() const {
+        if (empty()) throw "queue empty";
+        return Q[f];
+    }
+    void dequeue() {
+        if (empty()) throw "queue empty";
+        f = (f + 1) % N;      // wrap around
+        n--;
+    }
+};
+</script>
+
+<div class="panel">
+<h4>Playground: circular queue (capacity 8)</h4>
+<div class="controls">
+<input type="text" id="q-in" value="10" size="4" aria-label="Value">
+<button data-q="enq" class="primary">enqueue</button>
+<button data-q="deq">dequeue</button>
+<button data-q="clear">clear</button>
+<span class="stat" id="q-stat"></span>
+</div>
+<div class="q-row" id="q-view"></div>
+<p class="stat" style="text-align:center;margin-top:8px">Enqueue a few, dequeue a few, then enqueue again and watch <b>R</b> wrap past index 7 back to 0.</p>
+<div class="log" id="q-log"></div>
+</div>
+
+<h3>Linked-list queue</h3>
+<p>Enqueue at the <b>tail</b>, dequeue at the <b>head</b>. Not the other way round: in a singly linked list, removing the tail is <code>O(n)</code>, but removing the head is <code>O(1)</code>.</p>
+<script type="text/x-cpp">
+struct LinkedQueue {
+    Node* head = nullptr;   // dequeue here
+    Node* tail = nullptr;   // enqueue here
+    void enqueue(int x) {
+        Node* n = new Node(x);
+        if (tail == nullptr) head = tail = n;   // queue was empty
+        else { tail->next = n; tail = n; }
+    }
+    void dequeue() {
+        if (head == nullptr) return;
+        Node* old = head;
+        head = head->next;
+        if (head == nullptr) tail = nullptr;    // became empty: fix tail too!
+        delete old;
+    }
+};
+</script>
+
+<h3>Deque (double-ended queue)</h3>
+<p>A <b>deque</b> ("deck") supports insert and remove at <b>both</b> ends in <code>O(1)</code>: <code>push_front</code>, <code>push_back</code>, <code>pop_front</code>, <code>pop_back</code>. Implement it with a doubly linked list with sentinels (Goodrich §5.3.3) or a circular array. A deque can act as a stack (use one end) or a queue (push one end, pop the other). Goodrich calls stack and queue built on a deque an example of the <b>adapter pattern</b>; that's exactly how <code>std::stack</code> and <code>std::queue</code> are built on <code>std::deque</code> by default.</p>
+
+<h3>Where queues appear</h3>
+<ul class="tight">
+<li><b>BFS</b> in trees (level-order) and graphs: process nodes in the order discovered.</li>
+<li>Print jobs, CPU scheduling, network packet buffers: first come, first served.</li>
+<li>Simulations of waiting lines (Weiss §3.7.3, and §6.4.2 with priority queues).</li>
+</ul>
+<div class="box idea"><b class="k">Queue versus priority queue</b><p>A normal queue serves by arrival time. A <b>priority queue</b> always serves the smallest (or largest) key, whenever it arrived. It is usually built with a binary <b>heap</b>, where insert and deleteMin are <code>O(log n)</code>. Dijkstra and Prim use one.</p></div>
+</section>
+
+<!-- ============================ 4. TREES ============================ -->
+<section id="tree">
+<h2>4. Trees</h2>
+<span class="src">Weiss §4.1–4.2, §4.6 · Goodrich §7.1–7.3</span>
+<p>A <b>tree</b> is a set of nodes where one node is the <b>root</b> and every other node has exactly one <b>parent</b>. It models hierarchy: folders, organization charts, expressions, decisions. Recursively: a tree is either empty, or a root together with zero or more subtrees, each of which is a tree.</p>
+
+<h3>Vocabulary you must know</h3>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>root</td><td>the only node with no parent</td></tr>
+<tr><td>parent, child, sibling</td><td>u is v's parent if there is an edge u→v; siblings share a parent</td></tr>
+<tr><td>leaf (external node)</td><td>a node with no children</td></tr>
+<tr><td>internal node</td><td>a node with at least one child</td></tr>
+<tr><td>ancestor / descendant</td><td>u is an ancestor of v if u is on the path from the root to v</td></tr>
+<tr><td>path, length</td><td>a sequence of nodes linked by edges; length = number of edges</td></tr>
+<tr><td><b>depth</b> of a node</td><td>number of edges from the <b>root down to it</b>; the root has depth 0</td></tr>
+<tr><td><b>height</b> of a node</td><td>number of edges on the longest path from it <b>down to a leaf</b>; a leaf has height 0</td></tr>
+<tr><td>height of the tree</td><td>height of the root = maximum depth of any node. Weiss defines an empty tree's height as −1</td></tr>
+<tr><td>level d</td><td>all nodes at depth d</td></tr>
+<tr><td>degree</td><td>number of children of a node</td></tr>
+<tr><td>subtree</td><td>a node together with all its descendants</td></tr>
+</table>
+<div class="box why"><b class="k">Two facts that solve many questions</b>
+<ul><li>A tree with <b>n nodes has n − 1 edges</b>: every node except the root has exactly one edge to its parent.</li>
+<li>Depth is measured from the top, height from the bottom. Some courses count height in <i>nodes</i> rather than <i>edges</i> (a leaf has height 1). Check which one your course uses.</li></ul></div>
+
+<h3>Storing general trees</h3>
+<p>A node can have any number of children, so a fixed number of child pointers doesn't work. Weiss's solution, <b>first-child / next-sibling</b>: each node has a pointer to its first child and a pointer to its next sibling. This turns any tree into a binary-shaped structure (Goodrich §7.3.8 shows the same idea). Goodrich's alternative stores a list of child pointers in each node.</p>
+
+<h3 id="tree-bin">Binary trees</h3>
+<p>Every node has at most two children, called <b>left</b> and <b>right</b>. Order matters: a node with only a left child is a different tree from one with only a right child.</p>
+<div class="grid4" id="bt-types"></div>
+<table>
+<tr><th>Type</th><th>Definition</th></tr>
+<tr><td><b>Full / proper</b></td><td>every node has 0 or 2 children (never exactly 1)</td></tr>
+<tr><td><b>Complete</b></td><td>every level is full except possibly the last, which is filled from the <b>left</b>. Heaps use this shape so they fit in an array</td></tr>
+<tr><td><b>Perfect</b></td><td>all internal nodes have 2 children and all leaves are at the same depth; has exactly 2<sup>h+1</sup> − 1 nodes</td></tr>
+<tr><td><b>Degenerate</b></td><td>every node has at most one child: really a linked list, height n − 1</td></tr>
+</table>
+
+<h4>Properties of binary trees (height h, n nodes)</h4>
+<ul class="tight">
+<li>Level d holds at most <b>2<sup>d</sup></b> nodes.</li>
+<li><b>n ≤ 2<sup>h+1</sup> − 1</b>, so <b>h ≥ log₂(n + 1) − 1</b>. A binary tree with n nodes has height at least about log n. That's the best any tree-based search can do.</li>
+<li><b>h ≤ n − 1</b> (the degenerate chain).</li>
+<li>In a <b>proper</b> binary tree: <b>leaves = internal nodes + 1</b> (Goodrich Prop. 7.10).</li>
+<li>A binary tree with n nodes has <b>n + 1 null child pointers</b>.</li>
+</ul>
+
+<h4>Array (vector) representation</h4>
+<p>Number the nodes level by level. With a 1-based array (Goodrich): root at 1, children of <code>i</code> at <code>2i</code> and <code>2i+1</code>, parent at <code>i/2</code>. With 0-based: children at <code>2i+1</code> and <code>2i+2</code>, parent at <code>(i−1)/2</code>. No pointers needed, but a sparse tree wastes huge space, so it's used mainly for <b>complete</b> trees such as heaps.</p>
+
+<h3 id="tree-trav">Traversals</h3>
+<p>A traversal visits every node exactly once, so every traversal is <code>O(n)</code>. The three recursive orders differ only in <b>when the root is visited</b> relative to its subtrees.</p>
+<div class="panel">
+<h4>Try the traversals</h4>
+<div class="controls">
+<button data-trav="pre" class="primary">Preorder</button>
+<button data-trav="in">Inorder</button>
+<button data-trav="post">Postorder</button>
+<button data-trav="level">Level-order</button>
+</div>
+<div class="viz" id="trav-view"></div>
+<p id="trav-out" style="text-align:center;font:600 16px var(--mono)"></p>
+<p id="trav-why" class="stat" style="text-align:center"></p>
+</div>
+<table>
+<tr><th>Order</th><th>Rule</th><th>Typical use</th></tr>
+<tr><td><b>Preorder</b></td><td>root, left, right</td><td>copy a tree; print a folder outline; prefix expression</td></tr>
+<tr><td><b>Inorder</b></td><td>left, root, right</td><td>a BST prints in <b>sorted order</b>; infix expression</td></tr>
+<tr><td><b>Postorder</b></td><td>left, right, root</td><td>delete a tree (children first); compute sizes and heights; evaluate an expression; postfix</td></tr>
+<tr><td><b>Level-order</b></td><td>level by level, left to right, using a <b>queue</b></td><td>BFS; print by levels; shortest path in an unweighted tree</td></tr>
+</table>
+<script type="text/x-cpp" data-title="All four traversals, plus height and size">
+struct TNode { int key; TNode* left; TNode* right; };
+
+void preorder(TNode* t) {           // root, left, right
+    if (t == nullptr) return;
+    visit(t);
+    preorder(t->left);
+    preorder(t->right);
+}
+void inorder(TNode* t) {            // left, root, right
+    if (t == nullptr) return;
+    inorder(t->left);
+    visit(t);
+    inorder(t->right);
+}
+void postorder(TNode* t) {          // left, right, root
+    if (t == nullptr) return;
+    postorder(t->left);
+    postorder(t->right);
+    visit(t);
+}
+void levelorder(TNode* root) {      // uses a QUEUE, not recursion
+    if (root == nullptr) return;
+    queue<TNode*> q;
+    q.push(root);
+    while (!q.empty()) {
+        TNode* t = q.front(); q.pop();
+        visit(t);
+        if (t->left)  q.push(t->left);
+        if (t->right) q.push(t->right);
+    }
+}
+int height(TNode* t) {              // a postorder computation
+    if (t == nullptr) return -1;    // empty tree has height -1
+    return 1 + max(height(t->left), height(t->right));
+}
+int countNodes(TNode* t) {
+    if (t == nullptr) return 0;
+    return 1 + countNodes(t->left) + countNodes(t->right);
+}
+</script>
+<div class="box idea"><b class="k">Facts examiners love</b>
+<ul>
+<li>Preorder always <b>starts</b> with the root. Postorder always <b>ends</b> with the root.</li>
+<li>Inorder ends at the <b>rightmost</b> node (keep going right). Level-order ends at the last node of the deepest level. These can differ.</li>
+<li>Preorder + inorder (or postorder + inorder) together determine a binary tree uniquely. Preorder + postorder alone does not.</li>
+<li>To rebuild: the first preorder item (or last postorder item) is the root. Find it in the inorder list. Everything to its left is the left subtree, everything to its right is the right subtree. Repeat.</li>
+</ul></div>
+
+<h3>Expression trees</h3>
+<p>Leaves are operands, internal nodes are operators (Weiss §4.2.2). The three traversals produce the three notations.</p>
+<div class="grid2">
+<figure id="fig-expr"></figure>
+<div>
+<ul class="tight">
+<li>Inorder (add parentheses): <code>(a + b) * (c - d)</code></li>
+<li>Preorder: <code>* + a b - c d</code> (prefix)</li>
+<li>Postorder: <code>a b + c d - *</code> (postfix)</li>
+</ul>
+<p><b>Build one from postfix with a stack:</b> for an operand, push a one-node tree. For an operator, pop two trees (the first pop is the <b>right</b> child), make them children of a new operator node, and push it.</p>
+</div>
+</div>
+</section>
+
+<!-- ============================ 5. BST ============================ -->
+<section id="bst">
+<h2>5. Binary search trees</h2>
+<span class="src">Weiss §4.3 · Goodrich §10.1</span>
+<p>A <b>binary search tree</b> is a binary tree with the <b>search property</b>: for every node X, <b>all</b> keys in X's left subtree are smaller than X, and <b>all</b> keys in its right subtree are larger. At each node, one comparison discards a whole subtree, just like binary search discards half an array.</p>
+<div class="grid2">
+<figure id="fig-bst"></figure>
+<div class="box trap"><b class="k">"All", not just the children</b><p>Checking only <code>left->key &lt; node->key &lt; right->key</code> at each node is not enough. Put 9 as the right child of 6 in this tree: the 6–9 pair looks fine, but 9 is in 8's <b>left</b> subtree, so the tree is no longer a BST.</p></div>
+</div>
+
+<h3>Operations</h3>
+<ul class="tight">
+<li><b>contains(x):</b> start at the root; go left if x is smaller, right if larger; stop when found or at <code>nullptr</code>.</li>
+<li><b>findMin / findMax:</b> keep going left (min) or right (max) until you can't.</li>
+<li><b>insert(x):</b> search for x; where the search falls off the tree, attach a new leaf. Duplicates: ignore them, or keep a count.</li>
+<li><b>Inorder traversal gives the keys in sorted order.</b> This is a quick way to sort or to check a tree.</li>
+</ul>
+
+<h3>Deletion: three cases</h3>
+<table>
+<tr><th>Node to delete has…</th><th>What to do</th></tr>
+<tr><td>0 children (leaf)</td><td>just remove it (set the parent's pointer to null)</td></tr>
+<tr><td>1 child</td><td>let its parent point directly to that child (bypass the node)</td></tr>
+<tr><td>2 children</td><td>replace its key with the <b>inorder successor</b> (smallest key in the right subtree) or the <b>inorder predecessor</b> (largest key in the left subtree), then delete that node. That node has at most one child, so this becomes case 1 or 2.</td></tr>
+</table>
+<p>Why the successor works: it is larger than everything on the left and smaller than everything else on the right, so it can sit in the deleted node's place without breaking the search property. Weiss uses the smallest key in the right subtree.</p>
+
+<script type="text/x-cpp" data-title="BST operations (Weiss §4.3 style)">
+bool contains(TNode* t, int x) {         // iterative: no stack frames
+    while (t != nullptr) {
+        if (x < t->key)      t = t->left;
+        else if (x > t->key) t = t->right;
+        else                 return true;
+    }
+    return false;
+}
+
+TNode* findMin(TNode* t) {
+    if (t == nullptr) return nullptr;
+    while (t->left != nullptr) t = t->left;
+    return t;
+}
+
+void insert(TNode*& t, int x) {          // reference: we may replace the pointer
+    if (t == nullptr)       t = new TNode{x, nullptr, nullptr};
+    else if (x < t->key)    insert(t->left, x);
+    else if (x > t->key)    insert(t->right, x);
+    // else: duplicate, do nothing
+}
+
+void remove(TNode*& t, int x) {
+    if (t == nullptr) return;                          // not found
+    if (x < t->key)      remove(t->left, x);
+    else if (x > t->key) remove(t->right, x);
+    else if (t->left != nullptr && t->right != nullptr) {   // two children
+        t->key = findMin(t->right)->key;               // copy the successor up
+        remove(t->right, t->key);                      // then delete the successor
+    } else {                                           // zero or one child
+        TNode* old = t;
+        t = (t->left != nullptr) ? t->left : t->right;
+        delete old;
+    }
+}
+</script>
+
+<h3>How fast is a BST?</h3>
+<p>Every operation walks one root-to-leaf path, so it costs <b><code>O(h)</code></b>, where h is the height.</p>
+<ul class="tight">
+<li><b>Random insertion order:</b> the average depth is about <b>1.39 log₂ n</b>, so operations take <code>O(log n)</code> on average (Weiss §4.3.6).</li>
+<li><b>Sorted insertion order</b> (1, 2, 3, …): every new key goes to the right, the tree becomes a chain with h = n − 1, and every operation is <code>O(n)</code>. The BST has turned into a linked list.</li>
+</ul>
+<div class="box why"><b class="k">This is the problem AVL trees solve</b><p>Real data is often sorted or nearly sorted. A plain BST has no defense against that. A <b>balanced</b> search tree changes its own shape after updates so the height stays <code>O(log n)</code> no matter what order keys arrive in.</p></div>
+</section>
+
+<!-- ============================ 6. AVL ============================ -->
+<section id="avl">
+<h2>6. AVL trees</h2>
+<span class="src">Weiss §4.4 · Goodrich §10.2</span>
+<p>An <b>AVL tree</b> (Adelson-Velskii and Landis, 1962) is a BST with one extra rule, the <b>balance condition</b>:</p>
+<div class="box idea"><b class="k">AVL property</b><p>For <b>every</b> node, the heights of its left and right subtrees differ by <b>at most 1</b>. The height of an empty subtree is −1.</p>
+<p><b>Balance factor</b> = height(left) − height(right). In an AVL tree, every node's balance factor is −1, 0 or +1.</p></div>
+
+<h3>Why not a stricter rule?</h3>
+<p>Weiss walks through the options. "The root's two subtrees have equal height" is too weak: both subtrees can still be long chains. "Every node's two subtrees have equal height" is too strong: only perfect trees with 2<sup>k</sup> − 1 nodes would qualify, so you couldn't store 6 keys. "Differ by at most 1" is the sweet spot: loose enough to allow any n, strict enough to force <code>O(log n)</code> height.</p>
+
+<div class="grid2">
+<figure id="fig-avl-yes"><figcaption>AVL: every balance factor is −1, 0 or +1</figcaption></figure>
+<figure id="fig-avl-no"><figcaption>Not AVL: at 7, left height 2, right height 0</figcaption></figure>
+</div>
+
+<h3>Why the height is O(log n)</h3>
+<p>Ask the reverse question: what is the <b>fewest</b> nodes an AVL tree of height h can have? Call it S(h). The sparsest such tree has a root, one subtree of height h − 1, and the other as short as allowed, h − 2. Both subtrees are as sparse as possible too:</p>
+<p style="text-align:center"><b>S(h) = S(h − 1) + S(h − 2) + 1</b>, with S(0) = 1, S(1) = 2.</p>
+<table>
+<tr><th>h</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+<tr><th>S(h)</th><td>1</td><td>2</td><td>4</td><td>7</td><td>12</td><td>20</td><td>33</td><td>54</td><td>88</td><td>143</td></tr>
+</table>
+<p>This is the Fibonacci recurrence plus one, so S(h) grows exponentially in h. Turned around, h grows only logarithmically in n. Weiss gives the bound: height ≤ about <b>1.44 log₂(n + 2) − 1.328</b>; in practice it's only slightly more than log₂ n. Goodrich proves the same thing as Proposition 10.2: the height of an AVL tree with n entries is <code>O(log n)</code>.</p>
+<p>So search, findMin and findMax are <code>O(log n)</code> with no changes from the BST code. Only insert and delete need extra work, because they can break the balance.</p>
+
+<h3>Insertion</h3>
+<ol class="steps">
+<li>Insert the key exactly as in a BST.</li>
+<li>Walk back up the path from the new leaf to the root, updating each node's height. Only nodes on this path can change, because only their subtrees changed.</li>
+<li>At the <b>first</b> (deepest) node whose balance factor becomes +2 or −2, call it α, do a rotation.</li>
+<li>Stop. After an insertion, <b>one rotation (single or double) fixes the whole tree</b>: it restores α's subtree to the height it had before the insert, so no ancestor sees any change.</li>
+</ol>
+
+<h4>The four cases</h4>
+<p>α is unbalanced, so the new key landed in one of four places:</p>
+<table>
+<tr><th>Case</th><th>New key went into…</th><th>Balance factors</th><th>Fix</th></tr>
+<tr><td><b>LL</b> (case 1)</td><td>left subtree of α's <b>left</b> child</td><td>α = +2, child = +1</td><td>single <b>right</b> rotation at α</td></tr>
+<tr><td><b>RR</b> (case 4)</td><td>right subtree of α's <b>right</b> child</td><td>α = −2, child = −1</td><td>single <b>left</b> rotation at α</td></tr>
+<tr><td><b>LR</b> (case 2)</td><td><b>right</b> subtree of α's <b>left</b> child</td><td>α = +2, child = −1</td><td>double: left-rotate the child, then right-rotate α</td></tr>
+<tr><td><b>RL</b> (case 3)</td><td><b>left</b> subtree of α's <b>right</b> child</td><td>α = −2, child = +1</td><td>double: right-rotate the child, then left-rotate α</td></tr>
+</table>
+<p>LL and RR are the <b>outside</b> cases (the path goes the same direction twice): one rotation. LR and RL are the <b>inside</b> cases (the path zig-zags): two rotations. Memory trick: if the <b>signs</b> of α's and the child's balance factors <b>match</b>, single rotation; if they <b>differ</b>, double.</p>
+
+<h3 id="avl-rot">Rotations, up close</h3>
+<p>A rotation re-hangs three or so nodes and moves one subtree across. It changes the shape and heights but <b>keeps the inorder order</b>, so the result is still a valid BST. It changes a constant number of pointers, so it costs <code>O(1)</code>.</p>
+<div class="grid2">
+<figure id="fig-rot1a"><figcaption>LL case, before: X grew, k2 is unbalanced</figcaption></figure>
+<figure id="fig-rot1b"><figcaption>After a single right rotation: k1 is the new root of this subtree</figcaption></figure>
+</div>
+<p>Inorder is <b>X k1 Y k2 Z</b> both before and after. k1 moves up, k2 moves down to be k1's right child, and Y, which was between k1 and k2, moves from k1's right to k2's left. X rises one level and Z drops one, which exactly cancels the imbalance.</p>
+<div class="grid2">
+<figure id="fig-rot2a"><figcaption>LR case, before: the new key is under k2</figcaption></figure>
+<figure id="fig-rot2b"><figcaption>After the double rotation: k2 rises two levels to the top</figcaption></figure>
+</div>
+<p>Why one rotation can't fix LR: a single right rotation at k3 would just move the tall middle subtree from one side to the other. The fix is to make the <b>middle</b> key k2 the new root, with k1 and k3 as its children. Inorder <b>A k1 B k2 C k3 D</b> is preserved.</p>
+<div class="box tip"><b class="k">Goodrich's view: trinode restructuring</b>
+<p>Let <b>z</b> be the first unbalanced node, <b>y</b> its taller child, and <b>x</b> y's taller child. Rename x, y, z as <b>a, b, c</b> in <b>inorder</b> (sorted) order. Make <b>b</b> the root of the subtree, with a as its left child and c as its right child, and hang the four remaining subtrees T0..T3 under a and c in order. This single recipe covers all four cases: when b = y, it's a single rotation; when b = x, it's a double rotation.</p></div>
+
+<script type="text/x-cpp" data-title="AVL insertion (Weiss §4.4 style)">
+struct AvlNode {
+    int key;
+    AvlNode* left;
+    AvlNode* right;
+    int height;
+};
+int height(AvlNode* t) { return t == nullptr ? -1 : t->height; }
+
+// LL case: "rotate with left child" = a right rotation
+void rotateWithLeftChild(AvlNode*& k2) {
+    AvlNode* k1 = k2->left;
+    k2->left = k1->right;          // subtree Y moves across
+    k1->right = k2;
+    k2->height = max(height(k2->left), height(k2->right)) + 1;
+    k1->height = max(height(k1->left), k2->height) + 1;
+    k2 = k1;                       // k1 is the new subtree root
+}
+// RR case: mirror image = a left rotation
+void rotateWithRightChild(AvlNode*& k1) {
+    AvlNode* k2 = k1->right;
+    k1->right = k2->left;
+    k2->left = k1;
+    k1->height = max(height(k1->left), height(k1->right)) + 1;
+    k2->height = max(height(k2->right), k1->height) + 1;
+    k1 = k2;
+}
+// LR case
+void doubleWithLeftChild(AvlNode*& k3) {
+    rotateWithRightChild(k3->left);    // first make it an LL case
+    rotateWithLeftChild(k3);           // then fix it
+}
+// RL case
+void doubleWithRightChild(AvlNode*& k1) {
+    rotateWithLeftChild(k1->right);
+    rotateWithRightChild(k1);
+}
+
+void balance(AvlNode*& t) {
+    if (t == nullptr) return;
+    if (height(t->left) - height(t->right) > 1) {
+        if (height(t->left->left) >= height(t->left->right))
+            rotateWithLeftChild(t);        // LL
+        else
+            doubleWithLeftChild(t);        // LR
+    } else if (height(t->right) - height(t->left) > 1) {
+        if (height(t->right->right) >= height(t->right->left))
+            rotateWithRightChild(t);       // RR
+        else
+            doubleWithRightChild(t);       // RL
+    }
+    t->height = max(height(t->left), height(t->right)) + 1;
+}
+
+void insert(AvlNode*& t, int x) {
+    if (t == nullptr)    t = new AvlNode{x, nullptr, nullptr, 0};
+    else if (x < t->key) insert(t->left, x);
+    else if (x > t->key) insert(t->right, x);
+    balance(t);                            // runs on every node on the way back up
+}
+</script>
+
+<h3>Deletion</h3>
+<p>Delete as in a BST, then walk up to the root, calling <code>balance</code> at each node, exactly like insertion. The difference: after a deletion, a rotation can make the subtree <b>shorter</b> than it was, so an ancestor may now be unbalanced too. A deletion can need rotations at <b>several</b> levels, up to <code>O(log n)</code> of them. That's still <code>O(log n)</code> total. When the taller child's balance factor is 0 (this only happens on deletion), use a single rotation; that's why the code above uses <code>&gt;=</code>.</p>
+
+<h3>Worked example (Weiss)</h3>
+<p>Insert <code>3 2 1 4 5 6 7</code> into an empty AVL tree:</p>
+<ol class="steps">
+<li><b>3, 2, 1:</b> 1 goes left of 2, which is left of 3. Node 3 has bf +2 and 2 has +1: <b>LL</b>. Right-rotate at 3 → root 2, children 1 and 3.</li>
+<li><b>4:</b> right of 3. Fine: 3 has bf −1, root 2 has −1.</li>
+<li><b>5:</b> right of 4. Node 3 has bf −2: <b>RR</b>. Left-rotate at 3 → 4 with children 3 and 5.</li>
+<li><b>6:</b> right of 5. Root 2 now has bf −2 (left height 0, right height 2): <b>RR</b> at the root. Left-rotate at 2 → root 4; 2 gets children 1 and 3; 5 keeps 6.</li>
+<li><b>7:</b> right of 6. Node 5 has bf −2: <b>RR</b>. Left-rotate at 5 → 6 with children 5 and 7. The result is the perfect tree 4 / 2, 6 / 1, 3, 5, 7.</li>
+</ol>
+<p>Then continue with <code>16 15 14 13 12 11 10 8 9</code>: inserting 15 is the first <b>RL</b> case (at 7). Use the visualizer below and click <b>Insert next</b> to watch every rotation.</p>
+
+<div class="panel" id="avl-play">
+<h4>AVL / BST visualizer</h4>
+<div class="controls">
+<select id="avl-mode" aria-label="Tree type"><option value="avl">AVL tree (self-balancing)</option><option value="bst">Plain BST (no balancing)</option></select>
+<input type="text" id="avl-in" value="3 2 1 4 5 6 7 16 15 14 13 12 11 10 8 9" style="flex:1;min-width:200px" aria-label="Keys">
+</div>
+<div class="controls">
+<button id="avl-next" class="primary">Insert next</button>
+<button id="avl-all">Insert all</button>
+<button id="avl-del">Delete these</button>
+<button id="avl-clear">Clear tree</button>
+<button id="avl-p1">Preset: Weiss example</button>
+<button id="avl-p2">Preset: sorted 1–10</button>
+<button id="avl-p3">Preset: LR and RL cases</button>
+</div>
+<p class="stat" id="avl-stat"></p>
+<div class="viz" id="avl-view"></div>
+<p class="stat">Small number under each node = balance factor (left height − right height). Red = unbalanced (|bf| &gt; 1); this only stays on screen in plain BST mode. Switch to <b>Plain BST</b> and insert sorted keys to see why balancing matters.</p>
+<div class="log" id="avl-log"></div>
+</div>
+
+<h3>AVL among the balanced trees</h3>
+<table>
+<tr><th>Tree</th><th>Idea</th><th>Guarantee</th></tr>
+<tr><td><b>AVL</b></td><td>heights of siblings differ by ≤ 1; fix with rotations</td><td><code>O(log n)</code> worst case; the most strictly balanced, so fastest lookups</td></tr>
+<tr><td>Red-black</td><td>color rules keep every path within 2× of the shortest</td><td><code>O(log n)</code> worst case; fewer rotations on update; used by <code>std::map</code> and <code>std::set</code></td></tr>
+<tr><td>Splay</td><td>move every accessed node to the root</td><td><code>O(log n)</code> <b>amortized</b>; recently used keys become fast</td></tr>
+<tr><td>2-3 / (2,4) / B-tree</td><td>nodes hold several keys; split when full; all leaves at the same depth</td><td><code>O(log n)</code>; B-trees minimize disk reads, so databases use them</td></tr>
+</table>
+</section>
+
+<!-- ============================ 7. GRAPHS ============================ -->
+<section id="graph">
+<h2>7. Graphs</h2>
+<span class="src">Weiss §9.1–9.3, 9.5–9.6 · Goodrich §13.1–13.6</span>
+<p>A <b>graph</b> G = (V, E) is a set of <b>vertices</b> V and a set of <b>edges</b> E, where each edge connects two vertices. Trees are a special case. Graphs model anything with connections: roads, networks, prerequisites, friendships.</p>
+
+<h3>Vocabulary</h3>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>undirected / directed (digraph)</td><td>edge {u, v} works both ways / edge (u, v) goes from u to v only</td></tr>
+<tr><td>weighted</td><td>each edge has a cost (distance, time, price)</td></tr>
+<tr><td>adjacent</td><td>u and v are adjacent if an edge joins them</td></tr>
+<tr><td>degree</td><td>number of edges at a vertex; in a digraph, in-degree and out-degree</td></tr>
+<tr><td>path / simple path</td><td>a sequence of vertices joined by edges / one that repeats no vertex</td></tr>
+<tr><td>cycle</td><td>a path that starts and ends at the same vertex</td></tr>
+<tr><td>connected</td><td>(undirected) there's a path between every pair of vertices</td></tr>
+<tr><td>strongly connected</td><td>(directed) there's a directed path from every vertex to every other</td></tr>
+<tr><td>DAG</td><td>directed acyclic graph: directed, no cycles (e.g. course prerequisites)</td></tr>
+<tr><td>complete graph</td><td>every pair of vertices is joined by an edge</td></tr>
+<tr><td>dense / sparse</td><td>|E| close to |V|² / |E| close to |V|</td></tr>
+<tr><td>spanning tree</td><td>a subgraph that is a tree and includes every vertex</td></tr>
+</table>
+<div class="box why"><b class="k">Counting facts</b>
+<ul>
+<li>The degrees add up to twice the number of edges: <b>Σ deg(v) = 2|E|</b>, because each edge has two ends.</li>
+<li>A simple undirected graph has at most <b>n(n − 1)/2</b> edges; a directed one at most <b>n(n − 1)</b>.</li>
+<li>A <b>tree</b> on n vertices is connected, has no cycles, and has exactly <b>n − 1</b> edges. Any two of these three facts imply the third.</li>
+</ul></div>
+
+<h3 id="graph-rep">Representations</h3>
+<table>
+<tr><th></th><th>Edge list</th><th>Adjacency list</th><th>Adjacency matrix</th></tr>
+<tr><td>Idea</td><td>one list of all edges</td><td>for each vertex, a list of its neighbors</td><td>V × V table; <code>A[u][v]</code> = 1 or the weight</td></tr>
+<tr><td>Space</td><td><code>O(V + E)</code></td><td><code>O(V + E)</code></td><td><code>O(V²)</code></td></tr>
+<tr><td>Is (u, v) an edge?</td><td><code>O(E)</code></td><td><code>O(deg u)</code></td><td><b><code>O(1)</code></b></td></tr>
+<tr><td>List neighbors of u</td><td><code>O(E)</code></td><td><b><code>O(deg u)</code></b></td><td><code>O(V)</code></td></tr>
+<tr><td>Best for</td><td>Kruskal (sort the edges)</td><td><b>sparse</b> graphs: most real graphs; BFS, DFS, Dijkstra</td><td><b>dense</b> graphs; quick edge checks</td></tr>
+</table>
+<p>Example: 1,000 vertices and 1,200 edges is very sparse; a matrix would use 1,000,000 cells for 1,200 edges. 100 vertices and 4,000 edges is about 81% of the 4,950 possible, so a matrix is reasonable there.</p>
+
+<h3 id="graph-trav">Breadth-first and depth-first search</h3>
+<div class="grid2">
+<div class="box idea"><b class="k">BFS: breadth-first</b>
+<ul><li>Uses a <b>queue</b></li>
+<li>Visits in rings: the start, then everything 1 edge away, then 2 edges away…</li>
+<li>Finds <b>shortest paths in unweighted graphs</b> (fewest edges)</li>
+<li>Same as level-order traversal of a tree</li>
+<li><code>O(V + E)</code> with adjacency lists</li></ul></div>
+<div class="box idea"><b class="k">DFS: depth-first</b>
+<ul><li>Uses a <b>stack</b> (or recursion, which is the call stack)</li>
+<li>Goes as deep as possible, then backtracks to the latest vertex with an unvisited neighbor</li>
+<li>Finds cycles, connected components, topological order, biconnectivity</li>
+<li>Like preorder traversal of a tree</li>
+<li><code>O(V + E)</code> with adjacency lists</li></ul></div>
+</div>
+<p>The visited set is essential. A tree has no cycles, so traversals never revisit a node. A graph has cycles, so without marking vertices as visited the search would loop forever. The edges used to reach new vertices form a <b>BFS tree</b> or <b>DFS tree</b>. In an undirected DFS, every other edge is a <b>back edge</b> to an ancestor, and any back edge means a cycle.</p>
+<script type="text/x-cpp" data-title="BFS and DFS on adjacency lists">
+int n;                                    // vertices are 0 .. n-1
+vector<vector<pair<int,int>>> adj;        // adj[u] = list of (v, weight)
+
+void bfs(int s) {
+    vector<bool> seen(n, false);
+    queue<int> q;
+    seen[s] = true;
+    q.push(s);
+    while (!q.empty()) {
+        int u = q.front(); q.pop();
+        visit(u);
+        for (auto [v, w] : adj[u])
+            if (!seen[v]) {
+                seen[v] = true;           // mark when ENQUEUED, not when dequeued
+                q.push(v);
+            }
+    }
+}
+
+void dfs(int u, vector<bool>& seen) {
+    seen[u] = true;
+    visit(u);
+    for (auto [v, w] : adj[u])
+        if (!seen[v]) dfs(v, seen);
+}
+</script>
+
+<h3 id="graph-topo">Topological sort</h3>
+<span class="src">Weiss §9.2</span>
+<p>A <b>topological order</b> of a DAG lists the vertices so that every edge u → v has u before v. Think "take courses only after their prerequisites". It exists <b>if and only if</b> the graph has no directed cycle, and there can be several valid orders.</p>
+<p><b>Algorithm (indegree + queue):</b> compute each vertex's in-degree. Put every vertex with in-degree 0 in a queue. Repeatedly dequeue a vertex, output it, and decrease the in-degree of each of its neighbors; any neighbor that hits 0 joins the queue. If fewer than V vertices are output, the graph has a cycle. Cost: <code>O(V + E)</code>. (Alternative: run DFS and list vertices in reverse order of finishing.)</p>
+<script type="text/x-cpp">
+vector<int> topoSort(const vector<vector<int>>& g) {   // g[u] = vertices u points to
+    int n = g.size();
+    vector<int> indeg(n, 0), order;
+    for (int u = 0; u < n; u++)
+        for (int v : g[u]) indeg[v]++;
+    queue<int> q;
+    for (int u = 0; u < n; u++)
+        if (indeg[u] == 0) q.push(u);
+    while (!q.empty()) {
+        int u = q.front(); q.pop();
+        order.push_back(u);
+        for (int v : g[u])
+            if (--indeg[v] == 0) q.push(v);
+    }
+    return order;      // order.size() < n  means the graph has a cycle
+}
+</script>
+
+<h3 id="graph-sp">Shortest paths: Dijkstra's algorithm</h3>
+<span class="src">Weiss §9.3.2 · Goodrich §13.5</span>
+<p>For <b>unweighted</b> graphs, BFS already gives shortest paths. For <b>weighted</b> graphs with <b>non-negative</b> weights, Dijkstra's algorithm is a weighted BFS that is <b>greedy</b>:</p>
+<ol class="steps">
+<li>Set <code>dist[s] = 0</code> and every other <code>dist = ∞</code>. All vertices start "unknown".</li>
+<li>Pick the unknown vertex u with the <b>smallest dist</b>. Declare it <b>known</b>: its shortest distance is now final.</li>
+<li><b>Relax</b> each edge (u, v): if <code>dist[u] + w(u,v) &lt; dist[v]</code>, set <code>dist[v] = dist[u] + w</code> and remember <code>path[v] = u</code>.</li>
+<li>Repeat until every vertex is known (or the target is). Follow <code>path[]</code> backward to recover the route.</li>
+</ol>
+<div class="box why"><b class="k">Why the greedy choice is safe, and why negative edges break it</b>
+<p>When u has the smallest tentative distance, any other route to u would have to leave the known region through some vertex that is already at least as far, then add more non-negative edges. So it can't be shorter. With a <b>negative</b> edge, a longer-looking detour could end up cheaper after u was already finalized, and the algorithm never revisits it. Use Bellman-Ford for negative weights (Weiss §9.3.3).</p></div>
+<p><b>Cost:</b> <code>O(V²)</code> with a simple scan for the minimum (good for dense graphs); <code>O(E log V)</code> with a binary heap (good for sparse graphs).</p>
+<script type="text/x-cpp">
+vector<int> dijkstra(int s) {
+    vector<int> dist(n, INT_MAX);
+    // min-heap of (distance, vertex)
+    priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pq;
+    dist[s] = 0;
+    pq.push({0, s});
+    while (!pq.empty()) {
+        auto [d, u] = pq.top(); pq.pop();
+        if (d > dist[u]) continue;              // stale entry: u already known
+        for (auto [v, w] : adj[u])
+            if (dist[u] + w < dist[v]) {        // relax edge (u, v)
+                dist[v] = dist[u] + w;
+                pq.push({dist[v], v});
+            }
+    }
+    return dist;
+}
+</script>
+
+<h3 id="graph-mst">Minimum spanning trees</h3>
+<span class="src">Weiss §9.5 · Goodrich §13.6</span>
+<p>A <b>minimum spanning tree (MST)</b> of a connected, undirected, weighted graph is a spanning tree with the smallest total edge weight. It connects all V vertices using exactly V − 1 edges. Example: the cheapest way to cable every building together. Both classic algorithms are greedy and rest on the <b>cut property</b>: for any split of the vertices into two groups, the lightest edge crossing between the groups belongs to some MST.</p>
+<div class="grid2">
+<div class="box tip"><b class="k">Prim's algorithm</b>
+<p>Grow <b>one tree</b> from a start vertex. At each step, add the <b>cheapest edge leaving the tree</b> to a vertex not yet in it.</p>
+<p>It looks almost the same as Dijkstra. The only difference is the key: Prim uses the <b>single edge weight</b>, Dijkstra uses the <b>total distance from the start</b>.</p>
+<p><code>O(V²)</code> or <code>O(E log V)</code> with a heap.</p></div>
+<div class="box tip"><b class="k">Kruskal's algorithm</b>
+<p>Sort <b>all edges</b> by weight. Take them from smallest to largest, adding an edge unless it would create a <b>cycle</b>. Stop at V − 1 edges.</p>
+<p>The partial result is a <b>forest</b> (several trees) that merges into one. Cycle checks use <b>union-find</b>: an edge makes a cycle exactly when both ends are already in the same set.</p>
+<p><code>O(E log E)</code>, dominated by sorting.</p></div>
+</div>
+<script type="text/x-cpp" data-title="Kruskal with union-find">
+vector<int> parent;
+int find(int x) { return parent[x] == x ? x : parent[x] = find(parent[x]); }  // path compression
+
+int kruskal(int n, vector<tuple<int,int,int>> edges) {   // (weight, u, v)
+    sort(edges.begin(), edges.end());                    // smallest weight first
+    parent.resize(n);
+    for (int i = 0; i < n; i++) parent[i] = i;
+    int total = 0, used = 0;
+    for (auto [w, u, v] : edges) {
+        int ru = find(u), rv = find(v);
+        if (ru == rv) continue;                          // same tree: would make a cycle
+        parent[ru] = rv;                                 // union the two trees
+        total += w;
+        if (++used == n - 1) break;
+    }
+    return total;
+}
+</script>
+
+<div class="panel" id="graph-play">
+<h4>Graph lab</h4>
+<p class="stat" style="margin-top:-4px">The graph from your CS 22 practice final. Neighbors are tried smallest edge first.</p>
+<div class="controls">
+<select id="g-alg" aria-label="Algorithm">
+<option value="dfs">Depth-first search</option>
+<option value="bfs">Breadth-first search</option>
+<option value="dij">Dijkstra (shortest paths)</option>
+<option value="prim">Prim (MST)</option>
+<option value="kru">Kruskal (MST)</option>
+</select>
+<label class="stat">from <select id="g-start" aria-label="Start vertex"><option>A</option><option>B</option><option selected>C</option><option>D</option><option>E</option><option>F</option></select></label>
+<button id="g-step" class="primary">Step</button>
+<button id="g-run">Run all</button>
+<button id="g-reset">Reset</button>
+</div>
+<div class="viz" id="g-view"></div>
+<p id="g-result" style="text-align:center;font:600 15px var(--mono);min-height:22px"></p>
+<div class="log" id="g-log"></div>
+</div>
+</section>
+
+<!-- ============================ 8. CHEAT SHEET ============================ -->
+<section id="cheat">
+<h2>8. Cheat sheet</h2>
+<table>
+<tr><th>Structure</th><th>Search</th><th>Insert</th><th>Delete</th><th>Notes</th></tr>
+<tr><td>Unsorted array</td><td><code>O(n)</code></td><td><code>O(1)</code> at end</td><td><code>O(n)</code></td><td><code>O(1)</code> access by index</td></tr>
+<tr><td>Sorted array</td><td><code>O(log n)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td><td>best for fixed data you only search</td></tr>
+<tr><td>Singly linked list</td><td><code>O(n)</code></td><td><code>O(1)</code> at head/tail</td><td><code>O(1)</code> head, <code>O(n)</code> tail</td><td>no binary search, even if sorted</td></tr>
+<tr><td>Doubly linked list</td><td><code>O(n)</code></td><td><code>O(1)</code></td><td><code>O(1)</code> given the node</td><td>2 pointers per node</td></tr>
+<tr><td>Stack</td><td>—</td><td><code>O(1)</code> push</td><td><code>O(1)</code> pop</td><td>LIFO</td></tr>
+<tr><td>Queue / deque</td><td>—</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td>FIFO; circular array or linked list</td></tr>
+<tr><td>BST</td><td><code>O(h)</code></td><td><code>O(h)</code></td><td><code>O(h)</code></td><td>h = log n on average, n in the worst case</td></tr>
+<tr><td>AVL tree</td><td><code>O(log n)</code></td><td><code>O(log n)</code>, ≤ 1 rotation</td><td><code>O(log n)</code>, maybe many rotations</td><td>worst case guaranteed</td></tr>
+<tr><td>Binary heap</td><td><code>O(n)</code></td><td><code>O(log n)</code></td><td><code>O(log n)</code> deleteMin</td><td><code>O(1)</code> findMin</td></tr>
+<tr><td>Hash table</td><td><code>O(1)</code> avg</td><td><code>O(1)</code> avg</td><td><code>O(1)</code> avg</td><td><code>O(n)</code> worst; no ordering</td></tr>
+</table>
+<table>
+<tr><th>Graph algorithm</th><th>Uses</th><th>Time</th><th>Solves</th></tr>
+<tr><td>BFS</td><td>queue</td><td><code>O(V + E)</code></td><td>traversal, unweighted shortest path</td></tr>
+<tr><td>DFS</td><td>stack / recursion</td><td><code>O(V + E)</code></td><td>traversal, cycles, components, topological order</td></tr>
+<tr><td>Topological sort</td><td>in-degrees + queue</td><td><code>O(V + E)</code></td><td>ordering a DAG</td></tr>
+<tr><td>Dijkstra</td><td>priority queue</td><td><code>O(E log V)</code></td><td>single-source shortest paths, weights ≥ 0</td></tr>
+<tr><td>Prim</td><td>priority queue</td><td><code>O(E log V)</code></td><td>MST, grows one tree</td></tr>
+<tr><td>Kruskal</td><td>sort + union-find</td><td><code>O(E log E)</code></td><td>MST, merges a forest</td></tr>
+</table>
+<h3>Which structure should I use?</h3>
+<ul class="tight">
+<li>Need the most recent item first → <b>stack</b>. In arrival order → <b>queue</b>. Smallest first → <b>priority queue</b>.</li>
+<li>Lots of inserts/deletes in the middle, rarely access by index → <b>linked list</b>.</li>
+<li>Fast lookup by key, order doesn't matter → <b>hash table</b>.</li>
+<li>Fast lookup <i>and</i> sorted order, min/max, ranges → <b>balanced BST</b> (AVL, red-black).</li>
+<li>Data on disk → <b>B-tree</b>. Data that never changes → <b>sorted array</b> with binary search.</li>
+<li>Relationships between items → <b>graph</b>: adjacency list if sparse, matrix if dense.</li>
+</ul>
+</section>
+
+<!-- ============================ 9. TRAPS ============================ -->
+<section id="traps">
+<h2>9. Exam traps</h2>
+<div class="box trap"><ul>
+<li><b>Stack pop order:</b> pushing A B C D E then popping gives E D C B A. If those go into a queue, the queue's front is E.</li>
+<li><b>std::stack::pop() returns nothing.</b> Use <code>top()</code> first.</li>
+<li><b>Postfix:</b> the first pop is the right operand.</li>
+<li><b>Circular queue:</b> every index update needs <code>% N</code>; a full queue and an empty queue need a size counter to tell them apart.</li>
+<li><b>Linked list:</b> null-check before <code>-></code>; save <code>next</code> before relinking; update <code>head</code>; handle the last node.</li>
+<li><b>Doubly linked:</b> every <code>next</code> change usually needs a matching <code>prev</code> change.</li>
+<li><b>Height convention:</b> Weiss: empty = −1, leaf = 0. Some courses use leaf = 1.</li>
+<li><b>BST property</b> is about whole subtrees, not just children.</li>
+<li><b>Inorder of a BST is sorted.</b> If an answer to "inorder of this BST" isn't sorted, it's wrong.</li>
+<li><b>BST insertion order:</b> every parent must be inserted before its children. Different orders can give the same tree.</li>
+<li><b>AVL:</b> rebalance at the <i>deepest</i> unbalanced node; signs match → single, signs differ → double rotation. Insert needs at most one (single or double) rotation; delete may need several.</li>
+<li><b>Rotations preserve inorder order.</b> Check your answer by listing the inorder sequence before and after.</li>
+<li><b>BFS marks vertices when enqueued</b>; otherwise a vertex can be queued twice.</li>
+<li><b>Dijkstra</b> fails with negative edges. <b>Prim vs Dijkstra:</b> edge weight vs total distance.</li>
+<li><b>Kruskal</b> skips edges that make a cycle; it can build several separate trees before they join.</li>
+<li><b>An MST has V − 1 edges.</b> A spanning tree with the wrong total is still a spanning tree, just not minimal.</li>
+</ul></div>
+</section>
+
+<!-- ============================ 10. PRACTICE ============================ -->
+<section id="practice">
+<h2>10. Practice questions</h2>
+<p class="stat">Try each one before opening the answer.</p>
+
+<details><summary>1. Which operation is O(n) in a singly linked list with head and tail pointers but O(1) in a doubly linked list?</summary>
+<p class="ans">Deleting the last node.</p><p>You need the second-to-last node to become the new tail. A singly linked list has no back pointer, so you must walk from the head. A doubly linked list uses <code>tail->prev</code>.</p></details>
+
+<details><summary>2. Push 1, 2, 3, 4 in that order, popping whenever you like. Can the pops come out as 4 3 1 2?</summary>
+<p class="ans">No.</p><p>To pop 4 first, all of 1, 2, 3 must be on the stack, with 3 on top, then 2, then 1. After popping 4 and 3, the top is 2, so 1 can't come before 2.</p></details>
+
+<details><summary>3. A circular queue of capacity 5 has front = 3 and size = 4. Which indices hold items, and where does the next enqueue go?</summary>
+<p class="ans">Indices 3, 4, 0, 1. The next enqueue goes to index 2.</p><p>Back = (3 + 4 − 1) % 5 = 1, so the next back is (1 + 1) % 5 = 2. After that, the queue is full.</p></details>
+
+<details><summary>4. Convert <code>(a + b) * (c - d) / e</code> to postfix.</summary>
+<p class="ans"><code>a b + c d - * e /</code></p><p><code>*</code> and <code>/</code> have equal precedence and group left to right, so <code>*</code> pops before <code>/</code> is pushed.</p></details>
+
+<details><summary>5. Evaluate the postfix expression <code>5 1 2 + 4 * + 3 -</code>.</summary>
+<p class="ans">14</p><p>1 + 2 = 3; 3 × 4 = 12; 5 + 12 = 17; 17 − 3 = 14.</p></details>
+
+<details><summary>6. A BST's preorder is <code>8 3 1 6 4 7 10 14 13</code>. Give its inorder and postorder.</summary>
+<p class="ans">Inorder: 1 3 4 6 7 8 10 13 14. Postorder: 1 4 7 6 3 13 14 10 8.</p><p>Inorder of a BST is just the keys sorted. To rebuild: 8 is the root; 3 1 6 4 7 is the left subtree (all &lt; 8); 10 14 13 is the right subtree. Then repeat inside each.</p></details>
+
+<details><summary>7. A proper binary tree has 10 internal nodes. How many leaves does it have? How many edges?</summary>
+<p class="ans">11 leaves; 20 edges.</p><p>Leaves = internal + 1. Total nodes = 21, and a tree with n nodes has n − 1 edges.</p></details>
+
+<details><summary>8. What is the minimum number of nodes in an AVL tree of height 5?</summary>
+<p class="ans">20</p><p>S(h) = S(h−1) + S(h−2) + 1: 1, 2, 4, 7, 12, 20.</p></details>
+
+<details><summary>9. Insert 30, 10, 20 into an empty AVL tree. Which case occurs, and what is the result?</summary>
+<p class="ans">LR case at 30. Result: 20 at the root with children 10 and 30.</p><p>30 has bf +2 and its left child 10 has bf −1. The signs differ, so it's a double rotation: left-rotate at 10, then right-rotate at 30.</p></details>
+
+<details><summary>10. Insert 1 through 7 in order into a plain BST and into an AVL tree. What are the heights?</summary>
+<p class="ans">Plain BST: 6 (a chain). AVL: 2 (the perfect tree with root 4).</p></details>
+
+<details><summary>11. A graph has 100 vertices and 200 edges. Adjacency list or matrix? Why?</summary>
+<p class="ans">Adjacency list.</p><p>The graph is sparse: 200 of 4,950 possible edges. A matrix wastes 10,000 cells; a list uses about V + 2E = 500 entries.</p></details>
+
+<details><summary>12. Why can BFS find shortest paths in an unweighted graph but not in a weighted one?</summary>
+<p class="ans">BFS minimizes the number of edges, not the total weight.</p><p>In a weighted graph, a path with more edges can be cheaper. Dijkstra replaces BFS's FIFO queue with a priority queue ordered by distance.</p></details>
+
+<details><summary>13. On the graph-lab graph, run Prim from A. List the edges in order.</summary>
+<p class="ans">(A, D) 10, (A, B) 13, (B, C) 5, (B, F) 18, (B, E) 20. Total 66.</p><p>Prim from any start finds an MST of the same total weight. Check it in the graph lab.</p></details>
+
+<details><summary>14. Your DFS-based cycle check on an undirected graph reports a cycle on every graph, even a tree. What's the bug?</summary>
+<p class="ans">It treats the edge back to the parent as a back edge.</p><p>In an undirected graph, every edge appears in both adjacency lists. When you're at v, having come from u, seeing u again is not a cycle. Skip the parent.</p></details>
+</section>
+
+<hr>
+<p class="stat">Section references are to Weiss, <i>Data Structures and Algorithm Analysis in C++</i>, and Goodrich, Tamassia &amp; Mount, <i>Data Structures and Algorithms in C++</i>, 2nd ed. Worked examples marked "Weiss" follow the examples in that book.</p>
+</main>
+</div>
+
+<script>
+/* ---------- code blocks ---------- */
+function dedent(s){
+  const lines = s.replace(/^\s*\n/, '').replace(/\s+$/, '').split('\n');
+  const ind = Math.min(...lines.filter(l => l.trim()).map(l => l.match(/^ */)[0].length));
+  return lines.map(l => l.slice(ind)).join('\n');
+}
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+document.querySelectorAll('script[type="text/x-cpp"]').forEach(sc => {
+  const frag = document.createDocumentFragment();
+  if (sc.dataset.title){ const t = document.createElement('div'); t.className = 'code-title'; t.textContent = sc.dataset.title; frag.appendChild(t); }
+  const pre = document.createElement('pre'); const code = document.createElement('code');
+  code.innerHTML = esc(dedent(sc.textContent)).replace(/(\/\/[^\n]*)/g, '<span class="c">$1</span>');
+  pre.appendChild(code); frag.appendChild(pre);
+  sc.replaceWith(frag);
+});
+const $ = s => document.querySelector(s);
+
+/* ---------- tree drawing ---------- */
+const N = (key, left = null, right = null, sub = false) => ({key, left, right, sub, h: 0});
+const S = k => N(k, null, null, true);
+const ht = n => n ? n.h : -1;
+const upd = n => { n.h = 1 + Math.max(ht(n.left), ht(n.right)); };
+const bf = n => ht(n.left) - ht(n.right);
+function fixHeights(n){ if(!n) return -1; n.h = 1 + Math.max(fixHeights(n.left), fixHeights(n.right)); return n.h; }
+
+function drawTree(root, o = {}){
+  const gap = o.gap || 46, lh = o.levelH || 62, r = o.r || 17;
+  const nodes = []; let i = 0;
+  (function walk(n, d){ if(!n) return; walk(n.left, d+1); n._x = i++; n._d = d; nodes.push(n); walk(n.right, d+1); })(root, 0);
+  if(!nodes.length) return '<p class="empty">(empty tree)</p>';
+  const maxD = Math.max(...nodes.map(n => n._d));
+  const W = nodes.length * gap + gap * 0.6, H = (maxD + 1) * lh + (o.showBF ? 26 : 12);
+  const X = n => gap * 0.8 + n._x * gap, Y = n => r + 6 + n._d * lh;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="tree diagram">`;
+  for (const n of nodes) for (const c of [n.left, n.right]) if (c)
+    s += `<line class="t-edge" x1="${X(n)}" y1="${Y(n)}" x2="${X(c)}" y2="${Y(c)}"/>`;
+  for (const n of nodes){
+    const x = X(n), y = Y(n), b = bf(n), bad = o.showBF && Math.abs(b) > 1;
+    const cls = ['t-node', bad ? 'bad' : '', o.highlight === n.key ? 'hl' : ''].join(' ');
+    s += `<g class="${cls}">`;
+    if (n.sub) s += `<polygon points="${x},${y-r} ${x-r-3},${y+r} ${x+r+3},${y+r}"/><text x="${x}" y="${y+5}">${n.key}</text>`;
+    else s += `<circle cx="${x}" cy="${y}" r="${r}"/><text class="key" x="${x}" y="${y}">${n.key}</text>`;
+    if (o.showBF && !n.sub) s += `<text class="t-bf ${bad?'badtxt':''}" x="${x}" y="${y + r + 11}">${b > 0 ? '+' + b : b}</text>`;
+    s += '</g>';
+    if (o.badges && o.badges.has(n)){
+      s += `<g class="t-badge"><circle cx="${x + r - 2}" cy="${y - r + 2}" r="9"/><text x="${x + r - 2}" y="${y - r + 2}">${o.badges.get(n)}</text></g>`;
+    }
+  }
+  return s + '</svg>';
+}
+function place(id, root, o){ const el = document.getElementById(id); el.insertAdjacentHTML('afterbegin', drawTree(root, o)); }
+
+/* static figures */
+const small = {gap: 30, levelH: 44, r: 12};
+const types = [
+  ['Full (proper)', N(1, N(2), N(3, N(4), N(5)))],
+  ['Complete', N(1, N(2, N(4), N(5)), N(3, N(6)))],
+  ['Perfect', N(1, N(2, N(4), N(5)), N(3, N(6), N(7)))],
+  ['Degenerate', N(1, null, N(2, N(3, null, N(4))))],
+];
+$('#bt-types').innerHTML = types.map(([t, tr]) => `<figure>${drawTree(tr, small)}<figcaption>${t}</figcaption></figure>`).join('');
+place('fig-expr', N('*', N('+', N('a'), N('b')), N('−', N('c'), N('d'))), {gap: 40});
+place('fig-bst', N(8, N(3, N(1), N(6, N(4), N(7))), N(10, null, N(14, N(13)))), {gap: 40});
+const avlYes = N(5, N(2, N(1), N(4, N(3))), N(8, N(7))); fixHeights(avlYes);
+const avlNo = N(7, N(2, N(1), N(4, N(3), N(5))), N(8)); fixHeights(avlNo);
+place('fig-avl-yes', avlYes, {gap: 40, showBF: true});
+place('fig-avl-no', avlNo, {gap: 40, showBF: true});
+place('fig-rot1a', N('k2', N('k1', S('X'), S('Y')), S('Z')), {gap: 50});
+place('fig-rot1b', N('k1', S('X'), N('k2', S('Y'), S('Z'))), {gap: 50});
+place('fig-rot2a', N('k3', N('k1', S('A'), N('k2', S('B'), S('C'))), S('D')), {gap: 46});
+place('fig-rot2b', N('k2', N('k1', S('A'), S('B')), N('k3', S('C'), S('D'))), {gap: 46});
+
+/* traversal demo */
+const travTree = N('F', N('B', N('A'), N('D', N('C'), N('E'))), N('G', null, N('I', N('H'))));
+const travInfo = {
+  pre: ['Preorder', 'root, left, right: the root comes first'],
+  in: ['Inorder', 'left, root, right: in a BST this is sorted order'],
+  post: ['Postorder', 'left, right, root: the root comes last'],
+  level: ['Level-order', 'one level at a time, using a queue'],
+};
+function travOrder(kind){
+  const out = [];
+  const go = n => { if(!n) return;
+    if (kind === 'pre') out.push(n);
+    go(n.left);
+    if (kind === 'in') out.push(n);
+    go(n.right);
+    if (kind === 'post') out.push(n); };
+  if (kind === 'level'){ const q = [travTree]; while(q.length){ const n = q.shift(); out.push(n); if(n.left) q.push(n.left); if(n.right) q.push(n.right); } }
+  else go(travTree);
+  return out;
+}
+function showTrav(kind){
+  const order = kind ? travOrder(kind) : [];
+  const badges = new Map(order.map((n, i) => [n, i + 1]));
+  $('#trav-view').innerHTML = drawTree(travTree, {gap: 48, badges});
+  $('#trav-out').textContent = kind ? order.map(n => n.key).join(' ') : 'Pick a traversal. Orange numbers show the visit order.';
+  $('#trav-why').textContent = kind ? travInfo[kind][0] + ': ' + travInfo[kind][1] : '';
+}
+document.querySelectorAll('[data-trav]').forEach(b => b.onclick = () => showTrav(b.dataset.trav));
+showTrav(null);
+
+/* ---------- linked list playground ---------- */
+let ll = [4, 8, 15], llHl = -1;
+function llRender(){
+  const dbl = $('#ll-mode').value === 'doubly';
+  let h = '<div class="ll-row">';
+  if (!ll.length) h += '<span class="ll-null">head → NULL &nbsp; (empty list)</span>';
+  else {
+    if (dbl) h += '<span class="ll-null">NULL</span><span class="ll-arrow">←</span>';
+    ll.forEach((v, i) => {
+      const tag = (i === 0 ? 'head' : '') + (i === ll.length - 1 ? (i === 0 ? ' / tail' : 'tail') : '');
+      h += `<div class="ll-node ${i === llHl ? 'hl' : ''}"><div class="ll-tag">${tag}</div><div class="ll-box">${dbl ? '<span class="ll-p">prev</span>' : ''}<span class="ll-v">${esc(String(v))}</span><span class="ll-p">next</span></div></div>`;
+      h += `<span class="ll-arrow">${i < ll.length - 1 ? (dbl ? '⇄' : '→') : '→'}</span>`;
+    });
+    h += '<span class="ll-null">NULL</span>';
+  }
+  $('#ll-view').innerHTML = h + '</div>';
+}
+function llLog(m){ const l = $('#ll-log'); l.textContent = m + '\n' + l.textContent; }
+document.querySelectorAll('[data-ll]').forEach(b => b.onclick = () => {
+  const op = b.dataset.ll, dbl = $('#ll-mode').value === 'doubly';
+  const raw = $('#ll-in').value.trim(), v = raw === '' ? Math.floor(Math.random() * 90 + 10) : raw;
+  llHl = -1;
+  if (op === 'pushFront'){ ll.unshift(v); llHl = 0; llLog(`insert ${v} at front: O(1). new->next = head; ${dbl ? 'head->prev = new; ' : ''}head = new.`); }
+  if (op === 'pushBack'){ ll.push(v); llHl = ll.length - 1; llLog(`insert ${v} at back: O(1) with a tail pointer. tail->next = new; ${dbl ? 'new->prev = tail; ' : ''}tail = new.`); }
+  if (op === 'popFront'){ if(!ll.length) llLog('delete front: list is empty, nothing to do (this is the head == NULL check).'); else { const x = ll.shift(); llLog(`delete front (${x}): O(1). head = head->next${dbl ? '; head->prev = NULL' : ''}.`); } }
+  if (op === 'popBack'){
+    if(!ll.length) llLog('delete back: list is empty.');
+    else { const x = ll.pop();
+      llLog(dbl ? `delete back (${x}): O(1). tail = tail->prev; tail->next = NULL.`
+                : `delete back (${x}): O(n). Walked ${Math.max(ll.length - 1, 0)} step(s) from head to find the second-to-last node, because a singly linked node has no prev pointer.`); }
+  }
+  if (op === 'find'){ const i = ll.findIndex(x => String(x) === String(v)); if (i < 0) llLog(`search ${v}: not found after checking all ${ll.length} node(s). O(n).`); else { llHl = i; llLog(`search ${v}: found at position ${i} after ${i + 1} comparison(s). O(n).`); } }
+  if (op === 'reverse'){ ll.reverse(); llLog(`reverse: O(n). Each node's next was flipped to point back; ${dbl ? 'prev and next were swapped in every node; ' : ''}the old tail is the new head.`); }
+  llRender();
+});
+$('#ll-mode').onchange = llRender;
+llRender();
+
+/* ---------- stack playground ---------- */
+let st = [3, 9];
+function stRender(){ $('#st-view').innerHTML = st.length ? st.map((v, i) => `<div class="stack-cell ${i === st.length - 1 ? 'top' : ''}">${esc(String(v))}</div>`).join('') : '<p class="empty">empty</p>'; }
+function stLog(m){ const l = $('#st-log'); l.textContent = m + '\n' + l.textContent; }
+document.querySelectorAll('[data-st]').forEach(b => b.onclick = () => {
+  const op = b.dataset.st, raw = $('#st-in').value.trim();
+  if (op === 'push'){ const v = raw === '' ? Math.floor(Math.random() * 90 + 10) : raw; st.push(v); stLog(`push(${v}) → size ${st.length}`); $('#st-in').value = String(Number(v) + 1 || ''); }
+  if (op === 'pop'){ if (!st.length) stLog('pop() on an empty stack: UNDERFLOW error'); else stLog(`pop() removes ${st.pop()} (the last one pushed)`); }
+  if (op === 'top'){ stLog(st.length ? `top() = ${st[st.length - 1]} (not removed)` : 'top() on an empty stack: error'); }
+  if (op === 'clear'){ st = []; stLog('cleared'); }
+  stRender();
+});
+stRender();
+
+/* ---------- circular queue playground ---------- */
+const QN = 8; let qa = Array(QN).fill(null), qf = 0, qr = QN - 1, qn = 0;
+function qRender(){
+  let h = '';
+  for (let i = 0; i < QN; i++){
+    const m = (qn && i === qf ? 'F' : '') + (qn && i === qr ? (qn && i === qf ? ' R' : 'R') : '');
+    h += `<div class="q-cell"><div class="q-mark">${m}</div><div class="q-val ${qa[i] !== null ? 'full' : ''}">${qa[i] !== null ? esc(String(qa[i])) : ''}</div><div class="q-idx">[${i}]</div></div>`;
+  }
+  $('#q-view').innerHTML = h;
+  $('#q-stat').textContent = `front = ${qf}, rear = ${qr}, size = ${qn}`;
+}
+function qLog(m){ const l = $('#q-log'); l.textContent = m + '\n' + l.textContent; }
+document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => {
+  const op = b.dataset.q;
+  if (op === 'enq'){
+    if (qn === QN) qLog('enqueue: size == capacity, queue FULL (overflow)');
+    else { const raw = $('#q-in').value.trim(); const v = raw === '' ? Math.floor(Math.random()*90+10) : raw;
+      const old = qr; qr = (qr + 1) % QN; qa[qr] = v; qn++;
+      qLog(`enqueue(${v}): rear = (${old} + 1) % ${QN} = ${qr}` + (old === QN - 1 && qn > 1 ? '  ← wrapped around!' : ''));
+      $('#q-in').value = String(Number(v) + 1 || ''); }
+  }
+  if (op === 'deq'){
+    if (!qn) qLog('dequeue: queue is EMPTY');
+    else { const v = qa[qf]; qa[qf] = null; const old = qf; qf = (qf + 1) % QN; qn--; qLog(`dequeue() → ${v}; front = (${old} + 1) % ${QN} = ${qf}`); }
+  }
+  if (op === 'clear'){ qa = Array(QN).fill(null); qf = 0; qr = QN - 1; qn = 0; qLog('cleared: front = 0, rear = 7, size = 0'); }
+  qRender();
+});
+qRender();
+
+/* ---------- AVL / BST visualizer ---------- */
+let avlRoot = null, avlLast = null;
+function rotR(k2){ const k1 = k2.left; k2.left = k1.right; k1.right = k2; upd(k2); upd(k1); return k1; }
+function rotL(k1){ const k2 = k1.right; k1.right = k2.left; k2.left = k1; upd(k1); upd(k2); return k2; }
+function rebalance(n, log){
+  upd(n);
+  const b = bf(n);
+  if (b > 1){
+    if (bf(n.left) >= 0){ log.push(`  LL at ${n.key} (bf +2, left child ${n.left.key} bf ${fmt(bf(n.left))}) → single right rotation`); return rotR(n); }
+    log.push(`  LR at ${n.key} (bf +2, left child ${n.left.key} bf −1) → left-rotate ${n.left.key}, then right-rotate ${n.key}`);
+    n.left = rotL(n.left); return rotR(n);
+  }
+  if (b < -1){
+    if (bf(n.right) <= 0){ log.push(`  RR at ${n.key} (bf −2, right child ${n.right.key} bf ${fmt(bf(n.right))}) → single left rotation`); return rotL(n); }
+    log.push(`  RL at ${n.key} (bf −2, right child ${n.right.key} bf +1) → right-rotate ${n.right.key}, then left-rotate ${n.key}`);
+    n.right = rotR(n.right); return rotL(n);
+  }
+  return n;
+}
+const fmt = b => b > 0 ? '+' + b : (b < 0 ? '−' + (-b) : '0');
+function tInsert(n, k, avl, log){
+  if (!n) return N(k);
+  if (k < n.key) n.left = tInsert(n.left, k, avl, log);
+  else if (k > n.key) n.right = tInsert(n.right, k, avl, log);
+  else { log.push(`  ${k} is already in the tree: ignored`); return n; }
+  if (avl) return rebalance(n, log);
+  upd(n); return n;
+}
+function tRemove(n, k, avl, log){
+  if (!n){ log.push(`  ${k} not found`); return null; }
+  if (k < n.key) n.left = tRemove(n.left, k, avl, log);
+  else if (k > n.key) n.right = tRemove(n.right, k, avl, log);
+  else if (n.left && n.right){
+    let m = n.right; while (m.left) m = m.left;
+    log.push(`  ${k} has two children: copy successor ${m.key} up, then delete ${m.key} from the right subtree`);
+    n.key = m.key; n.right = tRemove(n.right, m.key, avl, log);
+  } else {
+    log.push(`  ${k} has ${n.left || n.right ? 'one child: bypass it' : 'no children: just remove it'}`);
+    n = n.left || n.right;
+  }
+  if (!n) return null;
+  if (avl) return rebalance(n, log);
+  upd(n); return n;
+}
+function avlKeys(){ return $('#avl-in').value.split(/[\s,]+/).filter(Boolean).map(Number).filter(x => !Number.isNaN(x)); }
+function avlLog(lines){ const l = $('#avl-log'); l.textContent = lines.join('\n') + '\n' + l.textContent; }
+function countN(n){ return n ? 1 + countN(n.left) + countN(n.right) : 0; }
+function avlRender(){
+  const avl = $('#avl-mode').value === 'avl';
+  $('#avl-view').innerHTML = drawTree(avlRoot, {gap: 40, showBF: true, highlight: avlLast});
+  const n = countN(avlRoot);
+  $('#avl-stat').textContent = n ? `${n} node(s) · height ${ht(avlRoot)} · log₂(n) ≈ ${Math.log2(n).toFixed(2)}` + (avl ? ` · AVL bound 1.44·log₂(n+2) − 1.328 ≈ ${(1.44*Math.log2(n+2)-1.328).toFixed(2)}` : '') : 'Empty tree. Click "Insert next".';
+}
+function avlDo(keys, del){
+  const avl = $('#avl-mode').value === 'avl';
+  const lines = [];
+  for (const k of keys){
+    lines.push(`${del ? 'delete' : 'insert'} ${k}:`);
+    const before = lines.length;
+    avlRoot = del ? tRemove(avlRoot, k, avl, lines) : tInsert(avlRoot, k, avl, lines);
+    if (!del && lines.length === before) lines.push(avl ? '  no rotation needed' : '  placed as a leaf');
+    avlLast = del ? null : k;
+  }
+  avlLog(lines.reverse().reverse());
+  avlRender();
+}
+$('#avl-next').onclick = () => { const ks = avlKeys(); if (!ks.length) return; avlDo([ks[0]], false); $('#avl-in').value = ks.slice(1).join(' '); };
+$('#avl-all').onclick = () => { const ks = avlKeys(); avlDo(ks, false); $('#avl-in').value = ''; };
+$('#avl-del').onclick = () => avlDo(avlKeys(), true);
+$('#avl-clear').onclick = () => { avlRoot = null; avlLast = null; $('#avl-log').textContent = ''; avlRender(); };
+$('#avl-p1').onclick = () => { $('#avl-clear').onclick(); $('#avl-in').value = '3 2 1 4 5 6 7 16 15 14 13 12 11 10 8 9'; };
+$('#avl-p2').onclick = () => { $('#avl-clear').onclick(); $('#avl-in').value = '1 2 3 4 5 6 7 8 9 10'; };
+$('#avl-p3').onclick = () => { $('#avl-clear').onclick(); $('#avl-in').value = '30 10 20 50 70 60'; };
+$('#avl-mode').onchange = () => { $('#avl-clear').onclick(); avlLog(['switched mode: tree cleared']); };
+avlRender();
+
+/* ---------- graph lab ---------- */
+const GV = {A:[70,60], B:[290,60], C:[510,60], D:[70,270], E:[290,270], F:[510,270]};
+const GE = [['A','B',13],['B','C',5],['A','D',10],['B','D',17],['B','E',20],['B','F',18],['C','E',22],['C','F',30]];
+const VS = Object.keys(GV);
+const adj = {}; VS.forEach(v => adj[v] = []);
+GE.forEach(([u, v, w]) => { adj[u].push([v, w]); adj[v].push([u, w]); });
+VS.forEach(v => adj[v].sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0])));
+const ek = (u, v) => [u, v].sort().join('');
+
+function gDFS(s){
+  const seen = new Set(), steps = [];
+  (function go(u, p){
+    seen.add(u);
+    steps.push({v: u, e: p ? [p, u] : null, note: p ? `visit ${u} via (${p}, ${u}), the smallest unvisited edge from ${p}` : `start at ${u}`});
+    for (const [v] of adj[u]) if (!seen.has(v)) go(v, u);
+  })(s, null);
+  return steps;
+}
+function gBFS(s){
+  const seen = new Set([s]), q = [[s, null]], steps = [];
+  while (q.length){
+    const [u, p] = q.shift(); const added = [];
+    for (const [v] of adj[u]) if (!seen.has(v)){ seen.add(v); q.push([v, u]); added.push(v); }
+    steps.push({v: u, e: p ? [p, u] : null, note: `${p ? 'dequeue ' + u : 'start at ' + u}; enqueue ${added.length ? added.join(', ') : 'nothing new'}; queue = [${q.map(x => x[0]).join(' ')}]`});
+  }
+  return steps;
+}
+function gDij(s){
+  const dist = {}, prev = {}, done = new Set(), steps = [];
+  VS.forEach(v => dist[v] = Infinity); dist[s] = 0;
+  while (done.size < VS.length){
+    let u = null; for (const v of VS) if (!done.has(v) && (u === null || dist[v] < dist[u])) u = v;
+    if (dist[u] === Infinity) break;
+    done.add(u); const ch = [];
+    for (const [v, w] of adj[u]) if (!done.has(v) && dist[u] + w < dist[v]){ dist[v] = dist[u] + w; prev[v] = u; ch.push(`${v} = ${dist[v]}`); }
+    steps.push({v: u, e: prev[u] ? [prev[u], u] : null, label: dist[u], note: `${u} is known: distance ${dist[u]}${prev[u] ? ' (via ' + prev[u] + ')' : ''}; ${ch.length ? 'update ' + ch.join(', ') : 'no updates'}`});
+  }
+  return steps;
+}
+function gPrim(s){
+  const inT = new Set([s]), steps = [{v: s, e: null, note: `start the tree at ${s}`}]; let tot = 0;
+  while (inT.size < VS.length){
+    let best = null;
+    for (const [u, v, w] of GE) if (inT.has(u) !== inT.has(v) && (!best || w < best[2])) best = [u, v, w];
+    if (!best) break;
+    const from = inT.has(best[0]) ? best[0] : best[1], to = from === best[0] ? best[1] : best[0];
+    inT.add(to); tot += best[2];
+    steps.push({v: to, e: [from, to], note: `cheapest edge leaving the tree: (${from}, ${to}) = ${best[2]}; total ${tot}`});
+  }
+  return steps;
+}
+function gKru(){
+  const par = {}; VS.forEach(v => par[v] = v);
+  const find = x => par[x] === x ? x : (par[x] = find(par[x]));
+  const steps = []; let tot = 0, used = 0;
+  for (const [u, v, w] of [...GE].sort((a, b) => a[2] - b[2])){
+    if (used === VS.length - 1) break;
+    if (find(u) !== find(v)){ par[find(u)] = find(v); tot += w; used++; steps.push({e: [u, v], both: true, note: `take (${u}, ${v}) = ${w}; total ${tot}`}); }
+    else steps.push({skip: [u, v], note: `skip (${u}, ${v}) = ${w}: ${u} and ${v} are already connected, so it would make a cycle`});
+  }
+  return steps;
+}
+let gSteps = [], gK = 0;
+function gBuild(){
+  const a = $('#g-alg').value, s = $('#g-start').value;
+  $('#g-start').disabled = a === 'kru';
+  gSteps = a === 'dfs' ? gDFS(s) : a === 'bfs' ? gBFS(s) : a === 'dij' ? gDij(s) : a === 'prim' ? gPrim(s) : gKru();
+  gK = 0; gRender();
+}
+function gRender(){
+  const a = $('#g-alg').value, shown = gSteps.slice(0, gK);
+  const onE = new Set(), onV = new Map(); let skipE = null, cur = null;
+  shown.forEach((st, i) => {
+    if (st.e){ onE.add(ek(...st.e)); if (st.both){ onV.set(st.e[0], onV.get(st.e[0]) || ''); onV.set(st.e[1], onV.get(st.e[1]) || ''); } }
+    if (st.v){ onV.set(st.v, a === 'dij' ? st.label : (a === 'prim' ? '' : String(onVOrder(shown, st.v)))); }
+  });
+  const last = shown[shown.length - 1];
+  if (last){ if (last.skip) skipE = ek(...last.skip); cur = last.v || null; }
+  let s = `<svg viewBox="0 0 580 330" width="580" height="330" role="img" aria-label="weighted graph">`;
+  for (const [u, v, w] of GE){
+    const [x1, y1] = GV[u], [x2, y2] = GV[v], k = ek(u, v);
+    const cls = onE.has(k) ? 'on' : (skipE === k ? 'skip' : '');
+    s += `<line class="g-edge ${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+  }
+  for (const [u, v, w] of GE){
+    const [x1, y1] = GV[u], [x2, y2] = GV[v];
+    const diag = x1 !== x2 && y1 !== y2, t = diag ? (u === 'B' && v === 'D' ? 0.5 : 0.72) : 0.5;
+    const lx = x1 + (x2 - x1) * t + (x1 === x2 ? -16 : 0), ly = y1 + (y2 - y1) * t + (y1 === y2 ? -14 : 0);
+    s += `<circle class="g-wbg" cx="${lx}" cy="${ly}" r="12"/><text class="g-w" x="${lx}" y="${ly}">${w}</text>`;
+  }
+  for (const v of VS){
+    const [x, y] = GV[v], on = onV.has(v);
+    s += `<g class="g-v ${on ? 'on' : ''} ${cur === v ? 'cur' : ''}"><circle cx="${x}" cy="${y}" r="22"/><text x="${x}" y="${y}">${v}</text></g>`;
+    if (on && onV.get(v) !== '' && onV.get(v) !== undefined) s += `<g class="t-badge"><circle cx="${x + 22}" cy="${y - 20}" r="11"/><text x="${x + 22}" y="${y - 20}">${onV.get(v)}</text></g>`;
+  }
+  $('#g-view').innerHTML = s + '</svg>';
+  $('#g-log').textContent = shown.map((st, i) => `${i + 1}. ${st.note}`).join('\n');
+  const done = gK === gSteps.length;
+  let res = '';
+  if (a === 'dfs' || a === 'bfs') res = 'Visit order: ' + shown.map(x => x.v).join(', ');
+  if (a === 'dij') res = 'Known in order: ' + shown.map(x => `${x.v}(${x.label})`).join(', ');
+  if (a === 'prim') res = 'MST edges: ' + shown.filter(x => x.e).map(x => `(${x.e[0]}, ${x.e[1]})`).join(', ');
+  if (a === 'kru') res = 'MST edges: ' + shown.filter(x => x.e).map(x => `(${x.e[0]}, ${x.e[1]})`).join(', ');
+  $('#g-result').textContent = gK ? res + (done ? '  ✓ done' : '') : 'Press Step to begin.';
+  $('#g-log').scrollTop = $('#g-log').scrollHeight;
+}
+function onVOrder(shown, v){ return shown.filter(x => x.v).findIndex(x => x.v === v) + 1; }
+$('#g-step').onclick = () => { if (gK < gSteps.length){ gK++; gRender(); } };
+$('#g-run').onclick = () => { gK = gSteps.length; gRender(); };
+$('#g-reset').onclick = () => { gK = 0; gRender(); };
+$('#g-alg').onchange = gBuild; $('#g-start').onchange = gBuild;
+gBuild();
+</script>
+</body>
+</html>

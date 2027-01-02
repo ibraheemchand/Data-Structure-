@@ -1,0 +1,10 @@
+Eigenvalues and Eigenvectors with Applications.
+1. Determinant of Matrices using Row Operations. (Sec 3.1+5.2)
+2. Properties and Applications of Determinant (Area, Volume, Equation of Line, Colinear Points, Equation of Plane, Coplanar Points). (Sec 3.2+3.3)
+3. Eigenvalues and Eigenvectors with their Geometry. (Sec 5.1)
+4. The Characteristic Equation. (Sec 5.2)
+5. Eigenspaces with Geometry, Basis, & Dimension. (Sec 5.1)
+6. Similar Matrices, Diagonalization. (Sec 5.3)
+7. Applications of Diagonalization: (i) Compute A^k; (ii) Markov Chains (Migration Problems, Steady State Vector, Dynamical Systems). (Sec 5.3+5.9+5.6+5.2)
+
+Good luck for your exams!

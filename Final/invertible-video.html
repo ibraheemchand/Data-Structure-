@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invertible transformations video</title>
+<meta name="claude:search" content="A narrated, animated video lesson on invertible linear transformations for a linear algebra course. It plays scene by scene with arrows mapping a domain to a codomain, pivot-highlighted matrices and a step-by-step row reduction of [A | I] to [I | A inverse]. Covers onto and range, one-to-one and kernel, and finding a matrix inverse, like a chalkboard explainer video with a transcript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0e14);--ink:light-dark(#17151f,#ecebf2);--mute:light-dark(#5b5868,#a3a0b2);--line:light-dark(#e6e3ee,#26232f);--d:#17151f;--t:#6ec6ff;--c:#ff7a66;--g:#7dffb2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.top{background:var(--d);color:#f3f1f7}
+.wrap{max-width:1120px;margin:0 auto}
+h1{font:700 clamp(28px,4vw,44px)/1.05 'Space Grotesk',Inter,sans-serif;margin:0 0 6px}
+.meta{color:#b9b5c8;margin:0 0 18px}
+.stage{background:#1e1b28;border-radius:14px;aspect-ratio:16/9;container-type:inline-size;position:relative;overflow:clip;border:1px solid #2c2838}
+.scene{position:relative;min-height:100%;padding:3.6cqw 4.5cqw;display:flex;flex-direction:column;gap:2cqw;font-size:clamp(14px,1.8cqw,22px);line-height:1.4}
+.scene.enter{animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.scene h2{font:700 clamp(20px,3.2cqw,40px)/1.05 'Space Grotesk',Inter,sans-serif;margin:0}
+.scene p{margin:0}
+.center{justify-content:center;align-items:center;text-align:center}
+.center h2{font-size:clamp(28px,5.4cqw,64px)}
+.sub{color:#b9b5c8}
+[data-b]{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+[data-b].on{opacity:1;transform:none}
+svg [data-b]{transform:none}
+.k{color:var(--t)}.o{color:var(--c)}.g{color:var(--g)}
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:1cqw}
+.chip{border:1.5px solid currentColor;border-radius:99px;padding:.35em .9em;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:3cqw;align-items:center;flex:1}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3cqw;flex:1;align-items:start}
+.pts{display:flex;flex-direction:column;gap:1.1em}
+.small{font-size:.85em;color:#b9b5c8}
+.thm{background:rgba(255,255,255,.06);border-radius:10px;padding:.7em 1em}
+.thm small{display:block;color:var(--g);font-weight:600;font-size:.8em;margin-bottom:.2em}
+.ex{display:flex;flex-direction:column;gap:.7em;align-items:flex-start}
+.note{color:var(--c);font-weight:600}
+figure{margin:0;display:flex;flex-direction:column;gap:.4em}
+figcaption{font-weight:600}
+svg.map{width:100%;height:auto;display:block}
+svg .sp{fill:rgba(255,255,255,.035);stroke:rgba(255,255,255,.22);stroke-width:1.5}
+svg .dl{fill:var(--t)}svg .dr{fill:var(--c)}svg .dx{fill:#5d5a68}
+svg .arr{fill:none;stroke:#e9e7f0;stroke-width:2.4}
+svg .arr.back{stroke:var(--c)}svg .arr.kz{stroke:var(--g)}
+svg .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s ease,opacity .3s}
+svg .draw.on{stroke-dashoffset:0}
+svg text{fill:#f3f1f7;font:600 20px Inter,sans-serif}
+svg text.cap{font:700 24px 'Space Grotesk',Inter,sans-serif}
+svg text.dim{fill:#9d99ad;font-weight:500;font-size:17px}
+svg text.o{fill:var(--c)}svg text.g{fill:var(--g)}
+svg .blob{stroke-dasharray:6 6;stroke-width:1.6}
+svg .blob.o{fill:rgba(255,122,102,.14);stroke:var(--c)}
+svg .blob.g{fill:rgba(125,255,178,.12);stroke:var(--g)}
+.m{display:inline-grid;position:relative;padding:.15em .65em;gap:.08em .75em;text-align:center;vertical-align:middle;font:500 1.2em/1.4 Inter,sans-serif}
+.m::before,.m::after{content:"";position:absolute;top:0;bottom:0;width:.4em;border:2px solid #f3f1f7}
+.m::before{left:0;border-right:0}.m::after{right:0;border-left:0}
+.m>span{min-width:1.5em;padding:0 .15em;border-radius:.45em;transition:background .4s,color .4s}
+.m .a{border-left:2px dashed rgba(255,255,255,.45);padding-left:.65em;border-radius:0}
+.m .p{box-shadow:inset 0 0 0 2px var(--g);color:var(--g)}
+.m .h{background:rgba(110,198,255,.2)}
+.m .z{color:var(--c);background:rgba(255,122,102,.14)}
+.m .f{color:var(--c);background:rgba(255,122,102,.14)}
+.m .gg{color:var(--g)}
+.op{font:600 1.05em 'Space Grotesk',Inter,sans-serif;color:var(--t);margin-bottom:.5em}
+.work{display:flex;flex-direction:column;align-items:flex-start;font-size:1.15em}
+.proof{display:flex;flex-direction:column;gap:.8em;font-size:1.15em;max-width:46em}
+.proof span{color:#9d99ad;font-size:.8em;margin-left:.6em}
+.sum{display:flex;flex-direction:column;gap:1.1em}
+.sum>div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:1.4em;align-items:center}
+.big{display:flex;align-items:center;justify-content:center;gap:4cqw;flex-wrap:wrap;font-size:1.6em}
+.arrow{display:flex;flex-direction:column;align-items:center;color:var(--t);font-size:.55em;font-weight:600}
+.arrow b{font-size:2em;line-height:1}
+.eq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7em 2em;font-size:1.2em;flex:1;align-content:center}
+.eq p::before{content:"⇔ ";color:var(--g)}
+.eq p:first-child::before{content:"";}
+.traps{display:flex;flex-direction:column;gap:.8em;font-size:1.05em}
+.traps b{color:var(--c)}
+@container (max-width:620px){.two,.duo{grid-template-columns:minmax(0,1fr)}.eq{grid-template-columns:minmax(0,1fr)}.sum>div{grid-template-columns:minmax(0,1fr);gap:.4em}.scene{padding:20px 16px;gap:14px}}
+.cap{min-height:4.6em;margin:14px 0 12px;font-size:clamp(16px,1.9vw,20px);line-height:1.45;color:#f3f1f7;max-width:62em}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,select{font:600 16px Inter,sans-serif;min-height:44px;border-radius:10px;border:1px solid #3a3548;background:#262231;color:#f3f1f7;padding:0 16px;cursor:pointer}
+button:hover{background:#302b3d}
+button:focus-visible,select:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+#play{background:var(--g);color:#0f2a1c;border-color:var(--g);min-width:110px}
+#play:hover{filter:brightness(.95)}
+#voice[aria-pressed=false]{color:#9d99ad}
+.where{margin-left:auto;color:#b9b5c8;font-size:15px}
+.bar{display:flex;gap:4px;margin-top:14px}
+.bar button{flex:1;min-height:22px;padding:0;border:0;border-radius:4px;background:#2f2b3b;position:relative;overflow:hidden;min-width:0}
+.bar button i{position:absolute;inset:0 auto 0 0;background:var(--t);width:0;transition:width .4s}
+.bar button.cur{outline:1px solid var(--t)}
+.notes h2{font:700 clamp(24px,3vw,34px)/1.1 'Space Grotesk',Inter,sans-serif;margin:0 0 6px}
+.notes .lead{color:var(--mute);margin:0 0 20px;max-width:62ch}
+.tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px 36px}
+.tr section{border-top:2px solid var(--line);padding-top:12px}
+.tr h3{font:700 19px/1.2 'Space Grotesk',Inter,sans-serif;margin:0 0 8px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.tr h3 button{background:transparent;color:var(--ink);border:1px solid var(--line);font-size:14px;min-height:36px;padding:0 12px}
+.tr p{margin:0 0 8px;max-width:70ch}
+@media(max-width:700px){.stage{aspect-ratio:auto}.where{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="band top">
+ <div class="wrap">
+  <h1>Invertible linear transformations</h1>
+  <p class="meta">Onto and range, one-to-one and kernel, and the inverse by row operations · Lay, Sec 1.9, 4.2 and 2.2 · about 6 minutes, narrated</p>
+  <div class="stage"><div id="sc" class="scene center"><h2>Invertible linear transformations</h2><p class="sub">Press Play to start.</p></div></div>
+  <p id="cap" class="cap" aria-live="polite">Press Play to start. Use the arrow keys or Back and Next to step, and Space to pause.</p>
+  <div class="ctl">
+   <button id="play" type="button">Play</button>
+   <button id="prev" type="button" aria-label="Previous step">Back</button>
+   <button id="next" type="button" aria-label="Next step">Next</button>
+   <button id="voice" type="button" aria-pressed="true">Voice on</button>
+   <select id="rate" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
+   <span id="where" class="where">Scene 1 of 15</span>
+  </div>
+  <div id="bar" class="bar" role="group" aria-label="Scenes"></div>
+ </div>
+</div>
+<div class="band notes">
+ <div class="wrap">
+  <h2>Transcript and scenes</h2>
+  <p class="lead">Everything the video says, scene by scene, so you can review it as notes. Press a scene's button to play from there.</p>
+  <div id="tr" class="tr"></div>
+ </div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+
+function svgMap(o){
+  const L=o.L,R=o.R;
+  const dot=(p,cls,side)=>{const c=p[4]||cls,b=p[3]!=null?` data-b="${p[3]}"`:'';
+    let s=`<circle cx="${p[0]}" cy="${p[1]}" r="7.5" class="${c}"${b}/>`;
+    if(p[2])s+=`<text x="${p[0]+(side?16:-16)}" y="${p[1]+6}" text-anchor="${side?'start':'end'}"${b}${c==='dx'?' class="dim"':''}>${p[2]}</text>`;
+    return s};
+  const arr=([i,j,b,c=''])=>{
+    const back=c.includes('back');
+    const [x1,y1]=back?R[i]:L[i],[x2,y2]=back?L[j]:R[j];
+    const mx=(x1+x2)/2,my=back?Math.max(y1,y2)+42:Math.min(y1,y2)-42;
+    const u=(ax,ay,bx,by,d)=>{const l=Math.hypot(bx-ax,by-ay)||1;return [ax+(bx-ax)/l*d,ay+(by-ay)/l*d]};
+    const [sx,sy]=u(x1,y1,mx,my,11),[ex,ey]=u(x2,y2,mx,my,14);
+    const mk=back?'ahb':c.includes('kz')?'ahg':'ah';
+    return `<path d="M${sx.toFixed(1)} ${sy.toFixed(1)} Q${mx} ${my} ${ex.toFixed(1)} ${ey.toFixed(1)}" pathLength="1" class="arr draw ${c}" marker-end="url(#${mk})" data-b="${b}"/>`};
+  return `<svg class="map" viewBox="0 0 600 335" role="img" aria-label="${o.label||'Mapping diagram'}">
+  <defs>${[['ah','#e9e7f0'],['ahb','#ff7a66'],['ahg','#7dffb2']].map(([i,f])=>`<marker id="${i}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${f}"/></marker>`).join('')}</defs>
+  <ellipse cx="140" cy="168" rx="108" ry="128" class="sp"/><ellipse cx="460" cy="168" rx="108" ry="128" class="sp"/>
+  ${o.x||''}
+  <text x="140" y="24" text-anchor="middle" class="cap">${o.ln||'ℝⁿ'}</text><text x="460" y="24" text-anchor="middle" class="cap">${o.rn||'ℝᵐ'}</text>
+  <text x="140" y="325" text-anchor="middle" class="dim">domain</text><text x="460" y="325" text-anchor="middle" class="dim">codomain</text>
+  ${(o.A||[]).map(arr).join('')}
+  ${L.map(p=>dot(p,'dl',false)).join('')}${R.map(p=>dot(p,'dr',true)).join('')}
+  </svg>`;
+}
+
+function mat(r,o={}){
+  const n=r[0].length;
+  return `<span class="m" style="grid-template-columns:repeat(${n},auto)">${r.map((row,i)=>row.map((v,j)=>{
+    const c=[];
+    if(o.aug===j)c.push('a');
+    if(o.piv&&o.piv.includes(i+','+j))c.push('p');
+    if(o.hl===i)c.push('h');
+    if(o.z&&o.z.includes(i)&&(o.aug==null||j<o.aug))c.push('z');
+    if(o.fc&&o.fc.includes(j))c.push('f');
+    if(o.g&&o.aug!=null&&j>=o.aug)c.push('gg');
+    return `<span class="${c.join(' ')}">${v}</span>`}).join('')).join('')}</span>`;
+}
+
+const P2=['0,0','1,1'];
+
+const S=[
+{t:'Introduction',c:'center',
+ h:`<h2 data-b="0">Invertible linear transformations</h2><p class="sub" data-b="0">Lay, Sections 1.9, 4.2 and 2.2</p>
+ <div class="chips"><span data-b="1" class="chip k">Onto and range</span><span data-b="1" class="chip o">One-to-one and kernel</span><span data-b="1" class="chip g">Inverse by row operations</span></div>`,
+ n:['This video covers invertible linear transformations, from Sections 1.9, 4.2 and 2.2 of Lay.',
+    'There are three ideas: onto and range, one-to-one and kernel, and finding an inverse with row operations. At the end they snap together into one big theorem.']},
+
+{t:'What T does',
+ h:`<h2>A linear transformation T(x) = Ax</h2><div class="two">
+ ${svgMap({label:'T maps dots in the domain to dots in the codomain',L:[[110,115],[165,170],[110,230]],R:[[440,130],[482,178],[440,222],[520,262,'not hit',2,'dx']],A:[[0,0,0],[1,1,0],[2,2,0]],
+   x:`<ellipse cx="452" cy="176" rx="54" ry="80" class="blob o" data-b="2"/><text x="452" y="84" text-anchor="middle" class="o" data-b="2">range</text>`})}
+ <div class="pts"><p data-b="0"><b class="k">T(x) = Ax</b>, where A is m×n</p>
+ <p data-b="1"><b class="k">Domain ℝⁿ</b>: where the inputs x live</p>
+ <p data-b="1"><b class="o">Codomain ℝᵐ</b>: where outputs are allowed to land</p>
+ <p data-b="2"><b class="o">Range</b>: the outputs actually hit. For T(x) = Ax, range = Col A</p></div></div>`,
+ n:['A linear transformation T takes a vector x in Rⁿ and sends it to T(x) = Ax in Rᵐ. Here A is an m×n matrix.',
+    'Rⁿ is the domain, where the inputs live. Rᵐ is the codomain, where outputs are allowed to land.',
+    'The range is the set of outputs that actually get hit. For T(x) = Ax, the range is Col A, the span of the columns of A. Notice one dot on the right is never hit.']},
+
+{t:'Onto',
+ h:`<h2>Onto: every output gets hit</h2>
+ <p data-b="0"><b class="k">T is onto ℝᵐ</b> when every b in ℝᵐ is hit <b>at least once</b>, so Ax = b has a solution for every b.</p>
+ <div class="duo">
+  <figure data-b="1">${svgMap({label:'Onto: every output dot receives an arrow',L:[[110,110],[160,170],[110,230]],R:[[450,135],[460,215]],A:[[0,0,1],[1,1,1],[2,1,1]]})}<figcaption class="g">Onto: range = whole codomain</figcaption></figure>
+  <figure data-b="2">${svgMap({label:'Not onto: one output dot is never reached',L:[[120,130],[120,210]],R:[[450,105],[482,170],[450,240,'never hit',null,'dx']],A:[[0,0,2],[1,1,2]]})}<figcaption class="o">Not onto: some b is never reached</figcaption></figure>
+ </div>`,
+ n:['T is onto Rᵐ if every b in the codomain is hit by at least one x. In other words, Ax = b has a solution for every b.',
+    'Onto means the range is the whole codomain. Here every dot on the right receives an arrow.',
+    'Not onto: some b is never reached, so Ax = b has no solution for that b. Onto is an existence question: does a solution exist?']},
+
+{t:'Testing onto',
+ h:`<h2>Test for onto: a pivot in every row</h2>
+ <div class="thm" data-b="0"><small>Theorem 12a, Sec 1.9</small>T is onto ℝᵐ ⇔ the columns of A span ℝᵐ ⇔ <b class="g">A has a pivot in every row</b></div>
+ <div class="duo">
+  <div class="ex" data-b="1"><div>A = ${mat([[1,0,2],[0,1,3]],{piv:P2})}</div><p>A pivot in both rows, so T maps ℝ³ <b class="g">onto ℝ²</b></p></div>
+  <div class="ex" data-b="2"><div>B = ${mat([[1,2],[2,4]])} ~ ${mat([[1,2],[0,0]],{piv:['0,0'],z:[1]})}</div><p>Row 2 has no pivot, so <b class="o">not onto</b>. The range is only a line.</p></div>
+ </div>
+ <p class="note" data-b="3">More rows than columns ⇒ never onto</p>`,
+ n:['How to test it: row reduce A. Theorem 12a says T is onto Rᵐ exactly when the columns of A span Rᵐ, which means A has a pivot in every row.',
+    'Example: A = [1 0 2; 0 1 3] has a pivot in both rows, so T maps R³ onto R².',
+    'Counterexample: B = [1 2; 2 4] reduces to [1 2; 0 0]. The second row has no pivot, so the range is only a line, and T is not onto.',
+    'Quick fact: if A has more rows than columns, it can never be onto. There are not enough columns to put a pivot in every row.']},
+
+{t:'One-to-one',
+ h:`<h2>One-to-one: no output is hit twice</h2>
+ <p data-b="0"><b class="o">T is one-to-one</b> when every b is hit <b>at most once</b>, so Ax = b never has two different solutions.</p>
+ <div class="duo">
+  <figure data-b="1">${svgMap({label:'One-to-one: no output dot gets two arrows',L:[[120,130],[120,210]],R:[[450,105],[482,170],[450,240]],A:[[0,0,1],[1,2,1]]})}<figcaption class="g">One-to-one: different inputs, different outputs</figcaption></figure>
+  <figure data-b="2">${svgMap({label:'Not one-to-one: u and v land on the same b',L:[[115,120,'u'],[115,220,'v']],R:[[465,170,'b']],A:[[0,0,2],[1,0,2]]})}<figcaption class="o">Not one-to-one: u ≠ v but T(u) = T(v)</figcaption></figure>
+ </div>`,
+ n:['T is one-to-one if every b is hit at most once. Different inputs always give different outputs.',
+    'Here no dot on the right gets two arrows, so T is one-to-one. It is fine that one dot gets no arrow at all.',
+    'Here u and v both land on the same b, so T is not one-to-one. This is a uniqueness question: Ax = b has at most one solution.']},
+
+{t:'Kernel',
+ h:`<h2>The kernel: everything T sends to 0</h2><div class="two">
+ ${svgMap({label:'The kernel is the set of inputs sent to the zero vector',L:[[122,112,'x₁'],[95,172,'0',1],[132,228,'x₂'],[198,150]],R:[[472,170,'0'],[492,250]],A:[[0,0,0,'kz'],[2,0,0,'kz'],[1,0,1,'kz'],[3,1,0]],
+   x:`<ellipse cx="118" cy="170" rx="52" ry="88" class="blob g" data-b="0"/><text x="118" y="70" text-anchor="middle" class="g" data-b="0">kernel</text>`})}
+ <div class="pts"><p data-b="0"><b class="g">ker T</b> = {x : T(x) = 0} = <b>Nul A</b></p>
+ <p data-b="0" class="small">For any linear T : V → W (Sec 4.2), ker T is a subspace of V and the range is a subspace of W.</p>
+ <p data-b="1">T(0) = 0, so <b>0 is always in the kernel</b></p>
+ <div class="thm" data-b="2"><small>Theorem 11, Sec 1.9</small>T is one-to-one ⇔ <b class="g">ker T = {0}</b> ⇔ Ax = 0 has only the trivial solution</div></div></div>`,
+ n:['The kernel of T is every x that T sends to the zero vector. For T(x) = Ax, the kernel is Nul A, the solutions of Ax = 0. Section 4.2 uses the same idea for any linear T from V to W: the kernel is a subspace of V, and the range is a subspace of W.',
+    'The zero vector is always in the kernel, because T(0) = 0. The real question is whether anything else is.',
+    'Theorem 11: T is one-to-one if and only if the kernel is only {0}, meaning Ax = 0 has only the trivial solution.']},
+
+{t:'Why the kernel decides',
+ h:`<h2>Why the kernel decides one-to-one</h2><div class="proof">
+ <p data-b="0">Suppose T(u) = T(v)</p>
+ <p data-b="1">T(u) − T(v) = 0 ⟹ T(u − v) = 0 <span>by linearity</span></p>
+ <p data-b="1">so <b class="g">u − v is in ker T</b></p>
+ <p data-b="2">ker T = {0} ⟹ u − v = 0 ⟹ <b class="g">u = v</b> ✓</p>
+ <p data-b="3" class="o">If x ≠ 0 is in ker T, then T(x) = 0 = T(0): x and 0 collide ✗</p></div>`,
+ n:['Why does the kernel decide it? Suppose two inputs u and v give the same output: T(u) = T(v).',
+    'Subtract them and use linearity: T(u − v) = 0. So u − v lives in the kernel.',
+    'If the kernel is only zero, then u − v = 0, so u = v. Two different inputs can never collide, which is exactly one-to-one.',
+    'And the other way: if some nonzero x is in the kernel, then T(x) = T(0) = 0, so x and 0 collide. A kernel with anything besides zero breaks one-to-one.']},
+
+{t:'Testing one-to-one',
+ h:`<h2>Test for one-to-one: a pivot in every column</h2>
+ <div class="thm" data-b="0"><small>Theorem 12b, Sec 1.9</small>T is one-to-one ⇔ the columns of A are linearly independent ⇔ <b class="g">a pivot in every column</b> (no free variables)</div>
+ <div class="duo">
+  <div class="ex" data-b="1"><div>C = ${mat([[1,0],[0,1],[1,1]])} ~ ${mat([[1,0],[0,1],[0,0]],{piv:P2})}</div><p>A pivot in both columns, so <b class="g">one-to-one</b>. But 3 rows and only 2 pivots, so <b class="o">not onto ℝ³</b>.</p></div>
+  <div class="ex" data-b="2"><div>B ~ ${mat([[1,2],[0,0]],{piv:['0,0'],fc:[1]})}</div><p>x₂ is free, so the kernel contains (−2, 1). <b class="o">Not one-to-one.</b></p></div>
+ </div>
+ <p class="note" data-b="3">More columns than rows ⇒ never one-to-one</p>`,
+ n:['The test is Theorem 12b: T is one-to-one exactly when the columns of A are linearly independent, which means a pivot in every column and no free variables.',
+    'C = [1 0; 0 1; 1 1] has a pivot in both columns, so it is one-to-one. But it has three rows and only two pivots, so it is not onto R³.',
+    'B = [1 2; 2 4] reduces to [1 2; 0 0]. Column 2 is free, and the kernel contains (−2, 1), because B times (−2, 1) is the zero vector. So B is not one-to-one.',
+    'Quick fact: if A has more columns than rows, it can never be one-to-one. There will always be a free variable.']},
+
+{t:'Rows vs columns',
+ h:`<h2>Rows decide onto, columns decide one-to-one</h2><div class="sum">
+ <div data-b="0"><div>${mat([[1,0,2],[0,1,3]],{piv:P2})}</div><p><b class="k">Pivot in every row</b> → onto. Existence: Ax = b always has a solution.</p></div>
+ <div data-b="0"><div>${mat([[1,0],[0,1],[0,0]],{piv:P2})}</div><p><b class="o">Pivot in every column</b> → one-to-one. Uniqueness: never two solutions.</p></div>
+ <div data-b="1"><div>${mat([[1,0],[0,1]],{piv:P2})}</div><p><b class="g">Both</b> → rows = columns, so A must be square: n×n with n pivots.</p></div></div>
+ <p class="note" data-b="2">For a square matrix: onto ⇔ one-to-one</p>`,
+ n:['Here is the whole story so far. A pivot in every row gives onto. A pivot in every column gives one-to-one.',
+    'To have both at once, the number of pivots must equal the number of rows and the number of columns. So only a square matrix can be both.',
+    'And for a square n×n matrix, the two conditions are the same thing: n pivots fill every row and every column at once. So for square matrices, onto and one-to-one are equivalent.']},
+
+{t:'Invertible T',
+ h:`<h2>An invertible T can be undone</h2><div class="two">
+ ${svgMap({label:'T goes forward and S brings every output back',ln:'ℝⁿ',rn:'ℝⁿ',L:[[110,115],[150,170],[110,228]],R:[[440,115],[480,170],[440,228]],A:[[0,0,0],[1,1,0],[2,2,0],[0,0,0,'back'],[1,1,0,'back'],[2,2,0,'back']],
+   x:`<text x="300" y="58" text-anchor="middle" data-b="0">T</text><text x="300" y="300" text-anchor="middle" class="o" data-b="0">S = T⁻¹</text>`})}
+ <div class="pts"><p data-b="0"><b>S(T(x)) = x</b> and <b>T(S(x)) = x</b> for every x</p>
+ <p data-b="1">Needs <b class="k">onto</b> (every output can be traced back) and <b class="o">one-to-one</b> (only one way back)</p>
+ <div class="thm" data-b="2"><small>Theorem 9, Sec 2.3</small>T is invertible ⇔ A is invertible, and then <b class="g">S(x) = A⁻¹x</b></div></div></div>`,
+ n:['A transformation T from Rⁿ to Rⁿ is invertible if some S undoes it: S(T(x)) = x and T(S(x)) = x for every x.',
+    'That needs T to be onto, so every output can be traced back, and one-to-one, so there is only one way back.',
+    'Theorem 9 in Section 2.3: T is invertible exactly when its matrix A is invertible, and then the inverse is S(x) = A⁻¹x. So we need a way to compute A⁻¹.']},
+
+{t:'The algorithm',c:'center',
+ h:`<h2>Finding A⁻¹ with row operations</h2>
+ <div class="big"><div data-b="0">${mat([['A','I']],{aug:1})}</div><div class="arrow" data-b="1"><b>→</b>row reduce</div><div data-b="1">${mat([['I','A⁻¹']],{aug:1,g:true})}</div></div>
+ <p data-b="1">The same row operations turn <b class="k">A into I</b> and <b class="g">I into A⁻¹</b>.</p>
+ <p data-b="2" class="note">If the left side can't become I, A has no inverse.</p>`,
+ n:['The algorithm from Section 2.2: write A and the identity side by side as [A | I]. Then row reduce the whole thing.',
+    'If the left side turns into I, the right side has become A⁻¹. The row operations that turn A into I also turn I into A⁻¹.',
+    'If the left side can never become I, then A is not invertible.']},
+
+{t:'Worked example',
+ h:`<h2>Example: A = [1 2; 3 7]</h2><div class="two"><div id="wk" class="work"></div>
+ <div class="pts"><p data-b="0">Goal: turn the left block into I</p>
+ <p data-b="3"><b class="g">A⁻¹ = ${mat([[7,'−2'],['−3',1]])}</b></p>
+ <p data-b="4" class="small">Check: ${mat([[1,2],[3,7]])} ${mat([[7,'−2'],['−3',1]])} = ${mat([[1,0],[0,1]])} ✓</p></div></div>`,
+ on(b,el){
+   const st=[[[1,2,1,0],[3,7,0,1]],[[1,2,1,0],[0,1,'−3',1]],[[1,0,7,'−2'],[0,1,'−3',1]]];
+   const ops=['Start: [A | I]','R₂ → R₂ − 3R₁','R₁ → R₁ − 2R₂'];
+   const i=Math.min(b,2);
+   el.querySelector('#wk').innerHTML=`<div class="op">${b>=3?'Left side is I, so right side is A⁻¹':ops[i]}</div>`+mat(st[i],{aug:2,hl:b===1?1:b===2?0:-1,g:b>=3,piv:b>=2?P2:[]});
+ },
+ n:['Example: A = [1 2; 3 7]. Start with [A | I].',
+    'Clear the 3 under the first pivot: replace row 2 with row 2 minus 3 times row 1. Row 2 becomes [0 1 | −3 1].',
+    'Clear the 2 above the second pivot: replace row 1 with row 1 minus 2 times row 2. Row 1 becomes [1 0 | 7 −2].',
+    'The left side is now I, so the right side is A⁻¹ = [7 −2; −3 1].',
+    'Always check by multiplying A times A⁻¹. Row 1 gives 1·7 + 2·(−3) = 1 and 1·(−2) + 2·1 = 0. Row 2 gives 3·7 + 7·(−3) = 0 and 3·(−2) + 7·1 = 1. That is I, so the answer is right.']},
+
+{t:'When it fails',
+ h:`<h2>When there is no inverse: B = [1 2; 2 4]</h2><div class="two"><div id="wk" class="work"></div>
+ <div class="pts"><p data-b="1" class="o">A zero row on the left: it can never become I</p>
+ <p data-b="2"><b class="o">B is not invertible.</b> It matches everything earlier: B is not onto, not one-to-one, and ker B contains (−2, 1).</p></div></div>`,
+ on(b,el){
+   const st=[[[1,2,1,0],[2,4,0,1]],[[1,2,1,0],[0,0,'−2',1]]];
+   const i=Math.min(b,1);
+   el.querySelector('#wk').innerHTML=`<div class="op">${['Start: [B | I]','R₂ → R₂ − 2R₁'][i]}</div>`+mat(st[i],{aug:2,hl:b===1?1:-1,z:i?[1]:[],piv:i?['0,0']:[]});
+ },
+ n:['What if the matrix is not invertible? Try B = [1 2; 2 4]. Start with [B | I].',
+    'Row 2 minus 2 times row 1 gives [0 0 | −2 1]. The left side now has a row of zeros.',
+    'The left side can never become I, so B has no inverse. That matches what we saw before: B is not onto, it is not one-to-one, and its kernel contains (−2, 1).']},
+
+{t:'The big theorem',
+ h:`<h2>For a square n×n matrix A, these all go together</h2>
+ <div class="eq">
+  <p data-b="0"><b class="g">A is invertible</b></p><p data-b="1">T(x) = Ax is invertible</p>
+  <p data-b="1">T is onto ℝⁿ</p><p data-b="1">T is one-to-one</p>
+  <p data-b="1">ker T = {0}</p><p data-b="1">A has n pivots</p>
+  <p data-b="1">The columns span ℝⁿ</p><p data-b="1">The columns are independent</p>
+  <p data-b="1">[A | I] reduces to [I | A⁻¹]</p>
+ </div>
+ <p class="note" data-b="2">One true ⇒ all true. One false ⇒ all false.</p>`,
+ n:['Putting it together for a square n×n matrix A: all of these statements are equivalent. This is part of the Invertible Matrix Theorem.',
+    'A is invertible, T is invertible, T is onto, T is one-to-one, the kernel is only zero, A has n pivots, the columns span Rⁿ, the columns are independent, and [A | I] reduces to [I | A⁻¹].',
+    'If one of them is true, they are all true. If one fails, they all fail.']},
+
+{t:'Exam traps',
+ h:`<h2>Exam traps</h2><div class="traps">
+ <p data-b="0"><b>Onto ⇔ one-to-one only for square matrices.</b> A 3×2 matrix can be one-to-one without being onto.</p>
+ <p data-b="1"><b>The kernel always contains 0.</b> The test is whether it contains anything else.</p>
+ <p data-b="1"><b>Don't swap them:</b> rows go with onto, columns go with one-to-one.</p>
+ <p data-b="2"><b>Non-square matrices are never invertible</b>, and always check A·A⁻¹ = I.</p></div>`,
+ n:['Exam traps. First: onto and one-to-one are only equivalent for square matrices. A 3×2 matrix can be one-to-one without being onto.',
+    'Second: the kernel always contains zero, so the real test is whether the kernel is just {0}. Third: rows go with onto, columns go with one-to-one. Do not swap them.',
+    'Finally: a non-square matrix is never invertible, and always check that A times A⁻¹ gives I. That is the end of the video.']}
+];
+
+const flat=[];S.forEach((s,i)=>s.n.forEach((_,b)=>flat.push([i,b])));
+const sc=$('sc'),cap=$('cap'),where=$('where'),bar=$('bar'),playB=$('play'),voiceB=$('voice'),rateS=$('rate');
+let cur=0,scene=-1,playing=false,gen=0,tm=null,ended=false,voice='speechSynthesis' in window,vc=null;
+if(!voice){voiceB.setAttribute('aria-pressed','false');voiceB.textContent='Voice off';voiceB.disabled=true}
+
+bar.innerHTML=S.map((s,i)=>`<button type="button" data-s="${i}" aria-label="Scene ${i+1}: ${s.t}" title="${s.t}"><i></i></button>`).join('');
+const segs=[...bar.children];
+$('tr').innerHTML=S.map((s,i)=>`<section><h3>${s.t}<button type="button" data-s="${i}">Play from here</button></h3>${s.n.map(p=>`<p>${p}</p>`).join('')}</section>`).join('');
+
+function show(i){
+  i=Math.max(0,Math.min(flat.length-1,i));
+  const [s,b]=flat[i];
+  if(s!==scene){scene=s;sc.className='scene '+(S[s].c||'');sc.innerHTML=S[s].h;void sc.offsetWidth;sc.classList.add('enter')}
+  S[s].on&&S[s].on(b,sc);
+  void sc.offsetWidth;
+  sc.querySelectorAll('[data-b]').forEach(e=>e.classList.toggle('on',+e.dataset.b<=b));
+  cur=i;cap.textContent=S[s].n[b];
+  segs.forEach((g,k)=>{g.firstChild.style.width=(k<s?100:k>s?0:(b+1)/S[s].n.length*100)+'%';g.classList.toggle('cur',k===s)});
+  where.textContent=`Scene ${s+1} of ${S.length} · ${S[s].t}`;
+}
+
+function say(t){
+  return t.replace(/R([ⁿᵐ²³])/g,(m,x)=>' R '+({'ⁿ':'n','ᵐ':'m','²':'2','³':'3'})[x]+' ')
+   .replace(/A⁻¹/g,'A inverse').replace(/(\d)×(\d)/g,'$1 by $2').replace(/m×n/g,'m by n').replace(/n×n/g,'n by n')
+   .replace(/\{0\}/g,'just the zero vector').replace(/\b([TS])\(/g,'$1 of (').replace(/−/g,' minus ')
+   .replace(/=/g,' equals ').replace(/·/g,' times ').replace(/[\[\]|;()]/g,' , ');
+}
+function pickVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));vc=v.find(x=>/natural/i.test(x.name))||v.find(x=>/google us/i.test(x.name))||v.find(x=>x.lang==='en-US')||v[0]||null}catch(e){}}
+if(voice){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}}
+
+function hush(){try{voice&&speechSynthesis.cancel()}catch(e){}}
+function run(){
+  const tok=++gen;clearTimeout(tm);hush();
+  const [s,b]=flat[cur],txt=S[s].n[b],rate=+rateS.value;
+  const est=Math.max(3200,txt.split(/\s+/).length*430/rate);
+  const go=()=>{if(tok!==gen||!playing)return;gen++;
+    if(cur>=flat.length-1){stop(true);return}
+    show(cur+1);run()};
+  const on=voiceB.getAttribute('aria-pressed')==='true';
+  if(voice&&on){
+    setTimeout(()=>{if(tok!==gen)return;try{
+      const u=new SpeechSynthesisUtterance(say(txt));u.rate=rate;if(vc)u.voice=vc;
+      u.onend=u.onerror=()=>{if(tok===gen){clearTimeout(tm);tm=setTimeout(go,700)}};
+      speechSynthesis.speak(u)}catch(e){}},80);
+    tm=setTimeout(go,est*2.2+4000);
+  }else tm=setTimeout(go,est);
+}
+function stop(end){playing=false;gen++;clearTimeout(tm);hush();ended=!!end;playB.textContent=end?'Replay':'Play'}
+function toggle(){
+  if(playing){stop();return}
+  if(ended&&cur>=flat.length-1)show(0);
+  ended=false;playing=true;playB.textContent='Pause';run();
+}
+function step(d){show(cur+d);if(playing)run();else hush()}
+function jump(s){show(flat.findIndex(f=>f[0]===s));if(!playing)toggle();else run()}
+
+playB.addEventListener('click',toggle);
+$('prev').addEventListener('click',()=>step(-1));
+$('next').addEventListener('click',()=>step(1));
+voiceB.addEventListener('click',()=>{const on=voiceB.getAttribute('aria-pressed')!=='true';voiceB.setAttribute('aria-pressed',on);voiceB.textContent=on?'Voice on':'Voice off';if(playing)run()});
+rateS.addEventListener('change',()=>{if(playing)run()});
+bar.addEventListener('click',e=>{const t=e.target.closest('[data-s]');if(t){show(flat.findIndex(f=>f[0]===+t.dataset.s));if(playing)run()}});
+$('tr').addEventListener('click',e=>{const t=e.target.closest('[data-s]');if(t){jump(+t.dataset.s);window.scrollTo({top:0,behavior:'smooth'})}});
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('select'))return;
+  if(e.key===' '&&!e.target.closest('button')){e.preventDefault();toggle()}
+  else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);
+});
+
+const H=window.claude&&window.claude.hot;
+if(H){H.snapshot(()=>({cur}));H.ready?H.ready(d=>show((d&&d.cur)|0)):show(0)}else show(0);
+}
+</script>
+</body>
+</html>

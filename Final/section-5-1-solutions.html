@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 5.1 Solutions</title>
+<meta name="claude:search" content="Step-by-step worked solutions to all 48 exercises in Section 5.1, Eigenvectors and Eigenvalues, of Lay's Linear Algebra and Its Applications. Each exercise shows the row reduction or check, then the final answer, with true/false reasons and short proofs. Readers can hide the solutions to practise first. It reads like a solutions manual on graph paper.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/*
+VOICE: a tutor's solutions manual, every step shown, nothing skipped.
+IDEA: the worked-solutions pages at the back of a course pack, on graph paper.
+PICTURE: the at-a-glance answer grid, then one card per exercise.
+COLOUR and TYPE: white graph paper, blue pen for steps, magenta for final answers; Plex Sans, Source Serif, Plex Mono.
+LAYOUT: title band with answer grid, section links, exercise cards in book order.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10151c);--grid:light-dark(#e8eef7,#18212c);
+--ink:light-dark(#17202b,#e7ecf3);--mute:light-dark(#566275,#9ba8b9);
+--blue:light-dark(#1d5bd8,#86abff);--red:light-dark(#cc3526,#ff8d7f);--mag:light-dark(#a02f7c,#ec92d5);
+--panel:light-dark(#f3f6fb,#161e28);--line:light-dark(#d5ddea,#2a3545);--ok:light-dark(#1d7a46,#6fd39b);
+--fh:"IBM Plex Sans",system-ui,sans-serif;--fb:"Source Serif 4",Georgia,serif;--fm:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--fb);overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+.paper{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{font-family:var(--fh);font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+h3{font-size:18px}
+p{margin:10px 0;max-width:70ch}
+.lede{font-size:18px;color:var(--mute)}
+.tag{font:500 14px var(--fh);color:var(--mute);margin-bottom:8px}
+a{color:var(--blue)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+nav.scroll a,nav.scroll button{flex:none;font:500 14px var(--fh);text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:6px;min-height:40px;display:inline-flex;align-items:center;border:0;background:none;cursor:pointer}
+nav.scroll a:hover,nav.scroll button:hover{background:var(--panel)}
+nav.scroll button{border:1px solid var(--line);margin-left:auto}
+nav.scroll button[aria-pressed=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+@media (min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.num{font-family:var(--fm);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:22px}
+.grid a{display:block;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.35}
+.grid a:hover{border-color:var(--blue)}
+.grid b{font:600 13px var(--fh);color:var(--mute);display:block}
+section.grp{border-top:1px solid var(--line)}
+.ex{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:18px;background:var(--bg)}
+.ex h3{display:flex;gap:10px;align-items:baseline}
+.ex h3 span{font:500 14px var(--fh);color:var(--mute)}
+.q{margin-top:6px}
+.sol{border-top:1px dashed var(--line);margin-top:12px;padding-top:6px}
+.sol ol{padding-left:22px;margin:8px 0}
+.sol li{margin:6px 0}
+.ans{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:8px;border:1.5px solid var(--mag);color:var(--mag);font:500 15px var(--fh)}
+.ans mjx-container{color:var(--mag)}
+body.hide .sol{display:none}
+body.hide .grid i{visibility:hidden}
+.tf{width:100%;border-collapse:collapse;font-size:16px}
+.tf th,.tf td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tf th{font:600 14px var(--fh);color:var(--mute)}
+.T{color:var(--ok);font:600 15px var(--fh)}.F{color:var(--red);font:600 15px var(--fh)}
+body.hide .tf .hid{visibility:hidden}
+.note{font-size:15px;color:var(--mute)}
+.fig{position:relative;height:300px;border:1px solid var(--line);border-radius:10px;margin-top:10px;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding-block:2px}
+@media (max-width:600px){body{font-size:16px}.ex{padding:14px}.tf{font-size:14px}}
+</style>
+</head>
+<body>
+
+<header class="band paper">
+  <div class="wrap">
+    <div class="tag">Lay, Lay &amp; McDonald · Section 5.1, Eigenvectors and Eigenvalues</div>
+    <h1>Section 5.1 exercises, solved step by step</h1>
+    <p class="lede">All 48 exercises in book order. Each one shows the method, the working, a check, and the final answer in a magenta box. Use "Hide solutions" to try a question first. Eigenvectors are never unique: any nonzero multiple of the vector given here is also correct.</p>
+    <div class="grid" id="answers" aria-label="All answers at a glance"></div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Exercise groups">
+  <a href="#g1">1–8 · Checks</a><a href="#g2">9–16 · Eigenspaces</a><a href="#g3">17–20 · No calculation</a><a href="#g4">21–30 · True/False</a><a href="#g5">31–42 · Proofs</a><a href="#g6">43–44 · Figures</a><a href="#g7">45–48 · Matrix program</a>
+  <button id="hideBtn" aria-pressed="false">Hide solutions</button>
+</nav>
+
+<!-- ===================== 1-8 ===================== -->
+<section class="band grp" id="g1">
+<div class="wrap">
+  <h2>Exercises 1–8: is it an eigenvalue or an eigenvector?</h2>
+  <p><b>Method.</b> For "is v an eigenvector?", compute \(A\mathbf v\) and see whether it is a multiple of v. For "is λ an eigenvalue?", row reduce \(A-\lambda I\). If there is a free variable, \((A-\lambda I)\mathbf x=\mathbf 0\) has a nontrivial solution and λ is an eigenvalue.</p>
+
+  <article class="ex" id="e1"><h3>Exercise 1</h3>
+    <div class="q">Is λ = 2 an eigenvalue of \(\begin{bmatrix}3&2\\3&8\end{bmatrix}\)?</div>
+    <div class="sol"><ol>
+      <li>\(A-2I=\begin{bmatrix}1&2\\3&6\end{bmatrix}\).</li>
+      <li>Row 2 is 3 × row 1, so \(R_2-3R_1\) gives \(\begin{bmatrix}1&2\\0&0\end{bmatrix}\). Column 2 has no pivot, so \(x_2\) is free.</li>
+      <li>A free variable means a nontrivial solution exists. One is \(x_1=-2x_2\), giving \(\mathbf x=(-2,1)\).</li>
+      <li>Check: \(A(-2,1)=(-6+2,\,-6+8)=(-4,2)=2(-2,1)\).</li>
+    </ol><span class="ans">Yes. λ = 2 is an eigenvalue because \(A-2I\) is not invertible.</span></div></article>
+
+  <article class="ex" id="e2"><h3>Exercise 2</h3>
+    <div class="q">Is λ = −2 an eigenvalue of \(\begin{bmatrix}7&3\\3&-1\end{bmatrix}\)?</div>
+    <div class="sol"><ol>
+      <li>\(A-(-2)I=A+2I=\begin{bmatrix}9&3\\3&1\end{bmatrix}\).</li>
+      <li>Row 1 is 3 × row 2, so it reduces to \(\begin{bmatrix}3&1\\0&0\end{bmatrix}\): one free variable.</li>
+      <li>Solution: \(x_2=-3x_1\), for example \(\mathbf x=(-1,3)\).</li>
+      <li>Check: \(A(-1,3)=(-7+9,\,-3-3)=(2,-6)=-2(-1,3)\).</li>
+    </ol><span class="ans">Yes. \((A+2I)\mathbf x=\mathbf 0\) has a nontrivial solution.</span></div></article>
+
+  <article class="ex" id="e3"><h3>Exercise 3</h3>
+    <div class="q">Is \(\begin{bmatrix}1\\4\end{bmatrix}\) an eigenvector of \(\begin{bmatrix}-3&1\\-3&8\end{bmatrix}\)? If so, find the eigenvalue.</div>
+    <div class="sol"><ol>
+      <li>\(A\mathbf v=\begin{bmatrix}-3(1)+1(4)\\-3(1)+8(4)\end{bmatrix}=\begin{bmatrix}1\\29\end{bmatrix}\).</li>
+      <li>For \((1,29)=\lambda(1,4)\), the first entry needs λ = 1 but the second needs λ = 29/4. No single λ works.</li>
+    </ol><span class="ans">No. Av is not a multiple of v.</span></div></article>
+
+  <article class="ex" id="e4"><h3>Exercise 4</h3>
+    <div class="q">Is \(\begin{bmatrix}-1\\1\end{bmatrix}\) an eigenvector of \(\begin{bmatrix}4&2\\2&4\end{bmatrix}\)? If so, find the eigenvalue.</div>
+    <div class="sol"><ol>
+      <li>\(A\mathbf v=\begin{bmatrix}-4+2\\-2+4\end{bmatrix}=\begin{bmatrix}-2\\2\end{bmatrix}\).</li>
+      <li>\((-2,2)=2(-1,1)\).</li>
+    </ol><span class="ans">Yes, with eigenvalue λ = 2.</span></div></article>
+
+  <article class="ex" id="e5"><h3>Exercise 5</h3>
+    <div class="q">Is \(\begin{bmatrix}4\\-3\\1\end{bmatrix}\) an eigenvector of \(\begin{bmatrix}3&7&9\\-4&-5&1\\2&4&4\end{bmatrix}\)? If so, find the eigenvalue.</div>
+    <div class="sol"><ol>
+      <li>Row 1: \(3(4)+7(-3)+9(1)=12-21+9=0\).</li>
+      <li>Row 2: \(-4(4)-5(-3)+1(1)=-16+15+1=0\).</li>
+      <li>Row 3: \(2(4)+4(-3)+4(1)=8-12+4=0\).</li>
+      <li>So \(A\mathbf v=\mathbf 0=0\cdot\mathbf v\), and v is nonzero.</li>
+    </ol><span class="ans">Yes, with eigenvalue λ = 0. (So A is not invertible.)</span></div></article>
+
+  <article class="ex" id="e6"><h3>Exercise 6</h3>
+    <div class="q">Is \(\begin{bmatrix}1\\-2\\1\end{bmatrix}\) an eigenvector of \(\begin{bmatrix}2&6&7\\3&2&7\\5&6&4\end{bmatrix}\)? If so, find the eigenvalue.</div>
+    <div class="sol"><ol>
+      <li>Row 1: \(2-12+7=-3\). Row 2: \(3-4+7=6\). Row 3: \(5-12+4=-3\).</li>
+      <li>\(A\mathbf v=(-3,6,-3)=-3(1,-2,1)\).</li>
+    </ol><span class="ans">Yes, with eigenvalue λ = −3.</span></div></article>
+
+  <article class="ex" id="e7"><h3>Exercise 7</h3>
+    <div class="q">Is λ = 4 an eigenvalue of \(\begin{bmatrix}3&0&-1\\2&3&1\\-3&4&5\end{bmatrix}\)? If so, find one corresponding eigenvector.</div>
+    <div class="sol"><ol>
+      <li>\(A-4I=\begin{bmatrix}-1&0&-1\\2&-1&1\\-3&4&1\end{bmatrix}\).</li>
+      <li>\(R_2+2R_1\to(0,-1,-1)\) and \(R_3-3R_1\to(0,4,4)\). Then \(R_3+4R_2\to(0,0,0)\).</li>
+      <li>Scale rows 1 and 2 by −1: \(\begin{bmatrix}1&0&1\\0&1&1\\0&0&0\end{bmatrix}\). \(x_3\) is free, so 4 is an eigenvalue.</li>
+      <li>\(x_1=-x_3,\ x_2=-x_3\). Take \(x_3=1\): \(\mathbf x=(-1,-1,1)\).</li>
+      <li>Check: \(A(-1,-1,1)=(-3-1,\,-2-3+1,\,3-4+5)=(-4,-4,4)=4\mathbf x\).</li>
+    </ol><span class="ans">Yes. One eigenvector is \((-1,-1,1)\).</span></div></article>
+
+  <article class="ex" id="e8"><h3>Exercise 8</h3>
+    <div class="q">Is λ = 3 an eigenvalue of \(\begin{bmatrix}1&2&2\\3&-2&1\\0&1&1\end{bmatrix}\)? If so, find one corresponding eigenvector.</div>
+    <div class="sol"><ol>
+      <li>\(A-3I=\begin{bmatrix}-2&2&2\\3&-5&1\\0&1&-2\end{bmatrix}\).</li>
+      <li>\(R_1\div(-2)\to(1,-1,-1)\). \(R_2-3R_1\to(0,-2,4)\), then \(R_2\div(-2)\to(0,1,-2)\). \(R_3-R_2\to(0,0,0)\).</li>
+      <li>\(R_1+R_2\to(1,0,-3)\). So \(x_1=3x_3,\ x_2=2x_3\), with \(x_3\) free.</li>
+      <li>Take \(x_3=1\): \(\mathbf x=(3,2,1)\). Check: \(A\mathbf x=(3+4+2,\,9-4+1,\,0+2+1)=(9,6,3)=3\mathbf x\).</li>
+    </ol><span class="ans">Yes. One eigenvector is \((3,2,1)\).</span></div></article>
+</div>
+</section>
+
+<!-- ===================== 9-16 ===================== -->
+<section class="band grp" id="g2">
+<div class="wrap">
+  <h2>Exercises 9–16: a basis for each eigenspace</h2>
+  <p><b>Method.</b> The eigenspace is \(\operatorname{Nul}(A-\lambda I)\). Row reduce \(A-\lambda I\), write the general solution in parametric vector form, and take one vector per free variable. The number of free variables is the dimension.</p>
+
+  <article class="ex" id="e9"><h3>Exercise 9</h3>
+    <div class="q">\(A=\begin{bmatrix}9&0\\2&3\end{bmatrix}\), λ = 3, 9.</div>
+    <div class="sol"><ol>
+      <li><b>λ = 3:</b> \(A-3I=\begin{bmatrix}6&0\\2&0\end{bmatrix}\sim\begin{bmatrix}1&0\\0&0\end{bmatrix}\). So \(x_1=0\) and \(x_2\) is free: \(\mathbf x=x_2(0,1)\).</li>
+      <li><b>λ = 9:</b> \(A-9I=\begin{bmatrix}0&0\\2&-6\end{bmatrix}\sim\begin{bmatrix}1&-3\\0&0\end{bmatrix}\). So \(x_1=3x_2\): \(\mathbf x=x_2(3,1)\).</li>
+    </ol><span class="ans">λ = 3: \(\{(0,1)\}\). λ = 9: \(\{(3,1)\}\).</span></div></article>
+
+  <article class="ex" id="e10"><h3>Exercise 10</h3>
+    <div class="q">\(A=\begin{bmatrix}14&-4\\16&-2\end{bmatrix}\), λ = 6.</div>
+    <div class="sol"><ol>
+      <li>\(A-6I=\begin{bmatrix}8&-4\\16&-8\end{bmatrix}\). \(R_2-2R_1\) gives a zero row; \(R_1\div 8\) gives \((1,-\tfrac12)\).</li>
+      <li>\(x_1=\tfrac12x_2\). Take \(x_2=2\): \(\mathbf x=(1,2)\).</li>
+    </ol><span class="ans">λ = 6: \(\{(1,2)\}\), dimension 1.</span></div></article>
+
+  <article class="ex" id="e11"><h3>Exercise 11</h3>
+    <div class="q">\(A=\begin{bmatrix}4&-2\\-3&9\end{bmatrix}\), λ = 10.</div>
+    <div class="sol"><ol>
+      <li>\(A-10I=\begin{bmatrix}-6&-2\\-3&-1\end{bmatrix}\). Row 1 is 2 × row 2, so it reduces to \(\begin{bmatrix}3&1\\0&0\end{bmatrix}\).</li>
+      <li>\(3x_1+x_2=0\), so \(x_1=-\tfrac13x_2\). Take \(x_2=3\): \(\mathbf x=(-1,3)\).</li>
+      <li>Check: \(A(-1,3)=(-4-6,\,3+27)=(-10,30)=10(-1,3)\).</li>
+    </ol><span class="ans">λ = 10: \(\{(-1,3)\}\) (or \((-\tfrac13,1)\)).</span></div></article>
+
+  <article class="ex" id="e12"><h3>Exercise 12</h3>
+    <div class="q">\(A=\begin{bmatrix}1&4\\3&2\end{bmatrix}\), λ = −2, 5.</div>
+    <div class="sol"><ol>
+      <li><b>λ = −2:</b> \(A+2I=\begin{bmatrix}3&4\\3&4\end{bmatrix}\sim\begin{bmatrix}3&4\\0&0\end{bmatrix}\). \(x_1=-\tfrac43x_2\); take \(x_2=3\): \((-4,3)\).</li>
+      <li><b>λ = 5:</b> \(A-5I=\begin{bmatrix}-4&4\\3&-3\end{bmatrix}\sim\begin{bmatrix}1&-1\\0&0\end{bmatrix}\). \(x_1=x_2\): \((1,1)\).</li>
+    </ol><span class="ans">λ = −2: \(\{(-4,3)\}\). λ = 5: \(\{(1,1)\}\).</span></div></article>
+
+  <article class="ex" id="e13"><h3>Exercise 13</h3>
+    <div class="q">\(A=\begin{bmatrix}4&0&1\\-2&1&0\\-2&0&1\end{bmatrix}\), λ = 1, 2, 3.</div>
+    <div class="sol"><ol>
+      <li><b>λ = 1:</b> \(A-I=\begin{bmatrix}3&0&1\\-2&0&0\\-2&0&0\end{bmatrix}\). Row 2 gives \(x_1=0\); row 1 then gives \(x_3=0\). Column 2 has no pivot, so \(x_2\) is free: \(\mathbf x=x_2(0,1,0)\).</li>
+      <li><b>λ = 2:</b> \(A-2I=\begin{bmatrix}2&0&1\\-2&-1&0\\-2&0&-1\end{bmatrix}\). \(R_2+R_1\to(0,-1,1)\), \(R_3+R_1\to(0,0,0)\). So \(x_2=x_3\) and \(x_1=-\tfrac12x_3\). Take \(x_3=2\): \((-1,2,2)\).</li>
+      <li><b>λ = 3:</b> \(A-3I=\begin{bmatrix}1&0&1\\-2&-2&0\\-2&0&-2\end{bmatrix}\). \(R_2+2R_1\to(0,-2,2)\), \(R_3+2R_1\to(0,0,0)\). So \(x_2=x_3\) and \(x_1=-x_3\): \((-1,1,1)\).</li>
+    </ol><span class="ans">λ = 1: \(\{(0,1,0)\}\). λ = 2: \(\{(-1,2,2)\}\). λ = 3: \(\{(-1,1,1)\}\).</span></div></article>
+
+  <article class="ex" id="e14"><h3>Exercise 14</h3>
+    <div class="q">\(A=\begin{bmatrix}3&-1&3\\-1&3&3\\6&6&2\end{bmatrix}\), λ = −4.</div>
+    <div class="sol"><ol>
+      <li>\(A+4I=\begin{bmatrix}7&-1&3\\-1&7&3\\6&6&6\end{bmatrix}\). Swap rows 1 and 2 so the first pivot is −1.</li>
+      <li>\(R_2+7R_1\to(0,48,24)\) and \(R_3+6R_1\to(0,48,24)\). Then \(R_3-R_2\to(0,0,0)\) and \(R_2\div24\to(0,2,1)\).</li>
+      <li>\(x_3\) is free. \(2x_2+x_3=0\) gives \(x_2=-\tfrac12x_3\). Row 1, \(-x_1+7x_2+3x_3=0\), gives \(x_1=-\tfrac72x_3+3x_3=-\tfrac12x_3\).</li>
+      <li>Take \(x_3=2\): \((-1,-1,2)\). Check: \(A(-1,-1,2)=(-3+1+6,\,1-3+6,\,-6-6+4)=(4,4,-8)=-4(-1,-1,2)\).</li>
+    </ol><span class="ans">λ = −4: \(\{(-1,-1,2)\}\), dimension 1.</span></div></article>
+
+  <article class="ex" id="e15"><h3>Exercise 15</h3>
+    <div class="q">\(A=\begin{bmatrix}8&3&-4\\-1&4&4\\2&6&-1\end{bmatrix}\), λ = 7.</div>
+    <div class="sol"><ol>
+      <li>\(A-7I=\begin{bmatrix}1&3&-4\\-1&-3&4\\2&6&-8\end{bmatrix}\). \(R_2+R_1\) and \(R_3-2R_1\) are both zero rows.</li>
+      <li>One equation is left: \(x_1+3x_2-4x_3=0\), with \(x_2,x_3\) free.</li>
+      <li>\(\mathbf x=\begin{bmatrix}-3x_2+4x_3\\x_2\\x_3\end{bmatrix}=x_2\begin{bmatrix}-3\\1\\0\end{bmatrix}+x_3\begin{bmatrix}4\\0\\1\end{bmatrix}\).</li>
+    </ol><span class="ans">λ = 7: \(\{(-3,1,0),\,(4,0,1)\}\). Dimension 2, a plane.</span></div></article>
+
+  <article class="ex" id="e16"><h3>Exercise 16</h3>
+    <div class="q">\(A=\begin{bmatrix}3&0&2&0\\1&3&1&0\\0&1&1&0\\0&0&0&4\end{bmatrix}\), λ = 4.</div>
+    <div class="sol"><ol>
+      <li>\(A-4I=\begin{bmatrix}-1&0&2&0\\1&-1&1&0\\0&1&-3&0\\0&0&0&0\end{bmatrix}\).</li>
+      <li>\(R_2+R_1\to(0,-1,3,0)\), then \(R_3+R_2\to(0,0,0,0)\). Pivots in columns 1 and 2; \(x_3,x_4\) free.</li>
+      <li>Row 2: \(x_2=3x_3\). Row 1: \(x_1=2x_3\). So \(\mathbf x=x_3(2,3,1,0)+x_4(0,0,0,1)\).</li>
+    </ol><span class="ans">λ = 4: \(\{(2,3,1,0),\,(0,0,0,1)\}\), dimension 2.</span></div></article>
+</div>
+</section>
+
+<!-- ===================== 17-20 ===================== -->
+<section class="band grp" id="g3">
+<div class="wrap">
+  <h2>Exercises 17–20: eigenvalues without calculation</h2>
+
+  <article class="ex" id="e17"><h3>Exercise 17</h3>
+    <div class="q">Find the eigenvalues of \(\begin{bmatrix}0&0&0\\0&2&5\\0&0&-1\end{bmatrix}\).</div>
+    <div class="sol"><ol>
+      <li>The matrix is upper triangular (zeros below the diagonal).</li>
+      <li>Theorem 1: the eigenvalues of a triangular matrix are its diagonal entries.</li>
+    </ol><span class="ans">λ = 0, 2, −1.</span></div></article>
+
+  <article class="ex" id="e18"><h3>Exercise 18</h3>
+    <div class="q">Find the eigenvalues of \(\begin{bmatrix}8&0&0\\-7&0&0\\6&-5&-4\end{bmatrix}\).</div>
+    <div class="sol"><ol>
+      <li>The matrix is lower triangular (zeros above the diagonal), so Theorem 1 applies again.</li>
+    </ol><span class="ans">λ = 8, 0, −4.</span></div></article>
+
+  <article class="ex" id="e19"><h3>Exercise 19</h3>
+    <div class="q">For \(A=\begin{bmatrix}1&2&3\\1&2&3\\1&2&3\end{bmatrix}\), find one eigenvalue with no calculation.</div>
+    <div class="sol"><ol>
+      <li>All three rows are equal, so the columns are linearly dependent and A is not invertible.</li>
+      <li>A is not invertible exactly when \(A\mathbf x=\mathbf 0=0\cdot\mathbf x\) has a nonzero solution, so 0 is an eigenvalue.</li>
+      <li>Another option: every row sums to 6, so \(A(1,1,1)=(6,6,6)\) and 6 is an eigenvalue (see Exercise 37).</li>
+    </ol><span class="ans">λ = 0 (also λ = 6).</span></div></article>
+
+  <article class="ex" id="e20"><h3>Exercise 20</h3>
+    <div class="q">Without calculation, find one eigenvalue and two linearly independent eigenvectors of \(A=\begin{bmatrix}4&4&-4\\4&4&-4\\4&4&-4\end{bmatrix}\).</div>
+    <div class="sol"><ol>
+      <li>The rows are equal, so A is not invertible and λ = 0 is an eigenvalue.</li>
+      <li>The eigenspace for 0 is \(A\mathbf x=\mathbf 0\), which is just one equation: \(4x_1+4x_2-4x_3=0\), or \(x_1+x_2-x_3=0\). It has two free variables.</li>
+      <li>Pick two independent solutions, for example \((-1,1,0)\) and \((1,0,1)\).</li>
+    </ol><span class="ans">λ = 0, with eigenvectors \((-1,1,0)\) and \((1,0,1)\).</span></div></article>
+</div>
+</section>
+
+<!-- ===================== 21-30 ===================== -->
+<section class="band grp" id="g4">
+<div class="wrap">
+  <h2>Exercises 21–30: true or false</h2>
+  <p>A is an n×n matrix. The most common reason a statement is false is that it forgets that an eigenvector must be <b>nonzero</b>.</p>
+  <div style="overflow-x:auto">
+  <table class="tf">
+    <thead><tr><th>#</th><th>Statement</th><th>Answer</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr id="e21"><td>21</td><td>If \(A\mathbf x=\lambda\mathbf x\) for some vector x, then λ is an eigenvalue of A.</td><td class="hid"><span class="F">False</span></td><td class="hid">x must be nonzero. With \(\mathbf x=\mathbf 0\), \(A\mathbf 0=\lambda\mathbf 0\) holds for every λ.</td></tr>
+      <tr id="e22"><td>22</td><td>If \(A\mathbf x=\lambda\mathbf x\) for some scalar λ, then x is an eigenvector of A.</td><td class="hid"><span class="F">False</span></td><td class="hid">x must be nonzero. The zero vector satisfies the equation but is never an eigenvector.</td></tr>
+      <tr id="e23"><td>23</td><td>A is invertible if and only if 0 is an eigenvalue of A.</td><td class="hid"><span class="F">False</span></td><td class="hid">It is the reverse: A is invertible if and only if 0 is <i>not</i> an eigenvalue. If 0 is an eigenvalue, \(A\mathbf x=\mathbf 0\) has a nontrivial solution.</td></tr>
+      <tr id="e24"><td>24</td><td>c is an eigenvalue of A if and only if \((A-cI)\mathbf x=\mathbf 0\) has a nontrivial solution.</td><td class="hid"><span class="T">True</span></td><td class="hid">\(A\mathbf x=c\mathbf x\) with \(\mathbf x\ne\mathbf 0\) is the same equation as \((A-cI)\mathbf x=\mathbf 0\) with \(\mathbf x\ne\mathbf 0\).</td></tr>
+      <tr id="e25"><td>25</td><td>Finding an eigenvector may be difficult, but checking whether a given vector is one is easy.</td><td class="hid"><span class="T">True</span></td><td class="hid">To check, compute Av and see if it is a multiple of v (Exercises 3–6).</td></tr>
+      <tr id="e26"><td>26</td><td>To find the eigenvalues of A, reduce A to echelon form.</td><td class="hid"><span class="F">False</span></td><td class="hid">Row operations usually change the eigenvalues. Row reduce \(A-\lambda I\) for a known λ, not A itself.</td></tr>
+      <tr id="e27"><td>27</td><td>If \(\mathbf v_1,\mathbf v_2\) are linearly independent eigenvectors, they correspond to distinct eigenvalues.</td><td class="hid"><span class="F">False</span></td><td class="hid">In Exercise 15, \((-3,1,0)\) and \((4,0,1)\) are independent but both have λ = 7. (The converse is Theorem 2.)</td></tr>
+      <tr id="e28"><td>28</td><td>The eigenvalues of a matrix are on its main diagonal.</td><td class="hid"><span class="F">False</span></td><td class="hid">Only for triangular matrices. \(\begin{bmatrix}1&4\\3&2\end{bmatrix}\) (Exercise 12) has eigenvalues −2 and 5, not 1 and 2.</td></tr>
+      <tr id="e29"><td>29</td><td>If v is an eigenvector with eigenvalue 2, then 2v is an eigenvector with eigenvalue 4.</td><td class="hid"><span class="F">False</span></td><td class="hid">\(A(2\mathbf v)=2A\mathbf v=2(2\mathbf v)\). So 2v is an eigenvector with eigenvalue <b>2</b>, not 4.</td></tr>
+      <tr id="e30"><td>30</td><td>An eigenspace of A is a null space of a certain matrix.</td><td class="hid"><span class="T">True</span></td><td class="hid">The eigenspace for λ is \(\operatorname{Nul}(A-\lambda I)\).</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+</section>
+
+<!-- ===================== 31-42 ===================== -->
+<section class="band grp" id="g5">
+<div class="wrap">
+  <h2>Exercises 31–42: explanations and proofs</h2>
+  <p><b>Method.</b> Almost every proof starts the same way: "Suppose \(A\mathbf x=\lambda\mathbf x\) with \(\mathbf x\neq\mathbf 0\)." Then apply something to both sides.</p>
+
+  <article class="ex" id="e31"><h3>Exercise 31</h3>
+    <div class="q">Why can a 2×2 matrix have at most two distinct eigenvalues? Why at most n for an n×n matrix?</div>
+    <div class="sol"><ol>
+      <li>Suppose a 2×2 matrix had three distinct eigenvalues, with eigenvectors \(\mathbf v_1,\mathbf v_2,\mathbf v_3\).</li>
+      <li>By Theorem 2, eigenvectors for distinct eigenvalues are linearly independent.</li>
+      <li>But three vectors in \(\mathbb R^2\) are always linearly dependent (more vectors than entries). Contradiction.</li>
+      <li>In the same way, n + 1 vectors in \(\mathbb R^n\) are always dependent, so an n×n matrix has at most n distinct eigenvalues.</li>
+    </ol><span class="ans">Distinct eigenvalues give independent eigenvectors, and \(\mathbb R^n\) holds at most n independent vectors.</span></div></article>
+
+  <article class="ex" id="e32"><h3>Exercise 32</h3>
+    <div class="q">Give a 2×2 matrix with only one distinct eigenvalue.</div>
+    <div class="sol"><ol>
+      <li>Use a triangular matrix with equal diagonal entries, because its eigenvalues are the diagonal entries.</li>
+      <li>\(\begin{bmatrix}1&1\\0&1\end{bmatrix}\) has only λ = 1. (\(\begin{bmatrix}5&0\\0&5\end{bmatrix}\) also works, with only λ = 5.)</li>
+    </ol><span class="ans">For example \(\begin{bmatrix}1&1\\0&1\end{bmatrix}\).</span></div></article>
+
+  <article class="ex" id="e33"><h3>Exercise 33</h3>
+    <div class="q">If λ is an eigenvalue of an invertible matrix A, show that \(\lambda^{-1}\) is an eigenvalue of \(A^{-1}\).</div>
+    <div class="sol"><ol>
+      <li>Suppose \(A\mathbf x=\lambda\mathbf x\) with \(\mathbf x\ne\mathbf 0\).</li>
+      <li>λ ≠ 0. Otherwise \(A\mathbf x=\mathbf 0\) with x nonzero, which is impossible for an invertible A.</li>
+      <li>Multiply both sides on the left by \(A^{-1}\): \(\mathbf x=\lambda A^{-1}\mathbf x\).</li>
+      <li>Divide by λ: \(A^{-1}\mathbf x=\lambda^{-1}\mathbf x\). Since x ≠ 0, \(\lambda^{-1}\) is an eigenvalue of \(A^{-1}\), with the same eigenvector.</li>
+    </ol><span class="ans">\(A^{-1}\mathbf x=\lambda^{-1}\mathbf x\), same eigenvector x.</span></div></article>
+
+  <article class="ex" id="e34"><h3>Exercise 34</h3>
+    <div class="q">Show that if \(A^2\) is the zero matrix, the only eigenvalue of A is 0.</div>
+    <div class="sol"><ol>
+      <li>Suppose \(A\mathbf x=\lambda\mathbf x\) with \(\mathbf x\ne\mathbf 0\).</li>
+      <li>Apply A again: \(A^2\mathbf x=A(\lambda\mathbf x)=\lambda A\mathbf x=\lambda^2\mathbf x\).</li>
+      <li>But \(A^2=0\), so \(\lambda^2\mathbf x=\mathbf 0\). Since x ≠ 0, \(\lambda^2=0\), so λ = 0.</li>
+      <li>0 really is an eigenvalue: if A were invertible, \(A^2\) would be invertible too, but the zero matrix is not.</li>
+    </ol><span class="ans">Every eigenvalue satisfies \(\lambda^2=0\), so λ = 0.</span></div></article>
+
+  <article class="ex" id="e35"><h3>Exercise 35</h3>
+    <div class="q">Show that λ is an eigenvalue of A if and only if λ is an eigenvalue of \(A^T\).</div>
+    <div class="sol"><ol>
+      <li>\((A-\lambda I)^T=A^T-\lambda I^T=A^T-\lambda I\).</li>
+      <li>A square matrix is invertible if and only if its transpose is (Invertible Matrix Theorem).</li>
+      <li>So \(A-\lambda I\) is not invertible ⇔ \(A^T-\lambda I\) is not invertible.</li>
+      <li>That is, λ is an eigenvalue of A ⇔ λ is an eigenvalue of \(A^T\).</li>
+    </ol><span class="ans">\(A^T-\lambda I\) is the transpose of \(A-\lambda I\), so both are invertible or neither is.</span></div></article>
+
+  <article class="ex" id="e36"><h3>Exercise 36</h3>
+    <div class="q">Use Exercise 35 to prove Theorem 1 for a lower triangular A.</div>
+    <div class="sol"><ol>
+      <li>If A is lower triangular, \(A^T\) is upper triangular with the same diagonal entries.</li>
+      <li>Theorem 1 (already proved for upper triangular): the eigenvalues of \(A^T\) are its diagonal entries.</li>
+      <li>By Exercise 35, A has the same eigenvalues as \(A^T\), so they are the diagonal entries of A.</li>
+    </ol><span class="ans">Eigenvalues of A = eigenvalues of \(A^T\) = the shared diagonal entries.</span></div></article>
+
+  <article class="ex" id="e37"><h3>Exercise 37</h3>
+    <div class="q">Every row of an n×n matrix A sums to s. Show that s is an eigenvalue.</div>
+    <div class="sol"><ol>
+      <li>Let \(\mathbf v=(1,1,\ldots,1)\), which is nonzero.</li>
+      <li>Entry i of \(A\mathbf v\) is \(a_{i1}+a_{i2}+\cdots+a_{in}\), the sum of row i, which is s.</li>
+      <li>So \(A\mathbf v=(s,\ldots,s)=s\mathbf v\).</li>
+    </ol><span class="ans">s is an eigenvalue with eigenvector \((1,1,\ldots,1)\).</span></div></article>
+
+  <article class="ex" id="e38"><h3>Exercise 38</h3>
+    <div class="q">Every column of A sums to s. Show that s is an eigenvalue.</div>
+    <div class="sol"><ol>
+      <li>The columns of A are the rows of \(A^T\), so every row of \(A^T\) sums to s.</li>
+      <li>By Exercise 37, s is an eigenvalue of \(A^T\).</li>
+      <li>By Exercise 35, s is also an eigenvalue of A.</li>
+    </ol><span class="ans">s is an eigenvalue of \(A^T\), hence of A. (This is why every stochastic matrix has eigenvalue 1.)</span></div></article>
+
+  <article class="ex" id="e39"><h3>Exercise 39</h3>
+    <div class="q">T reflects \(\mathbb R^2\) across a line L through the origin. Find an eigenvalue of its matrix and describe the eigenspace.</div>
+    <div class="sol"><ol>
+      <li>A vector on L is its own mirror image: \(T(\mathbf x)=\mathbf x=1\cdot\mathbf x\).</li>
+      <li>A vector perpendicular to L is flipped: \(T(\mathbf x)=-\mathbf x\).</li>
+    </ol><span class="ans">λ = 1, eigenspace = the line L. (Also λ = −1, eigenspace = the line through the origin perpendicular to L.)</span></div></article>
+
+  <article class="ex" id="e40"><h3>Exercise 40</h3>
+    <div class="q">T rotates \(\mathbb R^3\) about a line L through the origin. Find an eigenvalue and describe the eigenspace.</div>
+    <div class="sol"><ol>
+      <li>Points on the axis L do not move: \(T(\mathbf x)=\mathbf x\).</li>
+      <li>Every other vector is turned, so (unless the angle is 0° or 180°) no other direction is kept.</li>
+    </ol><span class="ans">λ = 1, eigenspace = the axis of rotation L. (For a 180° rotation, λ = −1 also appears, on the plane perpendicular to L.)</span></div></article>
+
+  <article class="ex" id="e41"><h3>Exercise 41</h3>
+    <div class="q">\(A\mathbf u=\lambda\mathbf u\), \(A\mathbf v=\mu\mathbf v\), and \(\mathbf x_k=c_1\lambda^k\mathbf u+c_2\mu^k\mathbf v\). (a) What is \(\mathbf x_{k+1}\)? (b) Show \(A\mathbf x_k=\mathbf x_{k+1}\).</div>
+    <div class="sol"><ol>
+      <li>(a) Replace k by k + 1: \(\mathbf x_{k+1}=c_1\lambda^{k+1}\mathbf u+c_2\mu^{k+1}\mathbf v\).</li>
+      <li>(b) A is linear: \(A\mathbf x_k=c_1\lambda^kA\mathbf u+c_2\mu^kA\mathbf v\).</li>
+      <li>Substitute \(A\mathbf u=\lambda\mathbf u\) and \(A\mathbf v=\mu\mathbf v\): \(A\mathbf x_k=c_1\lambda^{k+1}\mathbf u+c_2\mu^{k+1}\mathbf v=\mathbf x_{k+1}\).</li>
+    </ol><span class="ans">\(A\mathbf x_k=\mathbf x_{k+1}\), so \(\{\mathbf x_k\}\) solves \(\mathbf x_{k+1}=A\mathbf x_k\).</span></div></article>
+
+  <article class="ex" id="e42"><h3>Exercise 42</h3>
+    <div class="q">How would you solve \(\mathbf x_{k+1}=A\mathbf x_k\) when \(\mathbf x_0\) is not an eigenvector?</div>
+    <div class="sol"><ol>
+      <li>Find eigenvectors \(\mathbf v_1,\ldots,\mathbf v_n\) of A with eigenvalues \(\lambda_1,\ldots,\lambda_n\), enough of them to span \(\mathbb R^n\).</li>
+      <li>Write the start as a combination: solve \(\mathbf x_0=c_1\mathbf v_1+\cdots+c_n\mathbf v_n\) for the c's.</li>
+      <li>By Exercise 41 (extended to n terms): \(\mathbf x_k=c_1\lambda_1^k\mathbf v_1+\cdots+c_n\lambda_n^k\mathbf v_n\).</li>
+    </ol><span class="ans">Split \(\mathbf x_0\) into eigenvectors; each piece just gets multiplied by its \(\lambda^k\).</span></div></article>
+</div>
+</section>
+
+<!-- ===================== 43-44 ===================== -->
+<section class="band grp" id="g6">
+<div class="wrap">
+  <h2>Exercises 43–44: plotting T(u), T(v), T(w)</h2>
+  <p><b>Method.</b> Because u and v are eigenvectors, you don't need A. T(u) lies on u's line, scaled by its eigenvalue. The same goes for T(v). For w = u + v, linearity gives T(w) = T(u) + T(v), which you draw with the parallelogram rule.</p>
+  <div class="two">
+    <article class="ex" id="e43" style="margin-top:0"><h3>Exercise 43 <span>λ = 2 for u, 3 for v</span></h3>
+      <div class="sol"><ol>
+        <li>\(T(\mathbf u)=2\mathbf u\): same direction as u, twice as long.</li>
+        <li>\(T(\mathbf v)=3\mathbf v\): same direction as v, three times as long.</li>
+        <li>\(T(\mathbf w)=T(\mathbf u)+T(\mathbf v)=2\mathbf u+3\mathbf v\): the far corner of the parallelogram on 2u and 3v.</li>
+      </ol>
+      <div class="fig"><svg id="f43" role="img" aria-label="Sketch of u, v, w and their images under T with eigenvalues 2 and 3"></svg></div>
+      <span class="ans">T(u) = 2u, T(v) = 3v, T(w) = 2u + 3v.</span></div></article>
+    <article class="ex" id="e44" style="margin-top:0"><h3>Exercise 44 <span>λ = −1 for u, 3 for v</span></h3>
+      <div class="sol"><ol>
+        <li>\(T(\mathbf u)=-\mathbf u\): same length as u, pointing the opposite way.</li>
+        <li>\(T(\mathbf v)=3\mathbf v\).</li>
+        <li>\(T(\mathbf w)=-\mathbf u+3\mathbf v\): parallelogram on −u and 3v.</li>
+      </ol>
+      <div class="fig"><svg id="f44" role="img" aria-label="Sketch of u, v, w and their images under T with eigenvalues -1 and 3"></svg></div>
+      <span class="ans">T(u) = −u, T(v) = 3v, T(w) = −u + 3v.</span></div></article>
+  </div>
+  <p class="note">The sketches use sample vectors u and v. On your copy of the book's figure, use the same construction with the vectors as drawn. Thin lines show u, v, w; thick lines show their images.</p>
+</div>
+</section>
+
+<!-- ===================== 45-48 ===================== -->
+<section class="band grp" id="g7">
+<div class="wrap">
+  <h2>Exercises 45–48: with a matrix program</h2>
+  <p><b>Method.</b> Get the eigenvalues from software (MATLAB <code>eig(A)</code>, or numpy <code>np.linalg.eigvals(A)</code>). Then, for each λ, row reduce \(A-\lambda I\) (<code>rref(A - lambda*eye(n))</code>) and read off a basis exactly as in Exercises 9–16. The results below were computed with exact fractions.</p>
+
+  <article class="ex" id="e45"><h3>Exercise 45</h3>
+    <div class="q">\(A=\begin{bmatrix}8&-10&-5\\2&17&2\\-9&-18&4\end{bmatrix}\)</div>
+    <div class="sol"><ol>
+      <li>Characteristic polynomial: \(\lambda^3-29\lambda^2+247\lambda-507=(\lambda-3)(\lambda-13)^2\).</li>
+      <li><b>λ = 3:</b> \(A-3I\) has rank 2, so there is one free variable. Basis \((5,-2,9)\). Check: \(A(5,-2,9)=(15,-6,27)=3(5,-2,9)\).</li>
+      <li><b>λ = 13:</b> \(A-13I=\begin{bmatrix}-5&-10&-5\\2&4&2\\-9&-18&-9\end{bmatrix}\). Every row is a multiple of \((1,2,1)\), so \(x_1=-2x_2-x_3\) with two free variables.</li>
+    </ol><span class="ans">λ = 3: \(\{(5,-2,9)\}\). λ = 13: \(\{(-2,1,0),(-1,0,1)\}\).</span></div></article>
+
+  <article class="ex" id="e46"><h3>Exercise 46</h3>
+    <div class="q">\(A=\begin{bmatrix}9&-4&-2&-4\\-56&32&-28&44\\-14&-14&6&-14\\42&-33&21&-45\end{bmatrix}\)</div>
+    <div class="sol"><ol>
+      <li>Eigenvalues: −12 and 13, each with multiplicity 2.</li>
+      <li><b>λ = −12:</b> \(A+12I\) has rank 2, so the eigenspace has dimension 2.</li>
+      <li><b>λ = 13:</b> \(A-13I\) has rank 2, so the eigenspace has dimension 2.</li>
+    </ol><span class="ans">λ = −12: \(\{(2,7,7,0),(0,-1,0,1)\}\). λ = 13: \(\{(-1,0,2,0),(1,-4,0,3)\}\).</span></div></article>
+
+  <article class="ex" id="e47"><h3>Exercise 47</h3>
+    <div class="q">\(A=\begin{bmatrix}4&-9&-7&8&2\\-7&-9&0&7&14\\5&10&5&-5&-10\\-2&3&7&0&4\\-3&-13&-7&10&11\end{bmatrix}\)</div>
+    <div class="sol"><ol>
+      <li>Eigenvalues: −2 (multiplicity 2) and 5 (multiplicity 3).</li>
+      <li><b>λ = −2:</b> \(A+2I\) has rank 3, so 2 free variables.</li>
+      <li><b>λ = 5:</b> \(A-5I\) has rank 2, so 3 free variables.</li>
+    </ol><span class="ans">λ = −2: \(\{(-2,7,-5,5,0),(3,7,-5,0,5)\}\). λ = 5: \(\{(2,-1,1,0,0),(-1,1,0,1,0),(2,0,0,0,1)\}\).</span></div></article>
+
+  <article class="ex" id="e48"><h3>Exercise 48</h3>
+    <div class="q">\(A=\begin{bmatrix}-4&-4&20&-8&-1\\14&12&46&18&2\\6&4&-18&8&1\\11&7&-37&17&2\\18&12&-60&24&5\end{bmatrix}\)</div>
+    <div class="sol"><ol>
+      <li>Characteristic polynomial: \((\lambda-2)^2(\lambda-3)(\lambda^2-5\lambda-362)\).</li>
+      <li>So the eigenvalues are 2 (twice), 3, and \(\tfrac{5\pm\sqrt{1473}}{2}\approx 21.69,\ -16.69\). A matrix program shows these as decimals.</li>
+      <li><b>λ = 2:</b> \(A-2I\) has rank 3, giving 2 basis vectors. <b>λ = 3:</b> rank 4, giving 1.</li>
+      <li>For the two irrational eigenvalues, each eigenspace is a line, spanned by approximately \((-0.333, 2.391, 0.333, 0.583, 1)\) for λ ≈ 21.69 and \((-0.333, -0.808, 0.333, 0.583, 1)\) for λ ≈ −16.69.</li>
+    </ol><span class="ans">λ = 2: \(\{(-2,1,0,1,0),(-1,1,0,0,2)\}\). λ = 3: \(\{(0,-2,0,1,0)\}\). Plus λ ≈ 21.69 and −16.69, one eigenvector each.</span></div></article>
+
+  <p class="note" style="margin-top:24px">Matrices are copied from the printed exercise pages, with every sign checked. Every answer was verified by exact computation. For the full topic notes and interactive diagrams, see the <a href="https://claude.ai/artifact/AjrPVc3UBGxgDajEDvjDNR">Eigenvalues Exam Guide</a>.</p>
+</div>
+</section>
+
+<script>
+{
+const A=[
+ ['1','Yes'],['2','Yes'],['3','No'],['4','Yes, λ = 2'],['5','Yes, λ = 0'],['6','Yes, λ = −3'],['7','Yes, (−1, −1, 1)'],['8','Yes, (3, 2, 1)'],
+ ['9','(0,1); (3,1)'],['10','(1, 2)'],['11','(−1, 3)'],['12','(−4,3); (1,1)'],['13','(0,1,0); (−1,2,2); (−1,1,1)'],['14','(−1, −1, 2)'],['15','(−3,1,0), (4,0,1)'],['16','(2,3,1,0), (0,0,0,1)'],
+ ['17','0, 2, −1'],['18','8, 0, −4'],['19','λ = 0'],['20','λ = 0; (−1,1,0), (1,0,1)'],
+ ['21','F'],['22','F'],['23','F'],['24','T'],['25','T'],['26','F'],['27','F'],['28','F'],['29','F'],['30','T'],
+ ['31','Theorem 2'],['32','[[1,1],[0,1]]'],['33','A⁻¹x = λ⁻¹x'],['34','λ² = 0'],['35','(A − λI)ᵀ'],['36','via Aᵀ'],['37','v = (1,…,1)'],['38','Ex 35 + 37'],['39','λ = 1, the line'],['40','λ = 1, the axis'],['41','Axₖ = xₖ₊₁'],['42','eigen-decompose x₀'],
+ ['43','2u, 3v, 2u+3v'],['44','−u, 3v, −u+3v'],['45','3; 13 (×2)'],['46','−12 (×2); 13 (×2)'],['47','−2 (×2); 5 (×3)'],['48','2 (×2); 3; two irrational']];
+document.getElementById('answers').innerHTML=A.map(([n,a])=>`<a href="#e${n}"><b>Ex ${n}</b><i>${a}</i></a>`).join('');
+const btn=document.getElementById('hideBtn');
+btn.addEventListener('click',()=>{const on=document.body.classList.toggle('hide');btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'Show solutions':'Hide solutions'});
+
+function sketch(id,l1,l2){
+  const s=document.getElementById(id),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const u=[2,0.6],v=[0.6,1.4],w=[u[0]+v[0],u[1]+v[1]];
+  const Tu=[l1*u[0],l1*u[1]],Tv=[l2*v[0],l2*v[1]],Tw=[Tu[0]+Tv[0],Tu[1]+Tv[1]];
+  const pts=[[0,0],u,v,w,Tu,Tv,Tw];const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const sc=Math.min((W-60)/(x1-x0),(H-50)/(y1-y0));const cx=W/2-(x0+x1)/2*sc,cy=H/2+(y0+y1)/2*sc;
+  const X=x=>cx+x*sc,Y=y=>cy-y*sc;
+  const arr=(p,col,w,lab)=>{const L=Math.hypot(p[0],p[1])*sc,ux=p[0]*sc/L,uy=-p[1]*sc/L,ex=X(p[0]),ey=Y(p[1]),h=10,bx=ex-ux*h,by=ey-uy*h;
+    return `<line x1="${X(0)}" y1="${Y(0)}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${ex},${ey} ${bx-uy*4.5},${by+ux*4.5} ${bx+uy*4.5},${by-ux*4.5}" fill="${col}"/><text x="${ex+ux*14}" y="${ey+uy*14}" fill="${col}" font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="600" text-anchor="middle" dominant-baseline="middle" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${lab}</text>`};
+  const dash=(a,b)=>`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="var(--mute)" stroke-dasharray="4 4"/>`;
+  let g=`<line x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}" stroke="var(--line)"/><line x1="${X(0)}" y1="0" x2="${X(0)}" y2="${H}" stroke="var(--line)"/>`;
+  g+=dash(Tu,Tw)+dash(Tv,Tw)+dash(u,w)+dash(v,w);
+  g+=arr(u,'var(--blue)',1.5,'u')+arr(v,'var(--blue)',1.5,'v')+arr(w,'var(--blue)',1.5,'w');
+  g+=arr(Tu,'var(--red)',3,'T(u)')+arr(Tv,'var(--red)',3,'T(v)')+arr(Tw,'var(--mag)',3,'T(w)');
+  s.innerHTML=g;
+}
+const draw=()=>{sketch('f43',2,3);sketch('f44',-1,3)};
+const ro=new ResizeObserver(draw);ro.observe(document.getElementById('f43'));ro.observe(document.getElementById('f44'));
+}
+</script>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+</body>
+</html>

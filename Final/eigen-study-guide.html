@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eigenvalues Exam Guide</title>
+<meta name="claude:search" content="An interactive study guide for a linear algebra exam on determinants, eigenvalues, eigenvectors, eigenspaces, diagonalization, matrix powers and Markov chains, following Lay's Linear Algebra and Its Applications, Chapters 3 and 5. Readers drag vectors to see eigenvectors, watch area scale by the determinant, run a migration Markov chain, and work practice problems with hidden answers. It reads like a lecture handout on graph paper.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/*
+VOICE: a patient tutor's handout, clear and exam-focused, no fuss.
+IDEA: a graph-paper lecture handout where the diagrams actually move.
+PICTURE: the eigenvector explorer, x in blue pen, Ax in red pen, eigen-lines in magenta.
+COLOUR and TYPE: white graph paper with blue, red and magenta pens; Plex Sans headings, Source Serif body, Plex Mono numbers.
+LAYOUT: title band, explorer band, then one band per syllabus topic, formula sheet last.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10151c);--grid:light-dark(#e8eef7,#18212c);
+--ink:light-dark(#17202b,#e7ecf3);--mute:light-dark(#566275,#9ba8b9);
+--blue:light-dark(#1d5bd8,#86abff);--red:light-dark(#cc3526,#ff8d7f);--mag:light-dark(#a02f7c,#ec92d5);
+--panel:light-dark(#f3f6fb,#161e28);--line:light-dark(#d5ddea,#2a3545);--ok:light-dark(#1d7a46,#6fd39b);
+--fh:"IBM Plex Sans",system-ui,sans-serif;--fb:"Source Serif 4",Georgia,serif;--fm:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--fb);overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.paper{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{font-family:var(--fh);font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);max-width:18ch}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:19px;margin-top:28px}
+p{margin:12px 0;max-width:68ch}
+.lede{font-size:18px;color:var(--mute)}
+.tag{font:500 14px var(--fh);color:var(--mute);margin-bottom:8px}
+a{color:var(--blue)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg);scrollbar-width:thin}
+nav.scroll a{flex:none;font:500 14px var(--fh);text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:6px;min-height:40px;display:inline-flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--panel)}
+@media (min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.mono,.num{font-family:var(--fm);font-variant-numeric:tabular-nums}
+section.topic{border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+.box h3{margin-top:0}
+.box ul,.box ol{padding-left:20px;margin:8px 0}
+.box li{margin:6px 0}
+.ex{border-left:3px solid var(--blue);padding:4px 0 4px 18px;margin:20px 0}
+.ex .h{font:600 16px var(--fh);color:var(--blue)}
+.trap{border-left:3px solid var(--red);padding:4px 0 4px 18px;margin:20px 0}
+.trap .h{font:600 16px var(--fh);color:var(--red)}
+.trap ul{padding-left:20px;margin:6px 0}
+details.prac{border:1px solid var(--line);border-radius:10px;margin:10px 0;background:var(--bg)}
+details.prac summary{cursor:pointer;padding:12px 16px;font-family:var(--fh);font-weight:500;min-height:44px;list-style-position:inside}
+details.prac summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+details.prac>div{padding:0 16px 14px;border-top:1px dashed var(--line)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 14px var(--fh);color:var(--mute)}
+.scroll{overflow-x:auto}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding-block:2px}
+/* widgets */
+.lab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:stretch;margin-top:24px}
+@media (max-width:760px){.lab{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:380px;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:flex;flex-direction:column;gap:14px}
+.mat{display:grid;grid-template-columns:repeat(2,minmax(0,92px));gap:8px;padding:8px 14px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;width:max-content}
+.mat input{width:100%;font:500 16px var(--fm);padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);text-align:center;min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 14px var(--fh);padding:8px 12px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--blue)}
+button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--blue);min-height:32px}
+label.sl{font:500 14px var(--fh);color:var(--mute);display:block}
+.read{font:15px/1.7 var(--fm);font-variant-numeric:tabular-nums}
+.read b{font-weight:500}
+.status{font:500 15px var(--fh);padding:10px 14px;border-radius:8px;background:var(--panel);border:1px solid var(--line)}
+.status.hit{border-color:var(--mag);color:var(--mag)}
+.note{font-size:15px;color:var(--mute);margin:0}
+.k-blue{color:var(--blue)}.k-red{color:var(--red)}.k-mag{color:var(--mag)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 14px var(--fh);margin-top:20px}
+.flow span{padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.flow i{font-style:normal;color:var(--mute)}
+@media (max-width:600px){body{font-size:16px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font:600 13px var(--fh);color:var(--mute)}.fig{min-height:320px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band paper">
+  <div class="wrap">
+    <div class="tag">Exam guide · Lay, Lay &amp; McDonald, Chapters 3 and 5</div>
+    <h1>Eigenvalues and eigenvectors, from determinants to Markov chains</h1>
+    <p class="lede">All seven syllabus topics in the order your course lists them. Each one has the idea in plain words, the exam recipe, a worked example from the textbook, the usual traps, and practice questions with hidden answers.</p>
+    <div class="flow" aria-label="How the topics connect">
+      <span>Determinant</span><i>→</i><span>det(A − λI) = 0</span><i>→</i><span>Eigenvalues</span><i>→</i><span>Eigenspaces</span><i>→</i><span>A = PDP⁻¹</span><i>→</i><span>Aᵏ and Markov chains</span>
+    </div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#explore">Explorer</a><a href="#t1">1 · Row operations</a><a href="#t2">2 · Properties and geometry</a><a href="#t3">3 · Eigenvectors</a><a href="#t4">4 · Characteristic equation</a><a href="#t5">5 · Eigenspaces</a><a href="#t6">6 · Diagonalization</a><a href="#t7">7 · Aᵏ and Markov chains</a><a href="#sheet">Formula sheet</a>
+</nav>
+
+<section class="band" id="explore">
+  <div class="wrap">
+    <h2>See it first: which vectors keep their direction?</h2>
+    <p>A matrix moves every vector. Most vectors get turned to a new direction. An <b>eigenvector</b> is one that stays on its own line through the origin: <span class="k-red">Ax</span> is just a multiple of <span class="k-blue">x</span>. Turn the blue vector around the circle and watch for the moment it lines up with the red one.</p>
+    <div class="lab">
+      <div class="fig" id="eigFig"><svg id="eigSvg" role="img" aria-label="Vector x and its image Ax under the chosen matrix"></svg></div>
+      <div class="ctl">
+        <div>
+          <label class="sl">Matrix A (edit any entry)</label>
+          <div class="mat"><input id="a11" type="number" step="0.5" aria-label="A row 1 column 1"><input id="a12" type="number" step="0.5" aria-label="A row 1 column 2"><input id="a21" type="number" step="0.5" aria-label="A row 2 column 1"><input id="a22" type="number" step="0.5" aria-label="A row 2 column 2"></div>
+        </div>
+        <div class="chips" id="presets"></div>
+        <p class="note" id="presetNote"></p>
+        <div>
+          <label class="sl" for="ang">Direction of x: <span id="angV" class="num"></span></label>
+          <input id="ang" type="range" min="0" max="360" step="0.5" value="20">
+        </div>
+        <div class="chips"><button id="play" aria-pressed="false">Sweep around</button><span id="snaps" class="chips"></span></div>
+        <div class="read" id="eigRead"></div>
+        <div class="status" id="eigStatus" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:12px"><span class="k-blue">Blue</span>: x on the unit circle. <span class="k-red">Red</span>: Ax, and the faint red curve is where the whole circle lands. <span class="k-mag">Magenta</span>: the eigenvector lines.</p>
+  </div>
+</section>
+
+<!-- TOPIC 1 -->
+<section class="band topic" id="t1">
+  <div class="wrap">
+    <div class="tag">Topic 1 · Sections 3.1 and 5.2</div>
+    <h2>Determinants using row operations</h2>
+    <p>You can expand a determinant by cofactors, but a 4×4 by cofactors is 24 products and easy to get wrong. The faster way: row reduce to a triangular matrix, keep track of how each step changed the determinant, then multiply the diagonal.</p>
+    <div class="cols">
+      <div>
+        <h3>The two facts that make it work</h3>
+        <p><b>Triangular matrix:</b> the determinant is the product of the diagonal entries.</p>
+        <p><b>Cofactor expansion</b> (for small matrices or rows full of zeros), along row \(i\):</p>
+        \[\det A = a_{i1}C_{i1} + a_{i2}C_{i2} + \cdots + a_{in}C_{in},\qquad C_{ij} = (-1)^{i+j}\det A_{ij}\]
+        <p>The sign pattern is a checkerboard starting with + in the top left. Always expand along the row or column with the most zeros.</p>
+      </div>
+      <div class="box">
+        <h3>What each row operation does</h3>
+        <table class="stack">
+          <thead><tr><th>Row operation</th><th>Effect on det</th></tr></thead>
+          <tbody>
+            <tr><td>Add a multiple of one row to another</td><td>No change</td></tr>
+            <tr><td>Swap two rows</td><td>Multiply by −1</td></tr>
+            <tr><td>Multiply one row by k</td><td>Multiply by k</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-bottom:0">If you reach echelon form U using only replacements and \(r\) swaps (Section 5.2):</p>
+        \[\det A = (-1)^r\,(\text{product of the pivots of } U)\]
+        <p class="note">Column operations follow the same rules, because \(\det A^T = \det A\).</p>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="h">Worked example (Section 3.2, Example 1)</div>
+      \[A=\begin{bmatrix}1 & -4 & 2\\ -2 & 8 & -9\\ -1 & 7 & 0\end{bmatrix}
+      \xrightarrow{R_2+2R_1,\;R_3+R_1}
+      \begin{bmatrix}1 & -4 & 2\\ 0 & 0 & -5\\ 0 & 3 & 2\end{bmatrix}
+      \xrightarrow{R_2\leftrightarrow R_3}
+      \begin{bmatrix}1 & -4 & 2\\ 0 & 3 & 2\\ 0 & 0 & -5\end{bmatrix}\]
+      <p>The replacements changed nothing; the one swap flips the sign. So \(\det A = -(1)(3)(-5) = 15\).</p>
+    </div>
+
+    <div class="ex">
+      <div class="h">Worked example: pulling a factor out of a row</div>
+      \[\begin{vmatrix}2 & 4 & 6\\ 1 & 3 & 5\\ 0 & 1 & 4\end{vmatrix}
+      = 2\begin{vmatrix}1 & 2 & 3\\ 1 & 3 & 5\\ 0 & 1 & 4\end{vmatrix}
+      = 2\begin{vmatrix}1 & 2 & 3\\ 0 & 1 & 2\\ 0 & 1 & 4\end{vmatrix}
+      = 2\begin{vmatrix}1 & 2 & 3\\ 0 & 1 & 2\\ 0 & 0 & 2\end{vmatrix} = 2(1\cdot 1\cdot 2) = 4\]
+      <p>Factoring 2 out of row 1 is the "multiply a row by k" rule run backwards, so the 2 goes in front.</p>
+    </div>
+
+    <div class="trap">
+      <div class="h">Traps examiners look for</div>
+      <ul>
+        <li>Writing \(R_2 \to 2R_2 - R_1\). That scales row 2 by 2 as well as subtracting, so the determinant doubles. Use \(R_2 \to R_2 - \tfrac12 R_1\) or divide by 2 at the end.</li>
+        <li>Forgetting the sign after a swap, especially when you swap twice (two swaps cancel).</li>
+        <li>Stopping at echelon form and multiplying the diagonal after you scaled rows to make pivots 1, without putting the factors back.</li>
+      </ul>
+    </div>
+
+    <h3>Practice</h3>
+    <details class="prac"><summary>Find \(\det\begin{bmatrix}1 & 5 & -6\\ -1 & -4 & 4\\ -2 & -7 & 9\end{bmatrix}\).</summary><div>
+      <p>\(R_2+R_1\) and \(R_3+2R_1\) give rows \((0,1,-2)\) and \((0,3,-3)\). Then \(R_3-3R_2\) gives \((0,0,3)\). No swaps, so \(\det = 1\cdot 1\cdot 3 = 3\).</p></div></details>
+    <details class="prac"><summary>Find \(\det\begin{bmatrix}1 & 3 & 0 & 2\\ -2 & -5 & 7 & 4\\ 3 & 5 & 2 & 1\\ 1 & -1 & 2 & -3\end{bmatrix}\). Is the matrix invertible?</summary><div>
+      <p>Clear column 1: rows become \((0,1,7,8)\), \((0,-4,2,-5)\), \((0,-4,2,-5)\). Rows 3 and 4 are now equal, so after one more replacement there is a zero row and \(\det = 0\). The matrix is <b>not</b> invertible.</p></div></details>
+  </div>
+</section>
+
+<!-- TOPIC 2 -->
+<section class="band topic" id="t2">
+  <div class="wrap">
+    <div class="tag">Topic 2 · Sections 3.2 and 3.3</div>
+    <h2>Properties and geometric uses of the determinant</h2>
+    <div class="cols">
+      <div class="box">
+        <h3>Properties to know cold (A is n×n)</h3>
+        <ul>
+          <li>\(A\) is invertible \(\iff \det A \neq 0\) \(\iff\) columns are linearly independent.</li>
+          <li>\(\det A^T = \det A\)</li>
+          <li>\(\det(AB) = \det A \cdot \det B\), so \(\det(A^k) = (\det A)^k\).</li>
+          <li>\(\det(A^{-1}) = 1/\det A\)</li>
+          <li>\(\det(kA) = k^n \det A\) (every one of the n rows gets a k).</li>
+          <li>A zero row, or two equal or proportional rows, gives \(\det = 0\).</li>
+          <li>In general \(\det(A+B) \neq \det A + \det B\).</li>
+        </ul>
+      </div>
+      <div>
+        <div class="ex" style="margin-top:0">
+          <div class="h">Quick check: A is 3×3 with det A = 5</div>
+          <table class="num">
+            <tbody>
+              <tr><td>\(\det(2A)\)</td><td>\(2^3\cdot 5 = 40\)</td></tr>
+              <tr><td>\(\det(A^{-1})\)</td><td>\(1/5\)</td></tr>
+              <tr><td>\(\det(A^TA)\)</td><td>\(5\cdot 5 = 25\)</td></tr>
+              <tr><td>\(\det(A^3)\)</td><td>\(125\)</td></tr>
+              <tr><td>A with two rows swapped</td><td>\(-5\)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <h3>What to study, in this order</h3>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Part</th><th>Master this</th><th>Typical exam question</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>How row operations change det</td><td>"det A = 7. Find the det of this changed matrix."</td></tr>
+        <tr><td>B</td><td>The algebra rules: products, transpose, inverse, kA</td><td>"det A = 3. Find \(\det(2A^{-1}B^T)\)."</td></tr>
+        <tr><td>C</td><td>Invertible ⇔ det ≠ 0</td><td>"For which h is the matrix invertible?"</td></tr>
+        <tr><td>D</td><td>Short proofs with the rules</td><td>"If \(A^2=A\), show det A = 0 or 1."</td></tr>
+        <tr><td>E</td><td>Area and volume</td><td>Parallelogram, parallelepiped, area after a transformation</td></tr>
+        <tr><td>F</td><td>Lines, collinear points, planes, coplanar points</td><td>"Find the line or plane" or "Are these collinear / coplanar?"</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>A. Row operations change det in a known way</h3>
+    <p>Replacement: no change. Swap: × (−1). One row × k: det × k. The same rules work for columns. Two consequences follow at once: a zero row gives det 0 (factor the 0 out), and two equal or proportional rows give det 0 (subtract one from the other to make a zero row).</p>
+    <div class="ex">
+      <div class="h">Drill: suppose \(\begin{vmatrix}a&b&c\\d&e&f\\g&h&i\end{vmatrix}=7\)</div>
+      <table class="stack">
+        <thead><tr><th>New matrix</th><th>det</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Rows 1 and 2 swapped</td><td class="num">−7</td><td>one swap</td></tr>
+          <tr><td>Row 1 becomes \((3a,3b,3c)\)</td><td class="num">21</td><td>one row × 3</td></tr>
+          <tr><td>Row 3 becomes \((5g,5h,5i)\)</td><td class="num">35</td><td>one row × 5</td></tr>
+          <tr><td>Row 1 becomes \((a+d,\,b+e,\,c+f)\)</td><td class="num">7</td><td>replacement</td></tr>
+          <tr><td>Row 2 becomes \((2d+a,\,2e+b,\,2f+c)\)</td><td class="num">14</td><td>row 2 scaled by 2 (× 2), then row 1 added (no change)</td></tr>
+          <tr><td>Every entry × 2</td><td class="num">56</td><td>\(2^3\cdot 7\): all three rows were scaled</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>B. The algebra rules, with reasons</h3>
+    <div class="cols">
+      <div>
+        <ul>
+          <li>\(\det(AB)=\det A\det B\): doing A then B scales area by det A, then by det B.</li>
+          <li>\(\det(A^{-1})=1/\det A\): take det of \(AA^{-1}=I\) to get \(\det A\cdot\det A^{-1}=1\).</li>
+          <li>\(\det(kA)=k^n\det A\): every one of the n rows is multiplied by k. This is the most common mistake.</li>
+          <li>\(\det(P^{-1}AP)=\det A\): the \(\det P\) and \(1/\det P\) cancel. Similar matrices have equal determinants.</li>
+        </ul>
+      </div>
+      <div class="ex" style="margin-top:0">
+        <div class="h">Drill: A and B are 4×4, det A = 3, det B = −2</div>
+        <table class="num">
+          <tbody>
+            <tr><td>\(\det(2A)\)</td><td>\(2^4\cdot3=48\)</td></tr>
+            <tr><td>\(\det(A^{-1}B^T)\)</td><td>\(\tfrac13(-2)=-\tfrac23\)</td></tr>
+            <tr><td>\(\det(A^TA)\)</td><td>\(9\)</td></tr>
+            <tr><td>\(\det(B^{-1}AB)\)</td><td>\(3\)</td></tr>
+            <tr><td>\(\det(3A^{-1})\)</td><td>\(3^4\cdot\tfrac13=27\)</td></tr>
+            <tr><td>\(\det(A^2B^3)\)</td><td>\(9\cdot(-8)=-72\)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3>C. The invertibility test</h3>
+    <p>A is invertible ⇔ det A ≠ 0 ⇔ the columns are linearly independent ⇔ \(A\mathbf x=\mathbf 0\) has only the zero solution. For "which h makes A invertible?", set det A = 0, solve for h, and exclude those values.</p>
+    <div class="ex">
+      <div class="h">Example</div>
+      \[\begin{vmatrix}1&1&1\\1&2&4\\1&h&h^2\end{vmatrix} = h^2-3h+2 = (h-1)(h-2)\]
+      <p>Invertible for every h except 1 and 2. That fits Part A: at h = 1 row 3 equals row 1, and at h = 2 it equals row 2.</p>
+    </div>
+
+    <h3>D. Short proofs: take det of both sides</h3>
+    <ul>
+      <li>\(A^2=A \Rightarrow (\det A)^2=\det A \Rightarrow \det A=0\) or \(1\).</li>
+      <li>\(A^TA=I \Rightarrow (\det A)^2=1 \Rightarrow \det A=\pm1\).</li>
+      <li>\(A^3=0 \Rightarrow (\det A)^3=0 \Rightarrow\) A is not invertible.</li>
+      <li>\(A^T=-A\) with n odd \(\Rightarrow \det A=\det(-A)=(-1)^n\det A=-\det A \Rightarrow \det A=0\).</li>
+    </ul>
+
+    <h3>E. Determinant as area and volume</h3>
+    <p>For columns \(\mathbf a_1,\mathbf a_2\) in \(\mathbb R^2\), the parallelogram they span has area \(|\det[\mathbf a_1\ \mathbf a_2]|\). In \(\mathbb R^3\), the parallelepiped spanned by three columns has volume \(|\det[\mathbf a_1\ \mathbf a_2\ \mathbf a_3]|\). If \(T(\mathbf x)=A\mathbf x\), every region gets its area (or volume) multiplied by \(|\det A|\). A negative determinant means the shape was also flipped over. Try it:</p>
+    <div class="lab">
+      <div class="fig" id="detFig"><svg id="detSvg" role="img" aria-label="Unit square and its image parallelogram under A"></svg></div>
+      <div class="ctl">
+        <div><label class="sl">Matrix A</label>
+        <div class="mat"><input id="d11" type="number" step="0.5" value="2" aria-label="A row 1 column 1"><input id="d12" type="number" step="0.5" value="1" aria-label="A row 1 column 2"><input id="d21" type="number" step="0.5" value="0.5" aria-label="A row 2 column 1"><input id="d22" type="number" step="0.5" value="1.5" aria-label="A row 2 column 2"></div></div>
+        <div class="chips" id="detPresets"></div>
+        <div class="read" id="detRead"></div>
+        <div class="status" id="detStatus" aria-live="polite"></div>
+        <p class="note">The blue unit square has area 1. Its image, the red parallelogram spanned by the columns of A, has area |det A|.</p>
+      </div>
+    </div>
+
+    <p><b>Why |det| is area:</b> adding a multiple of one side to the other is a shear, which slides the parallelogram without changing its area, just as a row replacement leaves det unchanged. Stretching one side by k multiplies the area by k, just as scaling a row does. Determinant and area follow the same rules, up to sign.</p>
+    <div class="ex">
+      <div class="h">Transformation examples</div>
+      <p>A triangle of area 5 is mapped by A with det A = −3: the new area is \(|-3|\cdot5=15\). The minus sign only means the shape was flipped.</p>
+      <p>The ellipse \(x^2/a^2+y^2/b^2\le1\) is the unit disk stretched by \(\begin{bmatrix}a&0\\0&b\end{bmatrix}\), so its area is \(ab\cdot\pi=\pi ab\) (Section 3.3).</p>
+      <p>For a parallelogram given by its vertices, first subtract one vertex from its two neighbours to get the side vectors. Using the raw vertices is a classic mistake.</p>
+    </div>
+
+    <h3>F. Points, lines and planes with a column of 1s</h3>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Question</th><th>Determinant test or formula</th></tr></thead>
+      <tbody>
+        <tr><td>Area of triangle with vertices \((x_1,y_1),(x_2,y_2),(x_3,y_3)\)</td><td>\(\tfrac12\left|\det\begin{bmatrix}x_1&y_1&1\\x_2&y_2&1\\x_3&y_3&1\end{bmatrix}\right|\)</td></tr>
+        <tr><td>Are the three points collinear?</td><td>Yes exactly when that determinant is 0 (zero area).</td></tr>
+        <tr><td>Line through \((x_1,y_1),(x_2,y_2)\)</td><td>\(\det\begin{bmatrix}x&y&1\\x_1&y_1&1\\x_2&y_2&1\end{bmatrix}=0\)</td></tr>
+        <tr><td>Plane through three points in \(\mathbb R^3\)</td><td>\(\det\begin{bmatrix}x&y&z&1\\x_1&y_1&z_1&1\\x_2&y_2&z_2&1\\x_3&y_3&z_3&1\end{bmatrix}=0\)</td></tr>
+        <tr><td>Are four points coplanar?</td><td>Yes exactly when the 4×4 determinant of \([x_i\ y_i\ z_i\ 1]\) rows is 0.</td></tr>
+        <tr><td>Volume of tetrahedron with those four vertices</td><td>\(\tfrac16\) of the absolute value of that 4×4 determinant.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p><b>Why the line formula works:</b> expanding along row 1 gives something of the form \(ax+by+c\), so setting it to 0 is a line. If you plug in \((x_1,y_1)\), rows 1 and 2 become equal, so the determinant is 0. The same happens for \((x_2,y_2)\). So the line passes through both points. The plane formula works the same way one dimension up.</p>
+    <p><b>Shorter 3×3 forms</b> (subtract \(P_1\) from everything first). Plane through \(P_1,P_2,P_3\):</p>
+    \[\begin{vmatrix}x-x_1&y-y_1&z-z_1\\x_2-x_1&y_2-y_1&z_2-z_1\\x_3-x_1&y_3-y_1&z_3-z_1\end{vmatrix}=0\]
+    <p>Four points are coplanar ⇔ \(\det[P_2-P_1\ \ P_3-P_1\ \ P_4-P_1]=0\): the box those three edges span has zero volume. The tetrahedron's volume is \(\tfrac16\) of the absolute value of that same determinant.</p>
+
+    <div class="ex">
+      <div class="h">Worked examples</div>
+      <p><b>Parallelogram</b> with vertices \((-2,-2),(0,3),(4,-1),(6,4)\) (Section 3.3). Move \((-2,-2)\) to the origin: the sides become \((2,5)\) and \((6,1)\). Area \(=\left|\det\begin{bmatrix}2&6\\5&1\end{bmatrix}\right| = |2-30| = 28\).</p>
+      <p><b>Volume</b> of the parallelepiped on \((1,0,-2),(1,2,4),(7,1,0)\): \(\left|\det\begin{bmatrix}1&1&7\\0&2&1\\-2&4&0\end{bmatrix}\right| = |-4-2+28| = 22\).</p>
+      <p><b>Line</b> through \((1,2)\) and \((3,8)\):</p>
+      \[\begin{vmatrix}x&y&1\\1&2&1\\3&8&1\end{vmatrix} = x(2-8) - y(1-3) + (8-6) = -6x+2y+2 = 0 \;\Rightarrow\; y = 3x-1\]
+      <p><b>Collinear?</b> \((1,1),(2,3),(4,7)\): \(\begin{vmatrix}1&1&1\\2&3&1\\4&7&1\end{vmatrix} = -4+2+2 = 0\), so yes (they lie on \(y=2x-1\)).</p>
+      <p><b>Triangle area</b> with vertices \((0,0),(4,1),(1,3)\): the determinant is \(4\cdot 3 - 1\cdot 1 = 11\), so the area is \(11/2\).</p>
+      <p><b>Plane</b> through \((1,0,0),(0,2,0),(0,0,3)\): expanding the 4×4 determinant along its first row gives \(6x+3y+2z-6=0\), that is \(6x+3y+2z=6\). The point \((1,2,-3)\) is coplanar with them since \(6+6-6=6\).</p>
+      <p><b>Same plane with the 3×3 form:</b> rows \((x-1,y,z)\), \((-1,2,0)\), \((-1,0,3)\) give \(6(x-1)+3y+2z=0\), the same plane \(6x+3y+2z=6\).</p>
+      <p><b>Coplanar with the 3×3 form:</b> from \((1,0,0)\) the edges to \((0,2,0),(0,0,3),(1,2,-3)\) are \((-1,2,0),(-1,0,3),(0,2,-3)\). Their determinant is \(-1(0-6)-2(3-0)+0=0\), so the four points are coplanar.</p>
+      <p><b>Find h for collinear points</b> \((1,h),(2,5),(4,9)\): \(\begin{vmatrix}1&h&1\\2&5&1\\4&9&1\end{vmatrix}=1(5-9)-h(2-4)+1(18-20)=2h-6=0\), so \(h=3\).</p>
+    </div>
+
+    <h3>Practice</h3>
+    <details class="prac"><summary>Find the line through \((2,1)\) and \((4,5)\) using a determinant.</summary><div>
+      <p>\(x(1-5) - y(2-4) + (10-4) = -4x+2y+6 = 0\), so \(y = 2x-3\). Check: \(2(2)-3=1\) and \(2(4)-3=5\).</p></div></details>
+    <details class="prac"><summary>Are \((1,2),(3,6),(5,9)\) collinear? If not, what is the triangle's area?</summary><div>
+      <p>\(\begin{vmatrix}1&2&1\\3&6&1\\5&9&1\end{vmatrix} = 1(6-9) - 2(3-5) + 1(27-30) = -2 \neq 0\). Not collinear; area \(=\tfrac12|-2| = 1\).</p></div></details>
+    <details class="prac"><summary>Find the plane through \((1,1,1),(2,0,3),(0,2,4)\).</summary><div>
+      <p>Expanding the 4×4 determinant gives \(-5x-5y+0z+10 = 0\), so the plane is \(x+y=2\). All three points satisfy it.</p></div></details>
+    <h3>Practice set: properties and geometry</h3>
+    <details class="prac"><summary>A is 3×3 with det A = 4. Find \(\det(-2A)\), \(\det(A^{-1})\), and the det after replacing row 3 by row 3 + 5·row 1.</summary><div>
+      <p>\((-2)^3\cdot4=-32\); \(\tfrac14\); 4 (a replacement changes nothing).</p></div></details>
+    <details class="prac"><summary>A is 5×5 with det A = 2. Find \(\det(A^TA^{-1}\cdot3I)\).</summary><div>
+      <p>\(2\cdot\tfrac12\cdot3^5=243\).</p></div></details>
+    <details class="prac"><summary>For which k is \(\begin{bmatrix}k&2\\8&k\end{bmatrix}\) not invertible?</summary><div>
+      <p>\(k^2-16=0\), so \(k=\pm4\).</p></div></details>
+    <details class="prac"><summary>Prove: if A is invertible and \(A^{-1}=A\), then det A = ±1.</summary><div>
+      <p>\(\det A=\det A^{-1}=1/\det A\), so \((\det A)^2=1\) and \(\det A=\pm1\).</p></div></details>
+    <details class="prac"><summary>Find the area of the triangle with vertices \((1,1),(4,2),(2,5)\).</summary><div>
+      <p>\(\tfrac12|1(2-5)-1(4-2)+1(20-4)|=\tfrac12|-3-2+16|=\tfrac{11}2\).</p></div></details>
+    <details class="prac"><summary>Find the line through \((-1,3)\) and \((2,-3)\).</summary><div>
+      <p>\(x(3+3)-y(-1-2)+(3-6)=6x+3y-3=0\), so \(y=-2x+1\).</p></div></details>
+    <details class="prac"><summary>Are \((0,0,0),(1,2,3),(2,4,6),(1,0,1)\) coplanar?</summary><div>
+      <p>Yes. The edge vectors from the origin include \((1,2,3)\) and \((2,4,6)=2(1,2,3)\), so they are dependent and the determinant is 0.</p></div></details>
+    <details class="prac"><summary>Find the volume of the tetrahedron with vertices \((0,0,0),(2,0,0),(0,3,0),(0,0,4)\).</summary><div>
+      <p>\(\tfrac16|\det\operatorname{diag}(2,3,4)|=\tfrac16\cdot24=4\).</p></div></details>
+  </div>
+</section>
+
+<!-- TOPIC 3 -->
+<section class="band topic" id="t3">
+  <div class="wrap">
+    <div class="tag">Topic 3 · Section 5.1</div>
+    <h2>Eigenvalues and eigenvectors, and what they look like</h2>
+    <div class="cols">
+      <div>
+        <p>An <b>eigenvector</b> of an n×n matrix A is a <b>nonzero</b> vector x with</p>
+        \[A\mathbf x = \lambda \mathbf x\]
+        <p>for some scalar λ, the <b>eigenvalue</b>. The eigenvalue may be 0; the eigenvector may not be the zero vector.</p>
+        <p><b>Geometry:</b> A sends x to a point on the same line through the origin. If λ &gt; 1 the vector is stretched, if 0 &lt; λ &lt; 1 it shrinks, if λ &lt; 0 it is flipped to point the other way, and if λ = 0 it collapses to 0. Every other vector gets turned off its line.</p>
+      </div>
+      <div class="box">
+        <h3>Two standard exam checks</h3>
+        <p><b>Is v an eigenvector?</b> Compute \(A\mathbf v\). If it is a multiple of v, yes, and the multiple is λ.</p>
+        <p><b>Is λ an eigenvalue?</b> Row reduce \(A-\lambda I\). If \((A-\lambda I)\mathbf x=\mathbf 0\) has a free variable (a nontrivial solution), yes.</p>
+        <h3>Facts</h3>
+        <ul>
+          <li>Eigenvalues of a triangular matrix are its diagonal entries.</li>
+          <li>0 is an eigenvalue \(\iff\) A is not invertible.</li>
+          <li>Eigenvectors for distinct eigenvalues are linearly independent.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ex">
+      <div class="h">Worked example (Section 5.1)</div>
+      <p>\(A=\begin{bmatrix}1&6\\5&2\end{bmatrix}\), \(\mathbf u=\begin{bmatrix}6\\-5\end{bmatrix}\). Then \(A\mathbf u = \begin{bmatrix}6-30\\30-10\end{bmatrix} = \begin{bmatrix}-24\\20\end{bmatrix} = -4\mathbf u\). So u is an eigenvector with eigenvalue −4.</p>
+      <p>Is 7 an eigenvalue? \(A-7I = \begin{bmatrix}-6&6\\5&-5\end{bmatrix}\), which reduces to \(x_1 = x_2\) with \(x_2\) free. A nontrivial solution exists, so yes, with eigenvectors that are multiples of \((1,1)\).</p>
+    </div>
+    <h3>Eigenvectors of familiar transformations</h3>
+    <p>Each row is a preset in the explorer at the top, so you can watch it.</p>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Transformation</th><th>Matrix</th><th>Eigenvalues and eigen-directions</th></tr></thead>
+      <tbody>
+        <tr><td>Reflection in y = x</td><td>\(\begin{bmatrix}0&1\\1&0\end{bmatrix}\)</td><td>λ = 1 along (1, 1), the mirror line. λ = −1 along (1, −1), which gets flipped.</td></tr>
+        <tr><td>Projection onto the x-axis</td><td>\(\begin{bmatrix}1&0\\0&0\end{bmatrix}\)</td><td>λ = 1 along (1, 0). λ = 0 along (0, 1), crushed to the origin.</td></tr>
+        <tr><td>Horizontal shear</td><td>\(\begin{bmatrix}1&1\\0&1\end{bmatrix}\)</td><td>Only λ = 1, only the direction (1, 0). Too few eigenvectors to diagonalize.</td></tr>
+        <tr><td>Rotation by 90°</td><td>\(\begin{bmatrix}0&-1\\1&0\end{bmatrix}\)</td><td>No real eigenvalues: every vector turns. (The eigenvalues are ±i.)</td></tr>
+        <tr><td>Scaling the axes</td><td>\(\begin{bmatrix}2&0\\0&3\end{bmatrix}\)</td><td>λ = 2 along (1, 0) and λ = 3 along (0, 1).</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3>Practice</h3>
+    <details class="prac"><summary>\(A=\begin{bmatrix}4&-2\\1&1\end{bmatrix}\). Is \((2,1)\) an eigenvector? Is 2 an eigenvalue?</summary><div>
+      <p>\(A(2,1) = (8-2,\,2+1) = (6,3) = 3(2,1)\): yes, with λ = 3. For λ = 2, \(A-2I = \begin{bmatrix}2&-2\\1&-1\end{bmatrix}\) has determinant 0, so yes; eigenvectors are multiples of \((1,1)\). Check: \(A(1,1) = (2,2)\).</p></div></details>
+  </div>
+</section>
+
+<!-- TOPIC 4 -->
+<section class="band topic" id="t4">
+  <div class="wrap">
+    <div class="tag">Topic 4 · Section 5.2</div>
+    <h2>The characteristic equation</h2>
+    <div class="cols">
+      <div>
+        <p>Why a determinant finds eigenvalues, in one chain:</p>
+        \[\lambda \text{ is an eigenvalue} \iff (A-\lambda I)\mathbf x = \mathbf 0 \text{ has a nonzero solution} \iff A-\lambda I \text{ is not invertible} \iff \det(A-\lambda I)=0\]
+        <p>\(\det(A-\lambda I)\) is a polynomial of degree n, the <b>characteristic polynomial</b>. Its roots are the eigenvalues. The number of times a root repeats is its <b>algebraic multiplicity</b>.</p>
+      </div>
+      <div class="box">
+        <h3>Shortcuts</h3>
+        <p><b>2×2:</b> \(\lambda^2 - (\operatorname{tr}A)\,\lambda + \det A = 0\)</p>
+        <p><b>Check your answer:</b> the eigenvalues (with multiplicity) add up to the trace and multiply to the determinant.</p>
+        <p><b>Triangular:</b> read the eigenvalues off the diagonal, no expansion needed.</p>
+      </div>
+    </div>
+    <div class="ex">
+      <div class="h">Worked example, 2×2 (Section 5.2)</div>
+      <p>\(A=\begin{bmatrix}2&3\\3&-6\end{bmatrix}\): trace −4, determinant −12 − 9 = −21.</p>
+      \[\lambda^2 + 4\lambda - 21 = (\lambda-3)(\lambda+7) = 0 \;\Rightarrow\; \lambda = 3,\ -7\]
+      <p>Check: 3 + (−7) = −4 and 3 · (−7) = −21.</p>
+    </div>
+    <div class="ex">
+      <div class="h">Worked example, 3×3 (we reuse this matrix in Topics 5 and 6)</div>
+      \[A=\begin{bmatrix}1&2&0\\2&1&0\\0&0&3\end{bmatrix},\qquad
+      \det(A-\lambda I)=\begin{vmatrix}1-\lambda&2&0\\2&1-\lambda&0\\0&0&3-\lambda\end{vmatrix}\]
+      <p>Expand along row 3 (two zeros):</p>
+      \[(3-\lambda)\big[(1-\lambda)^2-4\big] = (3-\lambda)(\lambda^2-2\lambda-3) = -(\lambda-3)^2(\lambda+1)\]
+      <p>Eigenvalues: λ = 3 with algebraic multiplicity 2, and λ = −1. Check: 3 + 3 − 1 = 5 = trace, and 3 · 3 · (−1) = −9 = det A.</p>
+      <p><b>Multiplicities from a triangular matrix:</b> \(\begin{bmatrix}5&-2&6&-1\\0&3&-8&0\\0&0&5&4\\0&0&0&1\end{bmatrix}\) has characteristic polynomial \((5-\lambda)^2(3-\lambda)(1-\lambda)\), so 5 has multiplicity 2.</p>
+    </div>
+    <div class="trap">
+      <div class="h">Traps</div>
+      <ul>
+        <li>Subtract λ from the <b>diagonal only</b>, not from every entry.</li>
+        <li>Never row reduce A before finding eigenvalues. Row operations change the eigenvalues. (They are fine on \(A-\lambda I\) when you are finding eigenvectors.)</li>
+        <li>Factor the polynomial fully. Leaving \(\lambda^2-2\lambda-3\) unfactored loses marks and hides a repeated root.</li>
+      </ul>
+    </div>
+    <h3>Practice</h3>
+    <details class="prac"><summary>Find the eigenvalues of \(\begin{bmatrix}5&3\\3&5\end{bmatrix}\).</summary><div>
+      <p>Trace 10, determinant 16: \(\lambda^2-10\lambda+16=(\lambda-2)(\lambda-8)\), so λ = 2 and 8.</p></div></details>
+    <details class="prac"><summary>Find the real eigenvalues of \(\begin{bmatrix}0&-1\\1&0\end{bmatrix}\).</summary><div>
+      <p>\(\lambda^2+1=0\) has no real roots. There are no real eigenvalues: this matrix rotates the plane by 90°.</p></div></details>
+  </div>
+</section>
+
+<!-- TOPIC 5 -->
+<section class="band topic" id="t5">
+  <div class="wrap">
+    <div class="tag">Topic 5 · Section 5.1</div>
+    <h2>Eigenspaces: geometry, basis and dimension</h2>
+    <div class="cols">
+      <div>
+        <p>The <b>eigenspace</b> of λ is every solution of \((A-\lambda I)\mathbf x=\mathbf 0\):</p>
+        \[E_\lambda = \operatorname{Nul}(A-\lambda I)\]
+        <p>It holds all the eigenvectors for λ plus the zero vector, and it is a subspace.</p>
+        <p><b>Geometry:</b> in \(\mathbb R^2\) or \(\mathbb R^3\), a 1-dimensional eigenspace is a line through the origin and a 2-dimensional one is a plane through the origin. On that line or plane, A does nothing except multiply by λ.</p>
+      </div>
+      <div class="box">
+        <h3>Recipe for a basis</h3>
+        <ol>
+          <li>Write \(A-\lambda I\) and row reduce \([A-\lambda I\ \ \mathbf 0]\) to reduced echelon form.</li>
+          <li>Write the solution in parametric vector form, one vector per free variable.</li>
+          <li>Those vectors are a basis. The number of free variables is the <b>dimension</b> (the geometric multiplicity).</li>
+        </ol>
+        <p style="margin-bottom:0">Always: \(1 \le \dim E_\lambda \le\) algebraic multiplicity of λ, and \(\dim E_\lambda = n - \operatorname{rank}(A-\lambda I)\).</p>
+      </div>
+    </div>
+    <div class="ex">
+      <div class="h">Worked example (same A as Topic 4)</div>
+      <p><b>λ = 3:</b></p>
+      \[A-3I=\begin{bmatrix}-2&2&0\\2&-2&0\\0&0&0\end{bmatrix}\sim\begin{bmatrix}1&-1&0\\0&0&0\\0&0&0\end{bmatrix}
+      \;\Rightarrow\; x_1 = x_2,\ x_2, x_3 \text{ free}\]
+      \[\mathbf x = x_2\begin{bmatrix}1\\1\\0\end{bmatrix} + x_3\begin{bmatrix}0\\0\\1\end{bmatrix}\]
+      <p>Basis \(\{(1,1,0),\,(0,0,1)\}\), dimension 2: a plane through the origin that A stretches by 3.</p>
+      <p><b>λ = −1:</b> \(A+I=\begin{bmatrix}2&2&0\\2&2&0\\0&0&4\end{bmatrix}\) gives \(x_3=0\), \(x_1=-x_2\). Basis \(\{(-1,1,0)\}\), dimension 1: a line that A flips.</p>
+      <p><b>From the book (Section 5.1):</b> for \(\begin{bmatrix}4&-1&6\\2&1&6\\2&-1&8\end{bmatrix}\) and λ = 2, \(A-2I\) reduces to the single equation \(2x_1-x_2+6x_3=0\). Basis \(\{(1,2,0),(-3,0,1)\}\), a plane.</p>
+    </div>
+    <h3>Practice</h3>
+    <details class="prac"><summary>Find a basis and the dimension of the eigenspace of \(\begin{bmatrix}1&1\\0&1\end{bmatrix}\) for λ = 1.</summary><div>
+      <p>\(A-I=\begin{bmatrix}0&1\\0&0\end{bmatrix}\) gives \(x_2=0\), \(x_1\) free. Basis \(\{(1,0)\}\), dimension 1, even though λ = 1 has algebraic multiplicity 2. This gap is exactly what stops the shear from being diagonalizable.</p></div></details>
+  </div>
+</section>
+
+<!-- TOPIC 6 -->
+<section class="band topic" id="t6">
+  <div class="wrap">
+    <div class="tag">Topic 6 · Section 5.3 (similarity in 5.2)</div>
+    <h2>Similar matrices and diagonalization</h2>
+    <div class="cols">
+      <div>
+        <p>A and B are <b>similar</b> if \(B = P^{-1}AP\) for some invertible P. Similar matrices are the same transformation described in a different basis, so they share the characteristic polynomial, the eigenvalues (with multiplicities), the determinant and the trace.</p>
+        <p>The converse is false: \(\begin{bmatrix}2&1\\0&2\end{bmatrix}\) and \(\begin{bmatrix}2&0\\0&2\end{bmatrix}\) have the same eigenvalues but are not similar. Similar is also not the same as row equivalent.</p>
+        <p>A is <b>diagonalizable</b> if it is similar to a diagonal matrix:</p>
+        \[A = PDP^{-1}\]
+        <p><b>Diagonalization Theorem:</b> an n×n matrix A is diagonalizable exactly when it has n linearly independent eigenvectors. Then the columns of P are those eigenvectors and D has the matching eigenvalues on its diagonal, in the same order.</p>
+      </div>
+      <div class="box">
+        <h3>Recipe</h3>
+        <ol>
+          <li>Find the eigenvalues (Topic 4).</li>
+          <li>Find a basis for each eigenspace (Topic 5).</li>
+          <li>Count the basis vectors. Fewer than n means A is <b>not</b> diagonalizable; stop.</li>
+          <li>Put the n vectors into P as columns and the eigenvalues into D in the same order.</li>
+          <li>Check \(AP = PD\). This avoids computing \(P^{-1}\).</li>
+        </ol>
+        <h3>Fast tests</h3>
+        <ul>
+          <li>n distinct eigenvalues ⇒ diagonalizable. (Sufficient, not required.)</li>
+          <li>Diagonalizable ⇔ every eigenspace dimension equals that eigenvalue's algebraic multiplicity ⇔ the eigenspace dimensions add up to n.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ex">
+      <div class="h">Worked example (finishing the running A)</div>
+      <p>From Topic 5 there are 2 + 1 = 3 independent eigenvectors, so A is diagonalizable:</p>
+      \[P=\begin{bmatrix}1&0&-1\\1&0&1\\0&1&0\end{bmatrix},\qquad D=\begin{bmatrix}3&0&0\\0&3&0\\0&0&-1\end{bmatrix}\]
+      <p>Check column by column: \(A(1,1,0) = (3,3,0)\), \(A(0,0,1) = (0,0,3)\), \(A(-1,1,0) = (1,-1,0)\). Each is the right multiple, so \(AP = PD\).</p>
+    </div>
+    <div class="ex">
+      <div class="h">Same eigenvalues, different answer (Section 5.3)</div>
+      <p>\(B=\begin{bmatrix}1&3&3\\-3&-5&-3\\3&3&1\end{bmatrix}\) and \(C=\begin{bmatrix}2&4&3\\-4&-6&-3\\3&3&1\end{bmatrix}\) both have eigenvalues 1 and −2 (multiplicity 2).</p>
+      <p>For B, \(B+2I\) has rank 1, so \(\dim E_{-2} = 3-1 = 2\). Together with \(E_1\) that is 3 eigenvectors: \((1,-1,1),(-1,1,0),(-1,0,1)\). B is diagonalizable with \(D = \operatorname{diag}(1,-2,-2)\).</p>
+      <p>For C, \(C+2I\) has rank 2, so \(\dim E_{-2} = 1\). Only 2 independent eigenvectors in total: C is <b>not</b> diagonalizable.</p>
+    </div>
+    <div class="trap">
+      <div class="h">Traps</div>
+      <ul>
+        <li>Order matters: the k-th column of P must go with the k-th diagonal entry of D.</li>
+        <li>A repeated eigenvalue does not by itself mean "not diagonalizable". Check the eigenspace dimension.</li>
+        <li>Diagonalizable and invertible are separate questions. A diagonalizable matrix can have eigenvalue 0.</li>
+      </ul>
+    </div>
+    <h3>Practice</h3>
+    <details class="prac"><summary>Diagonalize \(\begin{bmatrix}5&3\\3&5\end{bmatrix}\) if possible.</summary><div>
+      <p>Eigenvalues 8 and 2 are distinct, so yes. \(A-8I\) gives \((1,1)\); \(A-2I\) gives \((-1,1)\). \(P=\begin{bmatrix}1&-1\\1&1\end{bmatrix}\), \(D=\begin{bmatrix}8&0\\0&2\end{bmatrix}\).</p></div></details>
+    <details class="prac"><summary>Is \(\begin{bmatrix}2&1\\0&2\end{bmatrix}\) diagonalizable?</summary><div>
+      <p>No. λ = 2 has algebraic multiplicity 2, but \(A-2I=\begin{bmatrix}0&1\\0&0\end{bmatrix}\) has one free variable, so its eigenspace has dimension 1. Only one independent eigenvector.</p></div></details>
+  </div>
+</section>
+
+<!-- TOPIC 7 -->
+<section class="band topic" id="t7">
+  <div class="wrap">
+    <div class="tag">Topic 7 · Sections 5.3, 5.6, 5.9 and 5.2</div>
+    <h2>Using diagonalization: powers, Markov chains and dynamical systems</h2>
+
+    <h3>(i) Computing \(A^k\)</h3>
+    <div class="cols">
+      <div>
+        <p>If \(A=PDP^{-1}\), the inner \(P^{-1}P\) pairs cancel:</p>
+        \[A^2 = PDP^{-1}PDP^{-1} = PD^2P^{-1},\qquad A^k = PD^kP^{-1}\]
+        <p>and \(D^k\) is easy: raise each diagonal entry to the k-th power.</p>
+      </div>
+      <div class="ex" style="margin-top:0">
+        <div class="h">Worked example (Section 5.3)</div>
+        <p>\(A=\begin{bmatrix}7&2\\-4&1\end{bmatrix}\): eigenvalues 5 and 3, eigenvectors \((1,-1)\) and \((1,-2)\).</p>
+        \[P=\begin{bmatrix}1&1\\-1&-2\end{bmatrix},\ P^{-1}=\begin{bmatrix}2&1\\-1&-1\end{bmatrix}\]
+        \[A^k=\begin{bmatrix}1&1\\-1&-2\end{bmatrix}\begin{bmatrix}5^k&0\\0&3^k\end{bmatrix}\begin{bmatrix}2&1\\-1&-1\end{bmatrix}
+        =\begin{bmatrix}2\cdot5^k-3^k & 5^k-3^k\\ 2\cdot3^k-2\cdot5^k & 2\cdot3^k-5^k\end{bmatrix}\]
+        <p>Check k = 1: you get back A. For k = 3: \(\begin{bmatrix}223&98\\-196&-71\end{bmatrix}\).</p>
+      </div>
+    </div>
+
+    <h3>(ii) Markov chains</h3>
+    <div class="cols">
+      <div>
+        <p>A <b>probability vector</b> has nonnegative entries that add to 1. A <b>stochastic matrix</b> has probability vectors as its columns. In Lay's convention column j means "from state j" and row i means "to state i".</p>
+        <p>A <b>Markov chain</b> is a sequence of state vectors with</p>
+        \[\mathbf x_{k+1} = P\mathbf x_k,\qquad\text{so}\qquad \mathbf x_k = P^k\mathbf x_0\]
+        <p>A <b>steady-state vector</b> is a probability vector q with \(P\mathbf q=\mathbf q\). It is an eigenvector for λ = 1, which every stochastic matrix has.</p>
+        <p>P is <b>regular</b> if some power \(P^k\) has all entries strictly positive. Then P has a unique steady-state vector, and the chain converges to it from any starting vector.</p>
+      </div>
+      <div class="box">
+        <h3>Recipe: steady-state vector</h3>
+        <ol>
+          <li>Form \(P-I\) (subtract 1 from each diagonal entry).</li>
+          <li>Solve \((P-I)\mathbf x=\mathbf 0\). Multiply rows by 10 or 100 first to clear decimals.</li>
+          <li>Pick a solution w with simple entries.</li>
+          <li>Divide w by the sum of its entries: \(\mathbf q = \mathbf w / (\text{sum})\).</li>
+        </ol>
+        <p class="note">Don't try to find q by computing \(\mathbf x_1, \mathbf x_2, \ldots\) until it settles. Solving for the eigenvector is exact and faster.</p>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="h">Worked migration problem (Section 5.9, Example 1 and 4)</div>
+      <p>Each year 5% of the city moves to the suburbs and 3% of the suburbs move to the city. In 2020 there are 600,000 in the city and 400,000 in the suburbs.</p>
+      \[M=\begin{bmatrix}.95&.03\\.05&.97\end{bmatrix},\qquad \mathbf x_0=\begin{bmatrix}.60\\.40\end{bmatrix},\qquad
+      \mathbf x_1 = M\mathbf x_0 = \begin{bmatrix}.582\\.418\end{bmatrix},\qquad \mathbf x_2 = M\mathbf x_1 = \begin{bmatrix}.56544\\.43456\end{bmatrix}\]
+      <p>Steady state: \(M-I=\begin{bmatrix}-.05&.03\\.05&-.03\end{bmatrix}\) gives \(.05x_1 = .03x_2\), so \(\mathbf w=(3,5)\) and</p>
+      \[\mathbf q = \tfrac18(3,5) = (.375,\ .625)\]
+      <p>In the long run 375,000 people live in the city and 625,000 in the suburbs. At that point 5% of 375,000 = 18,750 leave the city each year and 3% of 625,000 = 18,750 arrive, so nothing changes.</p>
+    </div>
+
+    <p><b>Run it yourself.</b> Change the moving rates and the starting split. The steady state depends only on the rates, never on where you start.</p>
+    <div class="lab">
+      <div class="fig" id="mkFig"><svg id="mkSvg" role="img" aria-label="City share of population over the years, approaching the steady state"></svg></div>
+      <div class="ctl">
+        <div><label class="sl" for="mkP">City → suburbs each year: <span class="num" id="mkPv"></span></label><input id="mkP" type="range" min="0" max="30" step="1" value="5"></div>
+        <div><label class="sl" for="mkQ">Suburbs → city each year: <span class="num" id="mkQv"></span></label><input id="mkQ" type="range" min="0" max="30" step="1" value="3"></div>
+        <div><label class="sl" for="mkX">Starting share in the city: <span class="num" id="mkXv"></span></label><input id="mkX" type="range" min="0" max="100" step="1" value="60"></div>
+        <div><label class="sl" for="mkK">Year k: <span class="num" id="mkKv"></span></label><input id="mkK" type="range" min="0" max="80" step="1" value="2"></div>
+        <div class="read" id="mkRead"></div>
+      </div>
+    </div>
+
+    <h3>(iii) Why it converges: the eigenvector decomposition (Section 5.6)</h3>
+    <div class="cols">
+      <div>
+        <p>If A has eigenvectors \(\mathbf v_1,\ldots,\mathbf v_n\) with eigenvalues \(\lambda_1,\ldots,\lambda_n\), write the start as \(\mathbf x_0 = c_1\mathbf v_1+\cdots+c_n\mathbf v_n\). Then</p>
+        \[\mathbf x_k = c_1\lambda_1^k\mathbf v_1 + \cdots + c_n\lambda_n^k\mathbf v_n\]
+        <p>Terms with \(|\lambda|\lt 1\) die out; the term with the largest \(|\lambda|\) takes over.</p>
+        <p>For the migration matrix, λ = 1 with \(\mathbf v_1=(3,5)\) and λ = .92 with \(\mathbf v_2=(1,-1)\). Solving \(\mathbf x_0 = c_1\mathbf v_1+c_2\mathbf v_2\) gives \(c_1=.125\), \(c_2=.225\):</p>
+        \[\mathbf x_k = \begin{bmatrix}.375\\.625\end{bmatrix} + .225\,(.92)^k\begin{bmatrix}1\\-1\end{bmatrix}\;\longrightarrow\;\begin{bmatrix}.375\\.625\end{bmatrix}\]
+      </div>
+      <div class="box">
+        <h3>2×2 dynamical systems \(\mathbf x_{k+1}=A\mathbf x_k\)</h3>
+        <table class="stack">
+          <thead><tr><th>Eigenvalues</th><th>Origin is</th><th>Trajectories</th></tr></thead>
+          <tbody>
+            <tr><td>Both \(|\lambda|\lt 1\)</td><td>an attractor</td><td>all head into 0</td></tr>
+            <tr><td>Both \(|\lambda|\gt 1\)</td><td>a repeller</td><td>all move away from 0</td></tr>
+            <tr><td>One above 1, one below 1</td><td>a saddle point</td><td>pulled in along one eigen-direction, pushed out along the other</td></tr>
+          </tbody>
+        </table>
+        <p class="note">A stochastic matrix sits on the edge: λ = 1 neither grows nor shrinks, which is why the chain settles at a fixed vector instead of 0.</p>
+      </div>
+    </div>
+
+    <h3>Practice</h3>
+    <details class="prac"><summary>\(A=\begin{bmatrix}4&-3\\2&-1\end{bmatrix}\). Find a formula for \(A^k\) and use it to get \(A^5\).</summary><div>
+      <p>Trace 3, det 2: λ = 1 and 2. Eigenvectors \((1,1)\) and \((3,2)\). \(P=\begin{bmatrix}1&3\\1&2\end{bmatrix}\), \(P^{-1}=\begin{bmatrix}-2&3\\1&-1\end{bmatrix}\).</p>
+      \[A^k=\begin{bmatrix}-2+3\cdot2^k & 3-3\cdot2^k\\ -2+2\cdot2^k & 3-2\cdot2^k\end{bmatrix},\qquad A^5=\begin{bmatrix}94&-93\\62&-61\end{bmatrix}\]</div></details>
+    <details class="prac"><summary>Find the steady-state vector of \(P=\begin{bmatrix}.7&.2\\.3&.8\end{bmatrix}\).</summary><div>
+      <p>\(P-I=\begin{bmatrix}-.3&.2\\.3&-.2\end{bmatrix}\) gives \(.3x_1=.2x_2\), so \(\mathbf w=(2,3)\) and \(\mathbf q=(.4,\ .6)\). Check: \(P\mathbf q = (.28+.12,\ .12+.48) = (.4,.6)\).</p></div></details>
+    <details class="prac"><summary>Find the steady-state vector of \(P=\begin{bmatrix}.5&.2&.3\\.3&.8&.3\\.2&0&.4\end{bmatrix}\) (Section 5.9).</summary><div>
+      <p>Row 3 of \(P-I\) says \(.2x_1-.6x_3=0\), so \(x_1=3x_3\). Row 1 then gives \(-1.5x_3+.2x_2+.3x_3=0\), so \(x_2=6x_3\). Take \(\mathbf w=(3,6,1)\); the sum is 10, so \(\mathbf q=(.3,\ .6,\ .1)\).</p></div></details>
+  </div>
+</section>
+
+<section class="band topic paper" id="sheet">
+  <div class="wrap">
+    <h2>Formula sheet for the night before</h2>
+    <div class="scroll" style="margin-top:16px">
+    <table class="stack">
+      <thead><tr><th>Topic</th><th>Remember</th></tr></thead>
+      <tbody>
+        <tr><td>Row operations</td><td>Replace: no change. Swap: ×(−1). Scale a row by k: ×k. Triangular: multiply the diagonal.</td></tr>
+        <tr><td>Properties</td><td>\(\det AB=\det A\det B\), \(\det A^T=\det A\), \(\det A^{-1}=1/\det A\), \(\det kA=k^n\det A\), invertible ⇔ det ≠ 0.</td></tr>
+        <tr><td>Geometry</td><td>Area/volume = |det of columns|. Triangle = ½|det with 1s|. Collinear or coplanar ⇔ det with 1s = 0. Line or plane: put (x, y, z) in row 1 and set det = 0.</td></tr>
+        <tr><td>Eigen</td><td>\(A\mathbf x=\lambda\mathbf x\), \(\mathbf x\ne\mathbf 0\). Triangular: diagonal. 0 is an eigenvalue ⇔ not invertible.</td></tr>
+        <tr><td>Characteristic equation</td><td>\(\det(A-\lambda I)=0\). 2×2: \(\lambda^2-(\operatorname{tr}A)\lambda+\det A\). Sum = trace, product = det.</td></tr>
+        <tr><td>Eigenspace</td><td>\(\operatorname{Nul}(A-\lambda I)\). Dimension = free variables, between 1 and the algebraic multiplicity.</td></tr>
+        <tr><td>Diagonalization</td><td>\(A=PDP^{-1}\) ⇔ n independent eigenvectors. Distinct eigenvalues ⇒ yes. Check \(AP=PD\).</td></tr>
+        <tr><td>Powers</td><td>\(A^k=PD^kP^{-1}\).</td></tr>
+        <tr><td>Markov</td><td>Columns sum to 1. \(\mathbf x_k=P^k\mathbf x_0\). Steady state: solve \((P-I)\mathbf x=\mathbf 0\), divide by the sum. Regular ⇒ unique and every start converges.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:16px">Worked examples marked with a section number follow Lay, Lay and McDonald, <i>Linear Algebra and Its Applications</i>. Every numerical answer on this page was checked by computer. Good luck in your exam.</p>
+  </div>
+</section>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.body).getPropertyValue(n).trim();
+const fx=v=>{const s=(Math.abs(v)<5e-4?0:v).toFixed(2);return s==='-0.00'?'0.00':s};
+const fs=v=>{const r=Math.round(v*1000)/1000;return String(Object.is(r,-0)?0:r)};
+
+function axes(W,H,cx,cy,sc){
+  const steps=[0.25,0.5,1,2,5,10,20];let st=steps.find(s=>s*sc>=26)||20;
+  let g='';
+  for(let i=Math.ceil(-cx/sc/st);i*st*sc<=W-cx;i++){const x=cx+i*st*sc;g+=`<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="var(--grid)" stroke-width="1"/>`}
+  for(let i=Math.ceil(-cy/sc/st);i*st*sc<=H-cy;i++){const y=cy+i*st*sc;g+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="var(--grid)" stroke-width="1"/>`}
+  g+=`<line x1="0" y1="${cy}" x2="${W}" y2="${cy}" stroke="var(--mute)" stroke-opacity=".5"/><line x1="${cx}" y1="0" x2="${cx}" y2="${H}" stroke="var(--mute)" stroke-opacity=".5"/>`;
+  return g;
+}
+function arrow(x0,y0,x1,y1,col,w){
+  const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy);if(L<1)return '';
+  const ux=dx/L,uy=dy/L,h=Math.min(12,L*.45),bx=x1-ux*h,by=y1-uy*h;
+  return `<line x1="${x0}" y1="${y0}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${x1},${y1} ${bx-uy*h*.45},${by+ux*h*.45} ${bx+uy*h*.45},${by-ux*h*.45}" fill="${col}"/>`;
+}
+function label(x,y,t,col){return `<text x="${x}" y="${y}" fill="${col}" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="15" font-weight="600" text-anchor="middle" dominant-baseline="middle" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${t}</text>`}
+function eig2(A){
+  const [[a,b],[c,d]]=A,tr=a+d,dt=a*d-b*c,disc=tr*tr-4*dt;
+  if(disc< -1e-12)return {real:false,tr,dt,re:tr/2,im:Math.sqrt(-disc)/2};
+  const r=Math.sqrt(Math.max(disc,0)),ls=disc<1e-12?[tr/2]:[(tr+r)/2,(tr-r)/2];
+  const scalar=Math.abs(b)<1e-12&&Math.abs(c)<1e-12&&Math.abs(a-d)<1e-12;
+  const vs=ls.map(l=>{let v;if(Math.abs(b)>1e-12)v=[b,l-a];else if(Math.abs(c)>1e-12)v=[l-d,c];else v=Math.abs(l-a)<1e-12?[1,0]:[0,1];const n=Math.hypot(...v);return [v[0]/n,v[1]/n]});
+  return {real:true,tr,dt,ls,vs,scalar};
+}
+
+/* ---------- Eigenvector explorer ---------- */
+const presets=[
+ {n:'Stretch',A:[[2,1],[1,2]],note:'Symmetric matrix: two eigen-directions at right angles, with λ = 3 along (1, 1) and λ = 1 along (1, −1).'},
+ {n:'Reflection',A:[[0,1],[1,0]],note:'Reflection in y = x. Vectors on the mirror stay put (λ = 1); vectors on y = −x flip (λ = −1).'},
+ {n:'Projection',A:[[1,0],[0,0]],note:'Projection onto the x-axis: λ = 1 along it, λ = 0 straight up, where vectors collapse to 0.'},
+ {n:'Shear',A:[[1,1],[0,1]],note:'Only the x-axis keeps its direction. One eigen-line for a 2×2 matrix means it is not diagonalizable.'},
+ {n:'Rotation 90°',A:[[0,-1],[1,0]],note:'Every vector turns by 90°, so no direction survives: no real eigenvalues.'},
+ {n:'Section 5.3 matrix',A:[[7,2],[-4,1]],note:'The matrix from the Aᵏ example: λ = 5 along (1, −1) and λ = 3 along (1, −2).'}
+];
+const st={A:presets[0].A.map(r=>r.slice()),th:20,play:false,pi:0};
+const ins=['a11','a12','a21','a22'].map($);
+function setInputs(){ins[0].value=st.A[0][0];ins[1].value=st.A[0][1];ins[2].value=st.A[1][0];ins[3].value=st.A[1][1]}
+$('presets').innerHTML=presets.map((p,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${p.n}</button>`).join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.pi=+b.dataset.i;st.A=presets[st.pi].A.map(r=>r.slice());setInputs();marks();drawEig()});
+function marks(){[...$('presets').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===st.pi)));$('presetNote').textContent=st.pi>=0?presets[st.pi].note:'Your own matrix.'}
+ins.forEach((el,k)=>el.addEventListener('input',()=>{const v=parseFloat(el.value);if(!isFinite(v))return;st.A[k>>1][k&1]=v;st.pi=-1;marks();drawEig()}));
+$('ang').addEventListener('input',e=>{st.th=+e.target.value;drawEig()});
+let raf=0;
+$('play').addEventListener('click',()=>{st.play=!st.play;$('play').setAttribute('aria-pressed',String(st.play));$('play').textContent=st.play?'Stop':'Sweep around';if(st.play){let last=0;const step=t=>{if(!st.play)return;if(t-last>16){st.th=(st.th+0.6)%360;$('ang').value=st.th;drawEig();last=t}raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}else cancelAnimationFrame(raf)});
+$('snaps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.th=+b.dataset.t;$('ang').value=st.th;if(st.play)$('play').click();drawEig()});
+function drawEig(){
+  const s=$('eigSvg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const A=st.A,mv=(x,y)=>[A[0][0]*x+A[0][1]*y,A[1][0]*x+A[1][1]*y];
+  let mx=1;const pts=[];for(let i=0;i<=96;i++){const t=i/96*2*Math.PI,p=mv(Math.cos(t),Math.sin(t));pts.push(p);mx=Math.max(mx,Math.hypot(...p))}
+  const cx=W/2,cy=H/2,sc=(Math.min(W,H)/2-26)/(mx*1.05);
+  const X=x=>cx+x*sc,Y=y=>cy-y*sc;
+  const E=eig2(A);
+  let g=axes(W,H,cx,cy,sc);
+  if(E.real){const L=Math.hypot(W,H);if(E.scalar){g+=`<rect x="0" y="0" width="${W}" height="${H}" fill="var(--mag)" opacity=".06"/>`}else E.vs.forEach(v=>{g+=`<line x1="${X(-v[0]*L)}" y1="${Y(-v[1]*L)}" x2="${X(v[0]*L)}" y2="${Y(v[1]*L)}" stroke="var(--mag)" stroke-width="2" stroke-opacity=".75"/>`})}
+  g+=`<circle cx="${cx}" cy="${cy}" r="${sc}" fill="none" stroke="var(--blue)" stroke-opacity=".45" stroke-dasharray="4 5"/>`;
+  g+=`<polyline points="${pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="var(--red)" fill-opacity=".05" stroke="var(--red)" stroke-opacity=".4"/>`;
+  const t=st.th*Math.PI/180,x=[Math.cos(t),Math.sin(t)],Ax=mv(...x),nA=Math.hypot(...Ax);
+  g+=arrow(cx,cy,X(Ax[0]),Y(Ax[1]),'var(--red)',3.5)+arrow(cx,cy,X(x[0]),Y(x[1]),'var(--blue)',3.5);
+  const lp=(v,off)=>{const n=Math.hypot(...v)||1;return [X(v[0])+v[0]/n*off,Y(v[1])-v[1]/n*off]};
+  const [lx,ly]=lp(x,18);g+=label(lx,ly,'x','var(--blue)');
+  if(nA>1e-9){const [ax,ay]=lp(Ax,20);g+=label(ax,ay,'Ax','var(--red)')}
+  s.innerHTML=g;
+  $('angV').textContent=fs(st.th)+'°';
+  const cross=nA<1e-9?0:(x[0]*Ax[1]-x[1]*Ax[0])/nA;
+  const lam=x[0]*Ax[0]+x[1]*Ax[1];
+  $('eigRead').innerHTML=`<b class="k-blue">x</b>  = (${fx(x[0])}, ${fx(x[1])})<br><b class="k-red">Ax</b> = (${fx(Ax[0])}, ${fx(Ax[1])})<br>trace ${fs(E.tr)}, det ${fs(E.dt)} → `+(E.real?(E.ls.length===2?`λ = ${fs(E.ls[0])}, ${fs(E.ls[1])}`:`λ = ${fs(E.ls[0])} (repeated)`):`λ = ${fs(E.re)} ± ${fs(E.im)}i (not real)`);
+  const S=$('eigStatus');
+  if(E.real&&E.scalar){S.className='status hit';S.textContent=`A = ${fs(E.ls[0])}I, so every nonzero vector is an eigenvector with λ = ${fs(E.ls[0])}.`}
+  else if(nA<1e-6){S.className='status hit';S.textContent='Ax = 0, so x is an eigenvector with λ = 0.'}
+  else if(Math.abs(cross)<0.012){S.className='status hit';S.textContent=`Eigenvector: Ax = ${fs(lam)}·x, so λ = ${fs(lam)}.`+(lam<0?' Negative λ flips the direction.':'')}
+  else{S.className='status';S.textContent=E.real?'Not an eigenvector: Ax points along a different line. Turn x onto a magenta line.':'No direction is kept, so no vector here is an eigenvector.'}
+  $('snaps').innerHTML=E.real&&!E.scalar?E.vs.map((v,i)=>{let d=Math.atan2(v[1],v[0])*180/Math.PI;d=(d+360)%360;return `<button data-t="${Math.round(d*2)/2}">Jump to λ = ${fs(E.ls[i])}</button>`}).join(''):'';
+}
+setInputs();marks();
+const roE=new ResizeObserver(drawEig);roE.observe($('eigSvg'));
+
+/* ---------- Determinant as area ---------- */
+const dIns=['d11','d12','d21','d22'].map($);
+const dPre=[{n:'Shear',A:[1,1,0,1]},{n:'Scale ×2, ×3',A:[2,0,0,3]},{n:'Reflection',A:[0,1,1,0]},{n:'Singular',A:[1,2,0.5,1]},{n:'Rotation 90°',A:[0,-1,1,0]}];
+$('detPresets').innerHTML=dPre.map((p,i)=>`<button data-i="${i}">${p.n}</button>`).join('');
+$('detPresets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dPre[+b.dataset.i].A.forEach((v,k)=>dIns[k].value=v);drawDet()});
+dIns.forEach(el=>el.addEventListener('input',drawDet));
+function drawDet(){
+  const s=$('detSvg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const v=dIns.map(e=>{const n=parseFloat(e.value);return isFinite(n)?n:0});
+  const a1=[v[0],v[2]],a2=[v[1],v[3]],D=v[0]*v[3]-v[1]*v[2];
+  const corners=[[0,0],[1,0],[1,1],[0,1],a1,a2,[a1[0]+a2[0],a1[1]+a2[1]]];
+  const xs=corners.map(p=>p[0]),ys=corners.map(p=>p[1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const sc=Math.min((W-56)/Math.max(x1-x0,1),(H-56)/Math.max(y1-y0,1));
+  const cx=W/2-(x0+x1)/2*sc,cy=H/2+(y0+y1)/2*sc,X=x=>cx+x*sc,Y=y=>cy-y*sc;
+  let g=axes(W,H,cx,cy,sc);
+  g+=`<polygon points="${X(0)},${Y(0)} ${X(1)},${Y(0)} ${X(1)},${Y(1)} ${X(0)},${Y(1)}" fill="var(--blue)" fill-opacity=".14" stroke="var(--blue)" stroke-width="1.5"/>`;
+  const q=[[0,0],a1,[a1[0]+a2[0],a1[1]+a2[1]],a2];
+  g+=`<polygon points="${q.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="var(--red)" fill-opacity=".16" stroke="var(--red)" stroke-width="1.5"/>`;
+  g+=arrow(X(0),Y(0),X(a1[0]),Y(a1[1]),'var(--red)',3)+arrow(X(0),Y(0),X(a2[0]),Y(a2[1]),'var(--red)',3);
+  const off=(p)=>{const n=Math.hypot(...p)||1;return [X(p[0])+p[0]/n*16,Y(p[1])-p[1]/n*16]};
+  if(Math.hypot(...a1)>1e-9){const [x,y]=off(a1);g+=label(x,y,'a₁','var(--red)')}
+  if(Math.hypot(...a2)>1e-9){const [x,y]=off(a2);g+=label(x,y,'a₂','var(--red)')}
+  s.innerHTML=g;
+  $('detRead').innerHTML=`det A = (${fs(v[0])})(${fs(v[3])}) − (${fs(v[1])})(${fs(v[2])}) = <b>${fs(D)}</b><br>area of image = |det A| × 1 = <b>${fs(Math.abs(D))}</b>`;
+  const S=$('detStatus');
+  if(Math.abs(D)<1e-9){S.className='status hit';S.textContent='det A = 0: the square is squashed onto a line. The columns are dependent and A is not invertible.'}
+  else if(D<0){S.className='status';S.textContent='det A < 0: the area scales by |det A| and the shape is flipped over (orientation reversed).'}
+  else{S.className='status';S.textContent='det A > 0: the area scales by det A and the orientation is kept.'}
+}
+const roD=new ResizeObserver(drawDet);roD.observe($('detSvg'));
+
+/* ---------- Markov chain ---------- */
+['mkP','mkQ','mkX','mkK'].forEach(id=>$(id).addEventListener('input',drawMk));
+function drawMk(){
+  const s=$('mkSvg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const p=+$('mkP').value/100,q=+$('mkQ').value/100,x0=+$('mkX').value/100,K=+$('mkK').value,N=80;
+  $('mkPv').textContent=Math.round(p*100)+'%';$('mkQv').textContent=Math.round(q*100)+'%';$('mkXv').textContent=Math.round(x0*100)+'%';$('mkKv').textContent=K;
+  const seq=[x0];for(let k=1;k<=N;k++){const c=seq[k-1];seq.push((1-p)*c+q*(1-c))}
+  const ss=p+q>0?q/(p+q):null;
+  const narrow=W<520,l=narrow?36:46,r=14,t=16,b=34,pw=W-l-r,ph=H-t-b;
+  const X=k=>l+k/N*pw,Y=v=>t+(1-v)*ph;
+  let g='';
+  [0,.25,.5,.75,1].forEach(v=>{g+=`<line x1="${l}" y1="${Y(v)}" x2="${W-r}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${l-6}" y="${Y(v)}" fill="var(--mute)" font-size="12" font-family="IBM Plex Mono,monospace" text-anchor="end" dominant-baseline="middle">${Math.round(v*100)}%</text>`});
+  (narrow?[0,40,80]:[0,20,40,60,80]).forEach(k=>{g+=`<text x="${X(k)}" y="${H-b+18}" fill="var(--mute)" font-size="12" font-family="IBM Plex Mono,monospace" text-anchor="middle">${k}</text>`});
+  g+=`<text x="${W-r}" y="${H-6}" fill="var(--mute)" font-size="12" font-family="IBM Plex Sans,sans-serif" text-anchor="end">year k</text>`;
+  if(ss!==null){g+=`<line x1="${l}" y1="${Y(ss)}" x2="${W-r}" y2="${Y(ss)}" stroke="var(--mag)" stroke-width="2" stroke-dasharray="6 5"/><text x="${W-r-4}" y="${Y(ss)+(ss>.85?16:-8)}" fill="var(--mag)" font-size="13" font-family="IBM Plex Sans,sans-serif" font-weight="600" text-anchor="end" paint-order="stroke" stroke="var(--bg)" stroke-width="4">steady state ${(ss*100).toFixed(1)}%</text>`}
+  g+=`<polyline points="${seq.map((v,k)=>X(k)+','+Y(v)).join(' ')}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>`;
+  g+=`<line x1="${X(K)}" y1="${t}" x2="${X(K)}" y2="${H-b}" stroke="var(--red)" stroke-opacity=".5"/><circle cx="${X(K)}" cy="${Y(seq[K])}" r="6" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/>`;
+  g+=`<text x="${l+6}" y="${t+12}" fill="var(--blue)" font-size="13" font-family="IBM Plex Sans,sans-serif" font-weight="600">share living in the city</text>`;
+  s.innerHTML=g;
+  const c=seq[K];
+  const M=`M = [ ${(1-p).toFixed(2)}  ${q.toFixed(2)} ]<br>    [ ${p.toFixed(2)}  ${(1-q).toFixed(2)} ]`;
+  $('mkRead').innerHTML=`${M}<br><br>x<sub>${K}</sub> = (${c.toFixed(4)}, ${(1-c).toFixed(4)})<br>`+(ss!==null?`q = (${ss.toFixed(4)}, ${(1-ss).toFixed(4)})<br>second eigenvalue 1 − p − q = ${fs(1-p-q)}`:'With nobody moving, M = I and every vector is steady: no unique steady state.');
+}
+const roM=new ResizeObserver(drawMk);roM.observe($('mkSvg'));
+}
+</script>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" id="MathJax-script" async></script>
+</body>
+</html>

@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past Finals: Solved (Data Structures syllabus only)</title>
+<style>
+:root{
+  --bg:#f7f7f5;--panel:#ffffff;--ink:#1d1d1f;--muted:#5f6368;--line:#e2e2de;
+  --accent:#2457c5;--accent-soft:#e8eefb;--ok:#1d7a46;--ok-soft:#e5f4ea;
+  --warn:#9a5b00;--warn-soft:#fdf1dc;--code:#f3f3ef;--codeink:#22252a;--cm:#6a737d;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#141517;--panel:#1c1d20;--ink:#e8e8e6;--muted:#a0a4a8;--line:#2e3034;
+  --accent:#7ea2ff;--accent-soft:#1f2a44;--ok:#6fd49b;--ok-soft:#173326;--warn:#f0b35a;--warn-soft:#3a2c14;
+  --code:#24262a;--codeink:#e6e6e6;--cm:#8b949e;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.layout{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+nav{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px;border-right:1px solid var(--line);background:var(--panel);font-size:14px}
+nav h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}
+nav a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:6px}
+nav a:hover{background:var(--accent-soft)}
+nav a.sub{padding-left:20px;color:var(--muted);font-size:13px}
+main{max-width:900px;padding:32px 40px 80px}
+h1{font-size:30px;margin:0 0 8px}
+h2.exam{font-size:24px;margin:56px 0 4px;padding-top:8px;border-top:2px solid var(--line)}
+.examinfo{color:var(--muted);margin:0 0 18px}
+h3.part{font-size:18px;margin:30px 0 10px;color:var(--accent)}
+p.lead{color:var(--muted);margin-top:0}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:16px 0}
+.box.note{background:var(--warn-soft);border-color:transparent}
+.box.note b{color:var(--warn)}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:18px 0;overflow:hidden}
+.qhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line);font-size:14px}
+.tag{font-weight:700}
+.topic{background:var(--accent-soft);color:var(--accent);padding:1px 10px;border-radius:99px;font-size:12.5px;font-weight:600}
+.qtext{padding:14px 18px 6px}
+.qtext .label,.sol .label{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;display:block;margin-bottom:4px}
+.qtext ol.opts{list-style:upper-alpha;margin:6px 0 8px;padding-left:28px}
+.sol{padding:10px 18px 16px;border-top:1px dashed var(--line)}
+.ans{background:var(--ok-soft);color:var(--ok);font-weight:700;padding:8px 12px;border-radius:8px;margin:4px 0 10px;display:inline-block}
+.ref{color:var(--muted);font-style:italic}
+table{border-collapse:collapse;margin:8px 0 12px;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:5px 10px;text-align:left;vertical-align:top}
+th{background:var(--code)}
+pre{background:var(--code);color:var(--codeink);padding:12px 14px;border-radius:8px;overflow-x:auto;font:13.5px/1.5 Consolas,"Cascadia Mono",Menlo,monospace;margin:8px 0 12px}
+pre.art{line-height:1.25}
+code{font-family:Consolas,"Cascadia Mono",Menlo,monospace;background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre code{background:none;padding:0}
+.cm{color:var(--cm);font-style:italic}
+.codetitle{font-size:12.5px;color:var(--muted);margin:10px 0 -4px;font-weight:600}
+code,pre,pre *{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+.skip td:first-child{white-space:nowrap}
+@media (max-width:860px){.layout{grid-template-columns:1fr}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:20px}}
+@media print{nav{display:none}.layout{display:block}.q{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <b>Past finals, solved</b>
+  <h2>Start here</h2>
+  <a href="#about">What is in this file</a>
+  <a href="#skipped">Skipped questions</a>
+  <h2>Exams</h2>
+  <a href="#e22">Harvard CSCI E-22 <span class="ref">(17.pdf)</span></a>
+  <a class="sub" href="#e22-p1">Part I – MCQs</a>
+  <a class="sub" href="#e22-p2">Part II – Trees, Hashing, Graphs</a>
+  <a class="sub" href="#e22-p3">Part III – BST code</a>
+  <a class="sub" href="#e22-sup">Supplemental MCQs</a>
+  <a href="#s111">Harvard CSCI S-111 <span class="ref">(18.pdf)</span></a>
+  <a class="sub" href="#s111-p1">Part I – MCQs</a>
+  <a class="sub" href="#s111-p2">Part II – Sorting, Arrays, BST</a>
+  <a class="sub" href="#s111-p3">Part III – Queue/Stack, Linked list</a>
+  <a href="#mit11">MIT 6.006 Fall 2011 <span class="ref">(10.pdf)</span></a>
+  <a href="#mit08">MIT 6.006 Fall 2008 <span class="ref">(12.pdf)</span></a>
+  <a href="#mit10">MIT 6.006 Fall 2010 <span class="ref">(11.pdf)</span></a>
+  <a href="#ucb">UC Berkeley CS 61B 2016</a>
+  <a href="#princeton">Princeton COS 226 (4 files)</a>
+</nav>
+
+<main>
+<h1>Past finals: solved, one question at a time</h1>
+<p class="lead">Only the questions that match your CS-2001 Data Structures syllabus: linked lists, stacks, queues, trees, BST, AVL, heaps, hashing, graphs (BFS, DFS, Prim, Kruskal, Dijkstra) and basic sorting.</p>
+
+<div class="box" id="about">
+  <b>How this file is organised</b>
+  <ul>
+    <li>Every card shows the <b>full question</b>, then the <b>answer</b> (green), then the <b>explanation</b>.</li>
+    <li>Your 18 PDFs contain only <b>10 different exams</b>: 02, 03, 04, 10, 11, 12, 17 and 18 are copies of the named files. Each exam appears once here; the number in brackets is your copy.</li>
+    <li>Harvard S-111 repeats several E-22 questions word for word. Those are solved once, under E-22, and S-111 links to them.</li>
+    <li>Code answers are in C++ (the exams use Java). Every code answer was compiled and run.</li>
+    <li>Harvard and MIT PDFs are blank exams, so their answers are my own working. Berkeley's PDF includes the official answers, and mine agree with them.</li>
+  </ul>
+</div>
+
+<div class="box note">
+  <b>Princeton COS 226 (02, 03, 04 and the Fall 2019 file):</b> these four PDFs contain <b>only the answer key</b>. The questions and their graphs are not in the files, so they can't be written out here. If you get the question papers, I can solve those too.
+</div>
+
+<!-- ============================================================ -->
+<h2 class="exam" id="e22">Harvard CSCI E-22 – Practice Final</h2>
+<p class="examinfo">Your copy: <code>17.pdf</code> · David G. Sullivan</p>
+
+<h3 class="part" id="e22-p1">Part I – Multiple choice</h3>
+
+<div class="q" id="e22-1">
+  <div class="qhead"><span class="tag">Part I · Q1</span><span class="topic">Stack + Queue</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Suppose that items A, B, C, D and E are pushed, in that order, onto an initially empty stack S. S is then popped four times; as each item is popped off, it is inserted into an initially empty queue. If two items are then removed from the queue, what is the <i>next</i> item that will be removed from the queue?
+    <ol class="opts"><li>item A</li><li>item B</li><li>item C</li><li>item D</li><li>item E</li></ol>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">C – item C</div>
+    <p>Stack after the pushes (top on the right): <code>A B C D E</code>.</p>
+    <p>Four pops come out in LIFO order: <b>E, D, C, B</b> (A stays in the stack). Each goes into the queue, so the queue is <code>front → E D C B ← rear</code>.</p>
+    <p>The queue is FIFO: the first two removals give E and D, and the <b>next one is C</b>.</p>
+  </div>
+</div>
+
+<div class="q" id="e22-2">
+  <div class="qhead"><span class="tag">Part I · Q2</span><span class="topic">Tree traversal</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    If the binary tree below is printed by a preorder traversal, what will the result be?
+<pre class="art">          6
+        /   \
+      17     22
+     /  \   /  \
+    9    4 16   12</pre>
+    <ol class="opts"><li>9 4 17 16 12 11 6</li><li>9 17 6 4 16 22 12</li><li>6 9 17 4 16 22 12</li><li>6 17 22 9 4 16 12</li><li>6 17 9 4 22 16 12</li></ol>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">E – 6 17 9 4 22 16 12</div>
+    <p>Preorder = <b>root, then left subtree, then right subtree</b>, applied recursively.</p>
+    <p>6 → left subtree (17, then its left 9, then its right 4) → right subtree (22, then 16, then 12).</p>
+    <p>Option D is level order (row by row). Option A contains 11, which isn't even in the tree. B and C don't follow root, left, right.</p>
+  </div>
+</div>
+
+<div class="q" id="e22-3">
+  <div class="qhead"><span class="tag">Part I · Q3</span><span class="topic">Graph representation</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    A graph implementation that uses a two-dimensional array to represent the edges would be most reasonable for which of the following cases?
+    <ol class="opts"><li>1000 nodes, 1200 edges</li><li>100 nodes, 4000 edges</li><li>1000 nodes, 10000 edges</li><li>10 nodes, 20 edges</li><li>none of these, since a graph can only be represented by a linked structure.</li></ol>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">B – 100 nodes, 4000 edges</div>
+    <p>An adjacency matrix always uses <b>V² cells</b>, no matter how many edges there are. So it only pays off when the graph is <b>dense</b> (most of the possible edges exist).</p>
+    <table><tr><th>Option</th><th>Cells (V²)</th><th>Max edges V(V−1)/2</th><th>How full</th></tr>
+      <tr><td>A</td><td>1,000,000</td><td>499,500</td><td>0.2% – very sparse</td></tr>
+      <tr><td><b>B</b></td><td>10,000</td><td>4,950</td><td><b>81% – dense</b></td></tr>
+      <tr><td>C</td><td>1,000,000</td><td>499,500</td><td>2% – sparse</td></tr>
+      <tr><td>D</td><td>100</td><td>45</td><td>44%</td></tr></table>
+    <p>B is the densest graph, so the matrix wastes the least space there. The sparse ones (A, C) should use an adjacency list. E is false: the matrix is exactly the alternative to a linked structure.</p>
+  </div>
+</div>
+
+<div class="q" id="e22-4">
+  <div class="qhead"><span class="tag">Part I · Q4</span><span class="topic">Binary tree recursion</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    A binary tree is constructed of nodes that are instances of the following class:
+<pre>public class Node {
+    public int val;
+    public Node left;
+    public Node right;
+}</pre>
+    Consider the following method:
+<pre>public static Node mystery(Node root) {
+    if (root.right == null)
+        return root;
+    else
+        return mystery(root.right);
+}</pre>
+    You consult three supposedly tech-savvy consultants, and you get the following three opinions about what the method does when passed a reference to the root node of a binary tree:<br>
+    I. It returns the last node visited by an inorder traversal<br>
+    II. It returns the last node visited by a postorder traversal<br>
+    III. It returns the last node visited by a level-order traversal<br>
+    Which of these opinions is correct regardless of the contents of the tree?
+    <ol class="opts"><li>I only</li><li>II only</li><li>III only</li><li>I and III</li><li>II and III</li></ol>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">A – I only</div>
+    <p><code>mystery</code> keeps going right until there is no right child, so it returns the <b>rightmost node</b>.</p>
+    <ul>
+      <li><b>I is true.</b> Inorder is left, root, right. The rightmost node has no right subtree, and every other node comes before it, so it is always visited last.</li>
+      <li><b>II is false.</b> Postorder visits the <b>root last</b>. Unless the root has no right child, the root and the rightmost node are different nodes.</li>
+      <li><b>III is false.</b> Level order ends at the last node of the <b>deepest level</b>, which can be on the left. Example: root 1, left child 2 (which has child 4), right child 3. Level order ends at 4, but <code>mystery</code> returns 3.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="q" id="e22-5">
+  <div class="qhead"><span class="tag">Part I · Q5</span><span class="topic">Hashing</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    With a poorly chosen hash function, it is possible to have a situation in which the search time in a hash table of N items goes to
+    <ol class="opts"><li>O(N)</li><li>O(N!)</li><li>O(log N)</li><li>O(N²)</li><li>O(1)</li></ol>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">A – O(N)</div>
+    <p>Worst case: the hash function sends <b>every key to the same slot</b>. With chaining, that slot holds a linked list of all N items. With open addressing, the probes walk through all N occupied cells. Either way a search checks up to N items, so it is O(N). It can't be worse than O(N), because there are only N items to look at.</p>
+  </div>
+</div>
+
+<div class="q" id="e22-6">
+  <div class="qhead"><span class="tag">Part I · Q6</span><span class="topic">Doubly linked list</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Nodes for a doubly linked list are defined to have the following structure: <code>data</code>, <code>next</code>, <code>prev</code>. The <code>next</code> instance variable stores a reference to the next node in the list, and the <code>prev</code> instance variable refers to the previous node in the list. Below is a list of three of these nodes, along with two reference variables, <code>n</code> and <code>p</code>, that refer to specific nodes in the list.
+<pre class="art">  [node 1] &lt;--&gt; [node 2] &lt;--&gt; [node 3]
+      ^             ^
+      n             p</pre>
+    Which of the following expressions does <i>not</i> refer to the third node in the list?
+    <ol class="opts"><li>p.next</li><li>n.next.next</li><li>p.prev.next</li><li>p.next.prev.next</li><li>n.next.next.prev.next</li></ol>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">C – p.prev.next</div>
+    <p>Follow each one step at a time (n = node 1, p = node 2):</p>
+    <table><tr><th></th><th>Steps</th><th>Ends at</th></tr>
+      <tr><td>A</td><td>p(2) → next</td><td>node 3 ✔</td></tr>
+      <tr><td>B</td><td>n(1) → next(2) → next</td><td>node 3 ✔</td></tr>
+      <tr><td><b>C</b></td><td>p(2) → prev(1) → next</td><td><b>node 2 ✘</b></td></tr>
+      <tr><td>D</td><td>p(2) → next(3) → prev(2) → next</td><td>node 3 ✔</td></tr>
+      <tr><td>E</td><td>n(1) → next(2) → next(3) → prev(2) → next</td><td>node 3 ✔</td></tr></table>
+    <p>Tip: a <code>.prev</code> right after a <code>.next</code> (or the other way round) cancels out.</p>
+  </div>
+</div>
+
+<div class="q" id="e22-7">
+  <div class="qhead"><span class="tag">Part I · Q7</span><span class="topic">Choosing a data structure</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    A police department wants to maintain a database of up to 1800 license-plate numbers of people who receive frequent tickets so that it can be determined very quickly whether or not a given license plate is in the database. Speed of response is very important; efficient use of memory is also important, but not as important as speed of response. Which of the following data structures would be most appropriate for this task?
+    <ol class="opts"><li>a sorted linked list</li><li>a sorted array with 1800 entries</li><li>a hash table using open addressing with 1800 entries</li><li>a hash table using open addressing with 3600 entries</li><li>a hash table using open addressing with 10000 entries</li></ol>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">D – hash table with 3600 entries</div>
+    <ul>
+      <li>Speed matters most, so use a <b>hash table</b> (O(1) on average). A sorted array gives O(log n) and a linked list O(n).</li>
+      <li>Open addressing slows down badly as the table fills. <b>Load factor</b> = items ÷ size:
+        <ul><li>1800 entries → load factor 1.0. The table is completely full, probe sequences get very long, and the last insertion may fail.</li>
+        <li><b>3600 entries → 0.5</b>. Fast, and the usual rule of thumb for open addressing.</li>
+        <li>10000 entries → 0.18. Fast too, but it wastes memory, which also matters.</li></ul></li>
+    </ul>
+  </div>
+</div>
+
+<div class="q" id="e22-9">
+  <div class="qhead"><span class="tag">Part I · Q9</span><span class="topic">Heap / heapsort</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    An array of 7 integers is being sorted by the heapsort algorithm. After the initial phase of the algorithm (constructing the heap), which of the following is a possible ordering for the array?
+    <ol class="opts"><li>85 78 45 51 53 47 49</li><li>85 49 78 45 47 51 53</li><li>85 78 49 45 47 51 53</li><li>45 85 78 53 51 49 47</li><li>85 51 78 53 49 47 45</li></ol>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">B – 85 49 78 45 47 51 53</div>
+    <p>Heapsort (ascending) builds a <b>max-heap</b>. In the array, the children of index i are 2i+1 and 2i+2, and every parent must be ≥ both children.</p>
+    <table><tr><th></th><th>Check</th><th>Valid?</th></tr>
+      <tr><td>A</td><td>index 2 = 45, children 47, 49 → 45 &lt; 47</td><td>✘</td></tr>
+      <tr><td><b>B</b></td><td>85 ≥ 49, 78 · 49 ≥ 45, 47 · 78 ≥ 51, 53</td><td><b>✔</b></td></tr>
+      <tr><td>C</td><td>index 2 = 49, children 51, 53</td><td>✘</td></tr>
+      <tr><td>D</td><td>root 45 is not the max</td><td>✘</td></tr>
+      <tr><td>E</td><td>index 1 = 51, child index 3 = 53</td><td>✘</td></tr></table>
+<pre class="art">B as a tree:        85
+                  /    \
+                49      78
+               /  \    /  \
+              45  47  51  53</pre>
+  </div>
+</div>
+
+<div class="q" id="e22-10">
+  <div class="qhead"><span class="tag">Part I · Q10</span><span class="topic">BST insertion order</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    The binary search tree shown below was constructed by inserting a sequence of items into an empty tree.
+<pre class="art">          5
+        /   \
+       3     9
+        \   /  \
+         4 7    12
+          / \     \
+         6   8    20</pre>
+    Which of the following input sequences will <i>not</i> produce this binary search tree?
+    <ol class="opts"><li>5 3 4 9 12 7 8 6 20</li><li>5 9 3 7 6 8 4 12 20</li><li>5 9 7 8 6 12 20 3 4</li><li>5 9 7 3 8 12 6 4 20</li><li>5 9 3 6 7 8 4 12 20</li></ol>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">E – 5 9 3 6 7 8 4 12 20</div>
+    <p><b>Rule:</b> a sequence builds this tree if and only if every node is inserted <b>after its parent</b> (and so after all its ancestors).</p>
+    <p>In E, <b>6 is inserted before 7</b>. So 6 becomes the left child of 9, and 7 then goes to 6's right, which gives a different tree.</p>
+    <p>In A–D every node comes after its parent: 3 and 9 after 5, 4 after 3, 7 and 12 after 9, 6 and 8 after 7, 20 after 12. (I also checked all five by inserting them in code.)</p>
+  </div>
+</div>
+
+<h3 class="part" id="e22-p2">Part II – Trees, Hashing, Graphs</h3>
+
+<div class="q" id="e22-ii1">
+  <div class="qhead"><span class="tag">II-1 (a)</span><span class="topic">BST insertion</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Suppose the keys on the middle row of a standard keyboard (ASDFGHJKL) are inserted in succession into an initially empty binary search tree. Draw the tree after this sequence of insertions has been made.
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+<pre class="art">A
+ \
+  S
+ /
+D
+ \
+  F
+   \
+    G
+     \
+      H
+       \
+        J
+         \
+          K
+           \
+            L</pre>
+    <ul>
+      <li><b>A</b> becomes the root. <b>S</b> &gt; A goes right.</li>
+      <li><b>D</b>: D &gt; A, so go right; D &lt; S, so it becomes S's left child.</li>
+      <li><b>F</b>: right of A, left of S, right of D. Each later letter (G, H, J, K, L) is bigger than the one before, so they keep going right and form a chain.</li>
+    </ul>
+    <p>The height is 8 for 9 keys, almost a linked list. This is exactly why we need <b>balanced trees (AVL)</b>: a plain BST degenerates to O(n) on nearly sorted input.</p>
+    <p class="ref">Part (b) is about a 2-3 tree, which is not in your slides, so it is skipped.</p>
+  </div>
+</div>
+
+<div class="q" id="e22-ii2">
+  <div class="qhead"><span class="tag">II-2 (a, b, c)</span><span class="topic">Hashing – open addressing</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    You are given an empty hash table of size 7 that uses open addressing. The following sequence of keys is to be inserted: <b>15 17 8 23 3 5</b>. Insert these keys using each of the following approaches. If overflow occurs, say so, and indicate the element that causes the overflow.<br>
+    a. h(x) = x % 7; linear probing<br>
+    b. h(x) = x % 7; quadratic probing<br>
+    c. h(x) = x % 7; double hashing with h2(x) = x / 7 + 1 (using integer division)
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <p>First the home slots: 15%7=<b>1</b>, 17%7=<b>3</b>, 8%7=<b>1</b>, 23%7=<b>2</b>, 3%7=<b>3</b>, 5%7=<b>5</b>.</p>
+    <table><tr><th>Slot</th><th>(a) Linear</th><th>(b) Quadratic</th><th>(c) Double</th></tr>
+      <tr><td>0</td><td>–</td><td>–</td><td>–</td></tr>
+      <tr><td>1</td><td>15</td><td>15</td><td>15</td></tr>
+      <tr><td>2</td><td>8</td><td>8</td><td>23</td></tr>
+      <tr><td>3</td><td>17</td><td>17</td><td>17</td></tr>
+      <tr><td>4</td><td>23</td><td>3</td><td>3</td></tr>
+      <tr><td>5</td><td>3</td><td>5</td><td>8</td></tr>
+      <tr><td>6</td><td>5</td><td>23</td><td>5</td></tr></table>
+    <div class="ans">No overflow in any of the three</div>
+    <p><b>(a) Linear probing:</b> try h, h+1, h+2, …</p>
+    <ul><li>15 → 1. 17 → 3.</li><li>8: 1 is taken → 2.</li><li>23: 2 and 3 are taken → 4.</li><li>3: 3 and 4 are taken → 5.</li><li>5: 5 is taken → 6.</li></ul>
+    <p><b>(b) Quadratic probing:</b> try h, h+1², h+2², h+3², … (all mod 7)</p>
+    <ul><li>15 → 1. 17 → 3.</li><li>8: 1 is taken, 1+1 = 2 → 2.</li><li>23: 2 is taken, 2+1 = 3 is taken, 2+4 = <b>6</b> → 6.</li><li>3: 3 is taken, 3+1 = 4 → 4.</li><li>5 → 5 (free).</li></ul>
+    <p><b>(c) Double hashing:</b> the step size is h2(x) = x/7 + 1, so try h, h+h2, h+2·h2, …</p>
+    <ul><li>15 → 1. 17 → 3.</li><li>8: 1 is taken, h2 = 8/7+1 = 2, so 1+2 = 3 is taken, 1+4 = <b>5</b> → 5.</li><li>23 → 2 (free).</li><li>3: 3 is taken, h2 = 0+1 = 1, so 3+1 = 4 → 4.</li><li>5: 5 is taken (by 8), h2 = 1, so 5+1 = 6 → 6.</li></ul>
+    <p>Linear probing builds one big cluster (slots 1–6). Double hashing spreads the collisions out, which is its whole purpose.</p>
+  </div>
+</div>
+
+<div class="q" id="e22-ii3">
+  <div class="qhead"><span class="tag">II-3 (a, b, c)</span><span class="topic">DFS · BFS · Dijkstra</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Use the weighted, undirected graph from the exam. Vertices A B C on the top row and D E F on the bottom row, with these edges:
+    <table><tr><th>A–B</th><th>B–C</th><th>A–D</th><th>B–D</th><th>B–E</th><th>B–F</th><th>C–E</th><th>C–F</th></tr>
+    <tr><td>13</td><td>5</td><td>10</td><td>17</td><td>20</td><td>18</td><td>22</td><td>30</td></tr></table>
+    a. Perform a depth-first traversal of the graph, starting with vertex C. Select the smallest edge first when appropriate. List the vertices in the order in which they are visited.<br>
+    b. Perform a breadth-first traversal of the graph, starting with vertex C. Select the smallest edge first when appropriate. List the vertices in the order in which they are visited.<br>
+    c. Suppose you are using Dijkstra's algorithm to find the shortest path from vertex D to vertex E. List, in the order in which they become known, all vertices to which a shortest path is determined in the process of solving this problem, and the length of the shortest path to each of these vertices.
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <p>Neighbours sorted by edge weight (smallest first):</p>
+<pre>A: D10 B13          B: C5 A13 D17 F18 E20     C: B5 E22 F30
+D: A10 B17          E: B20 C22                F: B18 C30</pre>
+    <div class="ans">(a) DFS: C B A D F E</div>
+    <p>Start C, go to its smallest neighbour B. From B the smallest unvisited is A (13). From A go to D (10). D's neighbours are all visited, so back up to A, then B. B's next unvisited is F (18). F has nothing new, so back to B, then E (20). Done.</p>
+    <div class="ans">(b) BFS: C B E F A D</div>
+    <p>Visit C and enqueue its neighbours in order: B, E, F. Dequeue B and enqueue its unvisited neighbours: A, D. Dequeue E and F (nothing new), then A and D. The visit order is the order of dequeueing.</p>
+    <div class="ans">(c) Dijkstra from D: D(0), A(10), B(17), C(22), F(35), E(37)</div>
+    <table><tr><th>Finalized</th><th>Updates</th></tr>
+      <tr><td>D = 0</td><td>A = 10, B = 17</td></tr>
+      <tr><td>A = 10</td><td>B via A = 23 – not better than 17</td></tr>
+      <tr><td>B = 17</td><td>C = 22, F = 35, E = 37</td></tr>
+      <tr><td>C = 22</td><td>E via C = 44, F via C = 52 – not better</td></tr>
+      <tr><td>F = 35</td><td>nothing</td></tr>
+      <tr><td>E = 37</td><td>target reached, so stop</td></tr></table>
+    <p>The shortest D → E path is D–B–E, length 37.</p>
+  </div>
+</div>
+
+<div class="q" id="e22-ii4">
+  <div class="qhead"><span class="tag">II-4 (a, b, c)</span><span class="topic">MST – Prim, Kruskal</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Same graph as II-3.<br>
+    a. Suppose that Prim's algorithm has been executed, starting from node F, up to the point at which there are four edges selected for inclusion in the minimal spanning tree. List these four edges in the order that they are selected for inclusion, using notation similar to (A, B) to specify an edge.<br>
+    b. Suppose that the MST2 algorithm from Problem Set 5 has been executed, up to the point where there are four edges selected for inclusion in the minimal spanning tree. List these four edges in the order that they are selected for inclusion.<br>
+    c. Show an example of a spanning tree that is not minimal.
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">(a) Prim from F: (F,B), (B,C), (B,A), (A,D)</div>
+    <table><tr><th>Tree so far</th><th>Cheapest edge leaving the tree</th></tr>
+      <tr><td>{F}</td><td>F–B 18 (vs F–C 30)</td></tr>
+      <tr><td>{F, B}</td><td>B–C 5</td></tr>
+      <tr><td>{F, B, C}</td><td>B–A 13 (vs B–D 17, B–E 20, C–E 22)</td></tr>
+      <tr><td>{F, B, C, A}</td><td>A–D 10</td></tr></table>
+    <p>The fifth edge would be B–E 20, giving a total of 18+5+13+10+20 = <b>66</b>.</p>
+    <div class="ans">(b) Kruskal: (B,C), (A,D), (A,B), (B,F)</div>
+    <p>"MST2" from the course problem set is Kruskal's algorithm (my assumption: it builds the tree by edge weight, not from a start vertex). Sorted edges: BC 5, AD 10, AB 13, BD 17, BF 18, BE 20, CE 22, CF 30.</p>
+    <ul><li>BC 5 ✔, AD 10 ✔, AB 13 ✔.</li><li>BD 17 ✘: B and D are already joined through A, so it would make a cycle.</li><li>BF 18 ✔. That's four edges. (The next would be BE 20.)</li></ul>
+    <div class="ans">(c) Example: (A,B), (B,C), (B,D), (B,E), (B,F) – total 73</div>
+    <p>It is a spanning tree: 6 vertices, 5 edges, connected, no cycle. It is not minimal because 73 &gt; 66. Swapping B–D 17 for A–D 10 makes it cheaper.</p>
+  </div>
+</div>
+
+<h3 class="part" id="e22-p3">Part III – BST code</h3>
+<div class="box">All three parts use this node class:
+<pre>public class Node {
+    public int key;
+    public Object data;
+    public Node left;
+    public Node right;
+}</pre></div>
+
+<div class="q" id="e22-iiia">
+  <div class="qhead"><span class="tag">III (a)</span><span class="topic">BST search – iterative</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    The following Java method uses recursion to search for a key in the binary search tree whose root node is referred to by the parameter root. If it finds the key, it returns a reference to the corresponding data item. If it doesn't find it, it returns null.
+<pre>public static Object search(Node root, int key) {
+    if (root == null) {
+        return null;
+    } else if (key == root.key) {
+        return root.data;
+    } else if (key &lt; root.key) {
+        return searchTree(root.left, key);
+    } else {
+        return searchTree(root.right, key);
+    }
+}</pre>
+    Rewrite the search() method so that it uses iteration instead of recursion.
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+<script type="text/x-cpp" data-title="C++ (same logic as the Java answer)">
+string search(Node* root, int key)
+{
+    Node* trav = root;
+    while (trav != NULL)
+    {
+        if (key == trav->key)
+            return trav->data;          // found
+        else if (key < trav->key)
+            trav = trav->left;          // go left
+        else
+            trav = trav->right;         // go right
+    }
+    return "";                          // not found (null in Java)
+}
+</script>
+    <p>Each recursive call only moves one step down the tree, so replace it with a pointer <code>trav</code> that moves down in a loop. Reaching <code>NULL</code> means the key isn't in the tree.</p>
+  </div>
+</div>
+
+<div class="q" id="e22-iiib">
+  <div class="qhead"><span class="tag">III (b, c)</span><span class="topic">Mirror a binary tree</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    b. Write a method named mirror() that takes a reference to the root node of a binary tree and creates a new tree (with its own nodes) that is the mirror image of the original tree. Hint: This method is much easier to write if you use recursion.
+<pre class="art">      1                 1
+     / \               / \
+    2   3      →      3   2
+   / \                   / \
+  4   5                 5   4
+     / \               / \
+    6   7             7   6</pre>
+    c. What is the running time of your implementation of the mirror() method? Use big-O notation, and explain your answer briefly.
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+<script type="text/x-cpp" data-title="C++">
+Node* mirror(Node* root)
+{
+    if (root == NULL)                   // empty tree mirrors to empty tree
+        return NULL;
+
+    Node* copy = new Node(root->key, root->data);
+    copy->left = mirror(root->right);   // left of copy = mirror of right
+    copy->right = mirror(root->left);   // right of copy = mirror of left
+    return copy;
+}
+</script>
+    <p>Mirror of a tree = the same root, with its <b>left set to the mirror of the right subtree</b> and its <b>right set to the mirror of the left subtree</b>. It creates new nodes, so the original tree isn't changed. (Tested: the preorder of the mirrored tree is 1 3 2 5 7 6 4.)</p>
+    <div class="ans">(c) O(n)</div>
+    <p>The method is called once for each node (plus once for each NULL child), and each call does a constant amount of work: create one node and set two pointers. So the total is O(n) for n nodes.</p>
+  </div>
+</div>
+
+<h3 class="part" id="e22-sup">Supplemental practice problems</h3>
+
+<div class="q" id="e22-s1">
+  <div class="qhead"><span class="tag">Supplemental 1</span><span class="topic">Choosing a data structure</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Suppose that you need to maintain a collection of data whose contents are fixed – i.e., you need to search for and retrieve existing items, but never need to add or delete items. Although the collection of data may be quite large, you may assume that it can fit in the computer's memory. Which of the following data structures is the most efficient one to use for this task?
+    <ol class="opts"><li>a sorted array</li><li>a linked list</li><li>a binary search tree</li><li>a queue</li><li>all of the above perform the same in this case</li></ol>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">A – a sorted array</div>
+    <p>A sorted array gives O(log n) binary search, has no pointer overhead, and is never unbalanced. Its usual weakness, slow insert and delete, doesn't matter because the data never changes. A linked list and a queue need O(n) to search. A BST can match O(log n), but only if it is balanced, and it uses extra memory for the pointers.</p>
+  </div>
+</div>
+
+<div class="q" id="e22-s2">
+  <div class="qhead"><span class="tag">Supplemental 2</span><span class="topic">Arrays &amp; references</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Given the array of integers arr shown below: <code>5 19 6 12 48 6 23 39 2 18</code>, what is the output of the following statements?
+<pre>int[] a2 = arr;
+a2[3] = arr[2];
+arr[2] = arr[3];
+arr[3] = a2[3];
+System.out.println(arr[2] + " " + arr[3]);</pre>
+    <ol class="opts"><li>6 12</li><li>12 6</li><li>6 6</li><li>12 12</li><li>none of the above</li></ol>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">C – 6 6</div>
+    <p><code>a2 = arr</code> does <b>not</b> copy the array. Both names refer to the <b>same</b> array (in C++: <code>int* a2 = arr;</code>).</p>
+    <ul><li><code>a2[3] = arr[2]</code> → arr[3] = 6 (the 12 is lost).</li><li><code>arr[2] = arr[3]</code> → arr[2] = 6.</li><li><code>arr[3] = a2[3]</code> → arr[3] = 6.</li></ul>
+    <p>It looks like a swap, but with only one array there was no saved copy of 12.</p>
+  </div>
+</div>
+
+<div class="q" id="e22-s3">
+  <div class="qhead"><span class="tag">Supplemental 3</span><span class="topic">BST delete</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    If a binary search tree is not allowed to have duplicates, there is more than one way to delete a node in the tree when that node has two children. One way involves choosing a replacement node from the left subtree. If this is done, which node are we looking for?
+    <ol class="opts"><li>the largest node in the subtree</li><li>the smallest node in the subtree</li><li>the root of the left subtree</li><li>the next-to-smallest node in the subtree</li><li>it doesn't matter – any node in the left subtree will do</li></ol>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">A – the largest node in the (left) subtree</div>
+    <p>The replacement must still be bigger than everything left of it and smaller than everything right of it. The <b>largest key in the left subtree</b> (the inorder predecessor: go left once, then right as far as possible) does exactly that. The other common choice is the smallest key in the right subtree (the inorder successor).</p>
+  </div>
+</div>
+
+<div class="q" id="e22-s5">
+  <div class="qhead"><span class="tag">Supplemental 5</span><span class="topic">Recursion trace</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Consider the following recursive method:
+<pre>public static int recurse(int a, int b) {
+    if (a % b == 2) {
+        return a;
+    } else {
+        return recurse(a + b, a - b);
+    }
+}</pre>
+    What is returned by the call recurse(7, 2)?
+    <ol class="opts"><li>5</li><li>7</li><li>9</li><li>14</li><li>18</li></ol>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">D – 14</div>
+    <table><tr><th>Call</th><th>a % b</th><th>Next</th></tr>
+      <tr><td>recurse(7, 2)</td><td>1</td><td>recurse(9, 5)</td></tr>
+      <tr><td>recurse(9, 5)</td><td>4</td><td>recurse(14, 4)</td></tr>
+      <tr><td>recurse(14, 4)</td><td><b>2</b></td><td>return 14</td></tr></table>
+  </div>
+</div>
+
+<div class="q" id="e22-s6">
+  <div class="qhead"><span class="tag">Supplemental 6</span><span class="topic">Sorting – worst case</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Which of the following sorting algorithms does not require O(n²) steps in the worst case?
+    <ol class="opts"><li>insertion sort</li><li>selection sort</li><li>heap sort</li><li>bubble sort</li><li>quicksort</li></ol>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">C – heap sort</div>
+    <p>Heap sort is O(n log n) in <b>every</b> case: building the heap is O(n), then n removals cost O(log n) each. Insertion, selection and bubble sort are O(n²) in the worst case. Quicksort is O(n log n) on average but <b>O(n²) in the worst case</b> (bad pivots every time).</p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2 class="exam" id="s111">Harvard CSCI S-111 – Practice Final</h2>
+<p class="examinfo">Your copy: <code>18.pdf</code> · David G. Sullivan. Questions identical to E-22 link back instead of being repeated.</p>
+
+<h3 class="part" id="s111-p1">Part I – Multiple choice</h3>
+
+<div class="q" id="s111-2">
+  <div class="qhead"><span class="tag">Part I · Q2</span><span class="topic">Recursion</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Consider the following recursive method:
+<pre>public static int mystery(int n) {
+    if (n &lt;= 1) {
+        return 1;
+    } else {
+        return 2 * mystery(n - 1);
+    }
+}</pre>
+    What value will be returned by the call mystery(3)?
+    <ol class="opts"><li>1</li><li>2</li><li>4</li><li>8</li><li>no value, because there will be infinite recursion</li></ol>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">C – 4</div>
+    <p>mystery(3) = 2 · mystery(2) = 2 · (2 · mystery(1)) = 2 · 2 · 1 = <b>4</b>. In general it returns 2<sup>n−1</sup>. The base case n ≤ 1 stops the recursion, so it isn't infinite.</p>
+  </div>
+</div>
+
+<div class="q">
+  <div class="qhead"><span class="tag">Part I · Q5, Q6, Q12</span><span class="topic">Same as E-22</span></div>
+  <div class="qtext">
+    <p>Q5 (bad hash function) is <a href="#e22-5">E-22 Q5</a> → <b>A, O(n)</b>.</p>
+    <p>Q6 (<code>mystery</code> returns the rightmost node) is <a href="#e22-4">E-22 Q4</a> → <b>A, I only</b>.</p>
+    <p>Q12 (which sequence doesn't build the BST) is <a href="#e22-10">E-22 Q10</a> → <b>E</b>.</p>
+  </div>
+</div>
+
+<div class="q" id="s111-7">
+  <div class="qhead"><span class="tag">Part I · Q7</span><span class="topic">Choosing a data structure</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Same license-plate story as <a href="#e22-7">E-22 Q7</a> (up to 1800 plates, speed most important, memory second), but with these options:
+    <ol class="opts"><li>a sorted linked list</li><li>a sorted array with 1800 entries</li><li>a balanced search tree</li><li>a hash table using open addressing with 1800 entries</li><li>a hash table using open addressing with 3600 entries</li></ol>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">E – hash table with 3600 entries</div>
+    <p>Same reasoning as E-22: a hash table is the fastest, and 3600 slots gives load factor 0.5. A table of exactly 1800 would be completely full. A balanced tree is O(log n), slower than a hash table.</p>
+  </div>
+</div>
+
+<div class="q" id="s111-8">
+  <div class="qhead"><span class="tag">Part I · Q8</span><span class="topic">Doubly linked list</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Nodes for a doubly linked list have the fields <code>data</code>, <code>next</code>, <code>prev</code>. Below is a list of three of these nodes, along with two reference variables, <code>mid</code> and <code>end</code>, that refer to specific nodes in the list.
+<pre class="art">  [node 1] &lt;--&gt; [node 2] &lt;--&gt; [node 3] --&gt; null
+                    ^             ^
+                   mid           end</pre>
+    Which of the following expressions does <i>not</i> refer to the first node in the list?
+    <ol class="opts"><li>mid.prev</li><li>end.prev.prev</li><li>mid.next.next.prev</li><li>mid.next.prev.prev</li><li>end.prev.prev.next.prev</li></ol>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">C – mid.next.next.prev</div>
+    <table><tr><th></th><th>Steps (mid = 2, end = 3)</th><th>Ends at</th></tr>
+      <tr><td>A</td><td>2 → prev</td><td>node 1 ✔</td></tr>
+      <tr><td>B</td><td>3 → prev(2) → prev</td><td>node 1 ✔</td></tr>
+      <tr><td><b>C</b></td><td>2 → next(3) → next = <b>null</b> → .prev</td><td><b>crash (null) ✘</b></td></tr>
+      <tr><td>D</td><td>2 → next(3) → prev(2) → prev</td><td>node 1 ✔</td></tr>
+      <tr><td>E</td><td>3 → prev(2) → prev(1) → next(2) → prev</td><td>node 1 ✔</td></tr></table>
+  </div>
+</div>
+
+<div class="q" id="s111-9">
+  <div class="qhead"><span class="tag">Part I · Q9</span><span class="topic">Search cost</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Which of the following implementation(s) of a data dictionary of n items could (at least in some cases) require O(n) operations to search for an item?<br>
+    I. a binary search tree &nbsp; II. a 2-3 tree &nbsp; III. a hash table
+    <ol class="opts"><li>I only</li><li>II only</li><li>III only</li><li>I and III, but not II</li><li>I, II, and III</li></ol>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">D – I and III, but not II</div>
+    <ul><li><b>BST:</b> sorted insertions make a chain (like the ASDFGHJKL tree), so search is O(n).</li>
+    <li><b>2-3 tree:</b> always perfectly balanced (like an AVL tree it guarantees height O(log n)), so it never takes O(n).</li>
+    <li><b>Hash table:</b> if everything collides, search is O(n) (see Q5).</li></ul>
+  </div>
+</div>
+
+<div class="q" id="s111-11">
+  <div class="qhead"><span class="tag">Part I · Q11</span><span class="topic">Identify the sort</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    The following array is to be sorted in ascending order: <code>25 47 14 33 15 74 52</code>. Which algorithm will cause the array to be ordered <code>52 47 25 33 15 14 74</code> at an intermediate stage in the sorting process?
+    <ol class="opts"><li>bubble sort</li><li>heap sort</li><li>insertion sort</li><li>quicksort (initial pivot = 33)</li><li>selection sort</li></ol>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">B – heap sort</div>
+    <p>The clue: the max (74) is already at the end, and the front part <code>52 47 25 33 15 14</code> is a valid <b>max-heap</b> (52 ≥ 47, 25 · 47 ≥ 33, 15 · 25 ≥ 14).</p>
+    <ol><li>Build the max-heap: 25 47 14 33 15 74 52 → <code>74 47 52 33 15 14 25</code>.</li>
+    <li>First removal: swap 74 with the last item (25), then sift 25 down → <code>52 47 25 33 15 14 | 74</code>. ✔</li></ol>
+    <p>Bubble sort would also put 74 last, but its first pass gives <code>25 14 33 15 47 52 74</code>, which doesn't match.</p>
+  </div>
+</div>
+
+<div class="q" id="s111-13">
+  <div class="qhead"><span class="tag">Part I · Q13</span><span class="topic">Linked list with front &amp; rear</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    The diagram below suggests how we could implement a double-ended linked list, in which we maintain a reference to both the first and last nodes in the linked list.
+<pre class="art">front --&gt; [35] --&gt; [17] --&gt; [29] --&gt; null
+                              ^
+                             rear</pre>
+    Which one of the following operations would be inefficient to carry out when there are a large number of elements in the linked list?
+    <ol class="opts"><li>insertion at the end to which front refers</li><li>insertion at the end to which rear refers</li><li>deletion from the end to which front refers</li><li>deletion from the end to which rear refers</li><li>test for an empty linked list</li></ol>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">D – deletion from the rear end</div>
+    <p>To delete 29 you must set <b>17's next</b> to null and move <code>rear</code> to 17. The list is singly linked, so there is no way back from 29 to 17: you have to walk from <code>front</code>, which is <b>O(n)</b>. The other operations are all O(1). (A doubly linked list would fix this.)</p>
+  </div>
+</div>
+
+<div class="q" id="s111-14">
+  <div class="qhead"><span class="tag">Part I · Q14</span><span class="topic">Heap complexity</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    The following method operates on a heap containing n strings.
+<pre>public static void mystery(Heap h) {
+    for (int i = 0; i &lt; 5; i++) {
+        String s = (String)h.remove();
+        System.out.println(s);
+    }
+}</pre>
+    What is the big-O time complexity of this method in terms of n?
+    <ol class="opts"><li>O(n)</li><li>O(log n)</li><li>O(n log n)</li><li>O(n² log n)</li><li>O(n²)</li></ol>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">B – O(log n)</div>
+    <p>One <code>remove()</code> = move the last item to the root and sift it down = O(log n). The loop runs a <b>fixed 5 times</b>, not n times, so the total is 5 · O(log n) = O(log n).</p>
+  </div>
+</div>
+
+<div class="q" id="s111-15">
+  <div class="qhead"><span class="tag">Part I · Q15</span><span class="topic">Topological order</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Given the graph shown in the exam, which has these directed edges: <b>a→b, a→c, b→f, d→f, e→f, e→g, g→h</b>,
+    Which of the following is <i>not</i> a topological ordering of the vertices?
+    <ol class="opts"><li>a b c d e f g h</li><li>a c b f d e g h</li><li>a c d b e g f h</li><li>a b d e g f h c</li><li>d e a c b f g h</li></ol>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">B – a c b f d e g h</div>
+    <p>In a topological order, <b>every edge u→v must have u before v</b>. Vertex f has three incoming edges (from b, d and e), so f must come after all three.</p>
+    <p>In B, f appears <b>before d and e</b>, which breaks d→f and e→f. Every other option puts f after b, d and e, g after e, h after g, and b and c after a.</p>
+  </div>
+</div>
+
+<h3 class="part" id="s111-p2">Part II – Sorting, Arrays, Trees</h3>
+
+<div class="q" id="s111-ii1">
+  <div class="qhead"><span class="tag">II-1 (a, c, d, e, f)</span><span class="topic">Sorting traces</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    The array below is to be sorted in ascending order: <b>17 53 71 62 36 46 41 23 12</b><br>
+    a. After the initial partition step of the version of quicksort discussed in lecture, with 36 as the pivot, how would the array be ordered?<br>
+    c. After the initial iteration of bubble sort, how would the array be ordered?<br>
+    d. After the initial iteration of selection sort, how would the array be ordered?<br>
+    e. After the heap-creation phase of heap sort, how would the array be ordered? (Your final answer should be an array, not a tree.)<br>
+    f. After two iterations of insertion sort, how would the array be ordered?
+    <p class="ref">(b) radix sort and (g) Shellsort are skipped – not in your syllabus.</p>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">(a) Quicksort partition: 17 12 23 36 62 46 41 71 53</div>
+    <p>The lecture's version moves <code>i</code> right until <code>arr[i] ≥ pivot</code>, moves <code>j</code> left until <code>arr[j] ≤ pivot</code>, and swaps if i &lt; j:</p>
+    <ul><li>i stops at 53, j stops at 12 → swap → 17 <b>12</b> 71 62 36 46 41 23 <b>53</b></li>
+    <li>i stops at 71, j stops at 23 → swap → 17 12 <b>23</b> 62 36 46 41 <b>71</b> 53</li>
+    <li>i stops at 62, j stops at 36 → swap → 17 12 23 <b>36</b> <b>62</b> 46 41 71 53</li>
+    <li>i stops at 62 (index 4), j stops at 36 (index 3). They have crossed, so stop. Left part ≤ 36, right part ≥ 36.</li></ul>
+    <div class="ans">(c) Bubble sort, pass 1: 17 53 62 36 46 41 23 12 71</div>
+    <p>Compare neighbours and swap if out of order. 71 "bubbles" all the way to the end. 17|53 and 53|71 are already in order.</p>
+    <div class="ans">(d) Selection sort, pass 1: 12 53 71 62 36 46 41 23 17</div>
+    <p>Find the minimum (12) and swap it with the first item (17).</p>
+    <div class="ans">(e) After heap creation: 71 62 46 53 36 17 41 23 12</div>
+    <p>Build a max-heap bottom-up: sift down each parent, from the last parent (index 3) back to the root.</p>
+    <ul><li>i = 3 (62): children 23, 12 → no change.</li>
+    <li>i = 2 (71): children 46, 41 → no change.</li>
+    <li>i = 1 (53): children 62, 36 → swap with 62. Then 53's new children are 23, 12 → OK.</li>
+    <li>i = 0 (17): children 62, 71 → swap with 71. Then 17's children are 46, 41 → swap with 46.</li></ul>
+<pre class="art">            71
+          /    \
+        62      46
+       /  \    /  \
+     53   36  17   41
+    /  \
+   23   12</pre>
+    <div class="ans">(f) Two insertion-sort iterations: 17 53 71 62 36 46 41 23 12 (unchanged)</div>
+    <p>Iteration 1 inserts 53 into [17]: already in order. Iteration 2 inserts 71 into [17 53]: already in order. So nothing moves yet.</p>
+  </div>
+</div>
+
+<div class="q" id="s111-ii2">
+  <div class="qhead"><span class="tag">II-2 (a, b, c, d)</span><span class="topic">Arrays</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Consider the following lines of code:
+<pre>int[] a = {5, 4, 3, 2, 1};
+int[] b = {5, 4, 3, 2, 1};
+int[] c = a;
+for (int i = 0; i &lt; b.length; i++) {
+    c[i] = b[i];
+}
+b[3] += b.length;
+a[3]--;
+System.out.println(a[3] + " " + b[3] + " " + c[3]);</pre>
+    a. Draw a single memory diagram that shows the final result of these lines. Include both the stack and the heap.<br>
+    b. Indicate what will be printed by the final line of code.<br>
+    c. Write a method <code>shiftRight(int[] arr)</code> that shifts all of the array elements one position to the right, with the original last element wrapping around to become the new first element. Example: {0, 2, 4, 6, 8, 10} becomes {10, 0, 2, 4, 6, 8}. Don't use System.arraycopy.<br>
+    d. Write a method <code>indexOf(int[] arr1, int[] arr2)</code> that returns the index of the first occurrence of the first list in the second list, or -1 if it does not appear. Example: list1 = {1, 3, 6}, list2 = {1, 3, 5, 8, 12, 1, 3, 17, 1, 3, 6, 9, 1, 3, 6} → returns 8. Both arrays have at least one element.
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <p><b>(a)</b> Only <b>two arrays</b> exist. <code>c = a</code> copies the <i>reference</i>, so a and c point to the same array.</p>
+<pre class="art">   STACK                 HEAP
+  +-----+
+  |  a  |----+----&gt;  [ 5 | 4 | 3 | 1 | 1 ]
+  +-----+    |
+  |  c  |----+
+  +-----+
+  |  b  |---------&gt;  [ 5 | 4 | 3 | 7 | 1 ]
+  +-----+</pre>
+    <p>The loop copies b's values into c (= a), but they were already equal. Then <code>b[3] += 5</code> makes b[3] = 7, and <code>a[3]--</code> makes a[3] = 1, which is also c[3].</p>
+    <div class="ans">(b) 1 7 1</div>
+<script type="text/x-cpp" data-title="(c) shiftRight – C++">
+void shiftRight(int arr[], int n)
+{
+    if (n <= 1)
+        return;
+    int last = arr[n - 1];              // save the element that wraps around
+    for (int i = n - 1; i > 0; i--)     // go BACKWARDS so nothing is overwritten
+        arr[i] = arr[i - 1];
+    arr[0] = last;
+}
+</script>
+    <p>Why loop from the end? If you went forwards, <code>arr[1] = arr[0]</code> would overwrite arr[1] before it was moved. Tested: {0,2,4,6,8,10} → {10,0,2,4,6,8}.</p>
+<script type="text/x-cpp" data-title="(d) indexOf – C++">
+int indexOf(int arr1[], int n1, int arr2[], int n2)
+{
+    for (int start = 0; start + n1 <= n2; start++)  // every possible start
+    {
+        int j = 0;
+        while (j < n1 && arr2[start + j] == arr1[j])
+            j++;
+        if (j == n1)                    // all of arr1 matched
+            return start;
+    }
+    return -1;
+}
+</script>
+    <p>Try each start position in arr2 and compare arr1 element by element. Stop at the first full match. Tested on the example: returns 8. Worst case O(n1 · n2).</p>
+  </div>
+</div>
+
+<div class="q" id="s111-ii3">
+  <div class="qhead"><span class="tag">II-3 (a, b)</span><span class="topic">BST insert &amp; delete</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    a. Suppose the keys on the middle row of a standard keyboard (ASDFGHJKL) are inserted in succession into an initially empty binary search tree. Draw the tree after this sequence of insertions has been made.<br>
+    b. Given your answer to part a, what would the tree look like after performing the following sequence of operations: <b>insert B, insert E, remove A, remove D</b>
+    <p class="ref">The second (b), about a 2-3 tree, is skipped.</p>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <p><b>(a)</b> Same tree as <a href="#e22-ii1">E-22 II-1(a)</a>: A, with S to its right, S's left child D, and then F G H J K L as a chain to the right.</p>
+    <p><b>(b)</b> Step by step:</p>
+    <ul><li><b>insert B:</b> B &gt; A → right to S; B &lt; S → left to D; B &lt; D → B becomes D's left child.</li>
+    <li><b>insert E:</b> E &gt; A → S; E &lt; S → D; E &gt; D → F; E &lt; F → E becomes F's left child.</li>
+    <li><b>remove A:</b> A has one child (S), so S takes its place and becomes the root.</li>
+    <li><b>remove D:</b> D has two children (B and F). Replace D with its <b>inorder successor</b>, the smallest key in its right subtree. That is E (go right to F, then left as far as possible). E had no children, so just remove it from under F.</li></ul>
+<pre class="art">After inserting B and E:        Final tree (after removing A, D):
+
+  A                                   S
+   \                                 /
+    S                               E
+   /                               / \
+  D                               B   F
+ / \                                   \
+B   F                                   G
+   / \                                   \
+  E   G                                   H
+       \                                   \
+        H                                   J
+         \                                   \
+          J                                   K
+           \                                   \
+            K                                   L
+             \
+              L</pre>
+    <p class="ref">If your teacher uses the inorder predecessor (largest in the left subtree) instead, B replaces D, and E stays under F. Both are accepted methods; use the one from your slides.</p>
+  </div>
+</div>
+
+<div class="q">
+  <div class="qhead"><span class="tag">II-4, II-5</span><span class="topic">Same as E-22</span></div>
+  <div class="qtext">
+    <p><b>II-4 Hashing</b> (size 7, keys 15 17 8 23 3 5, linear/quadratic/double) is identical to <a href="#e22-ii2">E-22 II-2</a>.</p>
+    <p><b>II-5 Graph algorithms</b> uses the same A–F graph. (a) DFS from C and (b) BFS from C are in <a href="#e22-ii3">E-22 II-3</a>. (c) Prim from F, four edges: <b>(F,B), (B,C), (B,A), (A,D)</b>, see <a href="#e22-ii4">E-22 II-4</a>. (d) Dijkstra D→E: <b>D 0, A 10, B 17, C 22, F 35, E 37</b>, see <a href="#e22-ii3">E-22 II-3(c)</a>.</p>
+    <p class="ref">II-6 (knapsack recursive backtracking) is skipped – not in your syllabus.</p>
+  </div>
+</div>
+
+<h3 class="part" id="s111-p3">Part III – Using data structures, Linked lists</h3>
+
+<div class="q" id="s111-iii1">
+  <div class="qhead"><span class="tag">III-1</span><span class="topic">Queue + Stack: reverse level order</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Suppose you want to print a binary tree like the one shown below in reverse level order, so that the labels of the nodes of the tree in the diagram would appear in reverse alphabetical order. You may use a stack, a queue, or both as auxiliary data structures. Describe an algorithm that will accomplish the task.
+<pre class="art">        A
+      /   \
+     B     C
+    /     / \
+   D     E   F</pre>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">Do a level-order traversal (queue), but push each node onto a stack instead of printing it; then pop and print the whole stack.</div>
+    <ol><li>Put the root in a queue.</li>
+    <li>While the queue isn't empty: dequeue a node, <b>push it onto the stack</b>, then enqueue its left child and then its right child (if they exist).</li>
+    <li>When the queue is empty, pop and print every node from the stack.</li></ol>
+    <p>The queue produces level order A B C D E F. The stack reverses it (LIFO) → <b>F E D C B A</b>.</p>
+<script type="text/x-cpp" data-title="C++">
+void reverseLevelOrder(TreeNode* root)
+{
+    if (root == NULL) return;
+    queue<TreeNode*> q;
+    stack<TreeNode*> s;
+    q.push(root);
+    while (!q.empty())
+    {
+        TreeNode* node = q.front();
+        q.pop();
+        s.push(node);                   // save instead of print
+        if (node->left)  q.push(node->left);
+        if (node->right) q.push(node->right);
+    }
+    while (!s.empty())                  // stack reverses the order
+    {
+        cout << s.top()->val << " ";
+        s.pop();
+    }
+}
+</script>
+  </div>
+</div>
+
+<div class="q" id="s111-iii2">
+  <div class="qhead"><span class="tag">III-2 (a–e)</span><span class="topic">Singly linked list</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    The diagram below shows a linked list of characters, along with two variables that each store a reference to one of the nodes in the list.
+<pre class="art">head --&gt; ['B'| ]--&gt;['A'| ]--&gt;['S'| ]--&gt;['E'|null]
+                               ^
+                               q</pre>
+    The nodes could be implemented using the following class:
+<pre>public class CharNode {
+    public char val;
+    public CharNode next;
+}</pre>
+    a. The expression <code>head.next.next</code> specifies an instance variable in one of the nodes in the diagram. Circle the box that represents that instance variable.<br>
+    b. What is the value of the expression <code>head.next.next</code>?<br>
+    c. Modify the diagram to reflect the results of executing the following lines of code, and briefly describe how they change the list:
+<pre>q = q.next;
+head.next = q;</pre>
+    d. Write a static method <code>append(Node head, char ch)</code> that appends a node containing ch to the end of the singly linked list whose first node is referred to by head (head == null means an empty list). Use iteration; it should work regardless of the length of the list. Return a reference to the first node.<br>
+    e. If we wanted to improve the efficiency of append(), what additional information would we need to maintain about the linked list? What is the worst-case time efficiency before and after this improvement? Use big-O notation and explain briefly.
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">(a) The <code>next</code> field inside the 'A' node (the second node)</div>
+    <p><code>head</code> → 'B' node. <code>head.next</code> → 'A' node. <code>head.next.next</code> is <b>the next box of the 'A' node</b>.</p>
+    <div class="ans">(b) A reference to the 'S' node (the same value as q)</div>
+    <div class="ans">(c) The list becomes B → E. The 'A' and 'S' nodes are cut out.</div>
+    <ul><li><code>q = q.next;</code> → q moves from 'S' to 'E'.</li>
+    <li><code>head.next = q;</code> → 'B' now points straight to 'E'.</li></ul>
+<pre class="art">head --&gt; ['B'| ]--------------------&gt; ['E'|null]
+                                          ^
+                                          q
+         ['A'| ]--&gt;['S'| ]--&gt; (still points to 'E')
+         ^ nothing points to these any more</pre>
+    <p>In C++ those two nodes would now be a <b>memory leak</b> unless you <code>delete</code> them.</p>
+<script type="text/x-cpp" data-title="(d) append – C++">
+CharNode* append(CharNode* head, char ch)
+{
+    CharNode* newNode = new CharNode;
+    newNode->val = ch;
+    newNode->next = NULL;
+
+    if (head == NULL)                   // empty list: new node is the list
+        return newNode;
+
+    CharNode* trav = head;
+    while (trav->next != NULL)          // walk to the LAST node
+        trav = trav->next;
+    trav->next = newNode;
+    return head;
+}
+</script>
+    <div class="ans">(e) Keep a tail pointer. Before: O(n). After: O(1).</div>
+    <p>Without a tail pointer, append has to walk the whole list to find the last node, so it is O(n). If we also keep a reference to the <b>last node</b> (a tail or rear pointer, like Q13), append becomes: link <code>tail->next = newNode</code> and move <code>tail</code>. That's constant work, O(1).</p>
+  </div>
+</div>
+
+<div class="q">
+  <div class="qhead"><span class="tag">III-3</span><span class="topic">Same as E-22</span></div>
+  <div class="qtext"><p>Iterative BST <code>search()</code>, <code>mirror()</code> and its running time are identical to <a href="#e22-iiia">E-22 Part III</a>.</p></div>
+</div>
+
+<!-- ============================================================ -->
+<h2 class="exam" id="mit11">MIT 6.006 – Final, Fall 2011</h2>
+<p class="examinfo">Your copy: <code>10.pdf</code> · Demaine &amp; Devadas</p>
+
+<div class="q" id="mit11-1">
+  <div class="qhead"><span class="tag">Problem 1 (d–j)</span><span class="topic">True / False</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Circle (T)rue or (F)alse.<br>
+    (d) Given an array A[1..n] of integers, the running time of Heap Sort is polynomial in the input size n.<br>
+    (e) Any n-node unbalanced tree can be balanced using O(log n) rotations.<br>
+    (f) If we augment an n-node AVL tree to store the size of every rooted subtree, then in O(log n) we can solve a range query: given two keys x and y, how many keys are in the interval [x, y]?<br>
+    (g) AVL trees can be used to implement an optimal comparison-based sorting algorithm.<br>
+    (h) Given a connected graph G = (V, E), if a vertex v ∈ V is visited during level k of a breadth-first search from source vertex s ∈ V, then every path from s to v has length at most k.<br>
+    (i) Depth-first search will take Θ(V²) time on a graph G = (V, E) represented as an adjacency matrix.<br>
+    (j) Given an adjacency-list representation of a directed graph G = (V, E), it takes O(V) time to compute the in-degree of every vertex.
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <table><tr><th></th><th>Answer</th><th>Why</th></tr>
+      <tr><td>(d)</td><td><b>T</b></td><td>Heap sort is O(n log n), and that is below n², so it is polynomial.</td></tr>
+      <tr><td>(e)</td><td><b>F</b></td><td>One rotation changes the height by at most 1. A chain of n nodes has height n−1, and a balanced tree has height about log n, so you need about n − log n = <b>Θ(n)</b> rotations, not O(log n).</td></tr>
+      <tr><td>(f)</td><td><b>T</b></td><td>With subtree sizes you can count "keys &lt; x" in one walk down the tree, which is O(log n) in an AVL tree. Answer = count(≤ y) − count(&lt; x). Rotations update sizes in O(1), so the augmentation is cheap to keep.</td></tr>
+      <tr><td>(g)</td><td><b>T</b></td><td>Insert all n keys (n · O(log n)), then do an inorder traversal (O(n)), and the output is sorted. O(n log n) matches the lower bound for comparison sorting, so it is optimal.</td></tr>
+      <tr><td>(h)</td><td><b>F</b></td><td>Level k means the <b>shortest</b> path has length k. Longer paths can still exist. Example: edge s–v (level 1) plus the path s–a–b–v of length 3.</td></tr>
+      <tr><td>(i)</td><td><b>T</b></td><td>To find a vertex's neighbours in a matrix you scan its whole row (V cells). DFS does that for all V vertices, so the total is Θ(V²).</td></tr>
+      <tr><td>(j)</td><td><b>F</b></td><td>In-degree means edges <i>coming into</i> v. Adjacency lists only store outgoing edges, so you must scan every list: Θ(V + E). E can be up to V², which is much more than V.</td></tr></table>
+  </div>
+</div>
+
+<div class="q" id="mit11-2">
+  <div class="qhead"><span class="tag">Problem 2 (a, b, c)</span><span class="topic">Choose the best sort</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Circle the number next to the sorting algorithm covered in 6.006 that would be the best (i.e., most efficient) for each scenario in order to reduce the expected running time. Choices each time: 1. Insertion Sort · 2. Merge Sort · 3. Radix Sort · 4. Heap Sort · 5. Counting Sort<br>
+    (a) You are running a library catalog. You know that the books in your collection are almost in sorted ascending order by title, with the exception of one book which is in the wrong place. You want the catalog to be completely sorted in ascending order.<br>
+    (b) You are working on an embedded device (an ATM) that only has 4KB (4,096 bytes) of free memory, and you wish to sort the 2,000,000 transactions withdrawal history by the amount of money withdrawn (discarding the original order of transactions).<br>
+    (c) To determine which of your Facebook friends were early adopters, you decide to sort them by their Facebook account ids, which are 64-bit integers. (Recall that you are super popular, so you have very many Facebook friends.)
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">(a) 1 – Insertion sort</div>
+    <p>Insertion sort costs O(n + number of out-of-place pairs). With only one book out of place that is about <b>O(n)</b>, which beats any O(n log n) sort.</p>
+    <div class="ans">(b) 4 – Heap sort</div>
+    <p>2,000,000 items with only 4 KB of extra memory, so the sort must be <b>in-place</b>. Heap sort uses O(1) extra space and is O(n log n). Merge sort needs O(n) extra space, insertion sort is O(n²) (far too slow for 2 million), and counting/radix sort need extra arrays.</p>
+    <div class="ans">(c) 3 – Radix sort</div>
+    <p>The keys are 64-bit integers and there are many of them. Counting sort would need an array of 2⁶⁴ counters, which is impossible. Radix sort sorts digit by digit (for example 8 passes of 8 bits) in O(n) per pass, so it beats O(n log n). <span class="ref">Radix sort isn't in your slides; parts (a) and (b) are the ones to know.</span></p>
+  </div>
+</div>
+
+<div class="q" id="mit11-4">
+  <div class="qhead"><span class="tag">Problem 4 (a, b, c)</span><span class="topic">Hashing probability</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Suppose you combine open addressing with a limited form of chaining. You build an array with m slots that can store two keys in each slot. Suppose that you have already inserted n keys using the following algorithm:<br>
+    1. Hash (key, probe number) to one of the m slots.<br>
+    2. If the slot has less than two keys, insert it there.<br>
+    3. Otherwise, increment the probe number and go to step 1.<br>
+    Given the resulting table of n keys, we want to insert another key. We wish to compute the probability that the first probe will successfully insert this key, i.e., the probability that the first probe hits a slot that is either completely empty (no keys stored in it) or half-empty (one key stored in it). You can make the uniform hashing assumption for all the parts of this question.<br>
+    (a) Assume that there are exactly k slots in the table that are completely full. What is the probability s(k) that the first probe is successful, given that there are exactly k full slots?<br>
+    (b) Assume that p(k) is the probability that there are exactly k slots in the table that are completely full, given that there are already n keys in the table. What is the probability that the first probe is successful in terms of p(k)?<br>
+    (c) Give a formula for p(0) in terms of m and n.
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">(a) s(k) = (m − k) / m</div>
+    <p>Under uniform hashing, each of the m slots is equally likely. m − k slots are not full, and landing on any of them succeeds. Check: k = 0 gives 1 (always succeeds); k = m gives 0 (never succeeds).</p>
+    <div class="ans">(b) Σ p(k) · (m − k)/m, summing over k = 0 … min(m, ⌊n/2⌋)</div>
+    <p>We don't know k, so we weight each possible k by its probability (the law of total probability). k can't exceed ⌊n/2⌋, because each full slot uses 2 keys.</p>
+    <div class="ans">(c) p(0) = m! / ((m − n)! · mⁿ) = (m/m)·((m−1)/m)···((m−n+1)/m), and 0 if n &gt; m</div>
+    <p><b>Key idea:</b> if no slot is full at the end, no slot was ever full, so every key went in on its <b>first probe</b>. So we need n independent uniform picks that land on <b>n different slots</b> (a second key in a slot would fill it). That is the birthday problem. Check with m = 4, n = 2: p(0) = 4·3/16 = 3/4.</p>
+  </div>
+</div>
+
+<div class="q" id="mit11-6">
+  <div class="qhead"><span class="tag">Problem 6 (a, b)</span><span class="topic">BFS: components &amp; bipartite</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    You are planning the seating arrangement for a wedding given a list of guests, V.<br>
+    (a) Suppose you are also given a lookup table T where T[u] for u ∈ V is a list of guests that u knows. If u knows v, then v knows u. You are required to arrange the seating such that any guest at a table knows every other guest sitting at the same table either directly or through some other guests sitting at the same table. For example, if x knows y, and y knows z, then x, y, z can sit at the same table. Describe an efficient algorithm that, given V and T, returns the minimum number of tables needed to achieve this requirement. Analyze the running time of your algorithm.<br>
+    (b) Now suppose that there are only two tables, and you are given a different lookup table S where S[u] for u ∈ V is a list of guests who are on bad terms with u. If v is on bad terms with u, then u is on bad terms with v. Your goal is to arrange the seating such that no pair of guests sitting at the same table are on bad terms with each other. Figure 1 shows two graphs in which each guest is a vertex and an edge between two vertices means these two guests are on bad terms. Figure 1(a) is an example where we can achieve the goal by having A, C sitting at one table and B, E, D sitting at another table. Figure 1(b) is an example where we cannot achieve the goal. Describe an efficient algorithm that, given V and S, returns TRUE if you can achieve the goal or FALSE otherwise. Analyze the running time of your algorithm.
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">(a) Minimum tables = number of connected components. Use BFS/DFS: O(V + E)</div>
+    <p>Make a graph: guests are vertices, "knows" is an undirected edge (T is already an adjacency list). Everyone in one <b>connected component</b> can share a table, and people in different components can't. So the answer is the number of components. Loop over all guests; whenever you find an unvisited one, add 1 and BFS from it to mark its whole component.</p>
+<script type="text/x-cpp" data-title="C++ – count components">
+int countTables(int V, vector<int> knows[])
+{
+    vector<bool> visited(V, false);
+    int tables = 0;
+    for (int s = 0; s < V; s++)
+    {
+        if (visited[s]) continue;
+        tables++;                           // new component = new table
+        queue<int> q;
+        q.push(s);
+        visited[s] = true;
+        while (!q.empty())
+        {
+            int u = q.front(); q.pop();
+            for (int v : knows[u])
+                if (!visited[v]) { visited[v] = true; q.push(v); }
+        }
+    }
+    return tables;
+}
+</script>
+    <div class="ans">(b) Check whether the "bad terms" graph is bipartite with a BFS 2-colouring: O(V + E)</div>
+    <p>Give the start guest table 0. In BFS, every neighbour (enemy) of a table-0 guest goes to table 1, and the other way round. If you ever find two enemies at the <b>same</b> table, return FALSE. Repeat from every unvisited guest, because the graph may have several components. A graph splits this way exactly when it has <b>no odd-length cycle</b>, which is why Figure 1(b) fails.</p>
+<script type="text/x-cpp" data-title="C++ – two tables (bipartite check)">
+bool canSplitIntoTwoTables(int V, vector<int> badTerms[])
+{
+    vector<int> table(V, -1);               // -1 = not seated yet
+    for (int s = 0; s < V; s++)
+    {
+        if (table[s] != -1) continue;
+        table[s] = 0;
+        queue<int> q;
+        q.push(s);
+        while (!q.empty())
+        {
+            int u = q.front(); q.pop();
+            for (int v : badTerms[u])
+            {
+                if (table[v] == -1)
+                {
+                    table[v] = 1 - table[u];        // enemy -> other table
+                    q.push(v);
+                }
+                else if (table[v] == table[u])
+                    return false;                   // enemies at the same table
+            }
+        }
+    }
+    return true;
+}
+</script>
+    <p>Each vertex is enqueued once and each edge is checked twice, so both parts are O(V + E).</p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2 class="exam" id="mit08">MIT 6.006 – Final, Fall 2008</h2>
+<p class="examinfo">Your copy: <code>12.pdf</code> · Rivest &amp; Toledo. The exam asks you to circle T/F <b>and explain</b>.</p>
+
+<div class="q" id="mit08-tf">
+  <div class="qhead"><span class="tag">Problems 1 &amp; 2</span><span class="topic">True / False with explanation</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    For each statement, circle T or F and explain your choice.<br>
+    1(a) If the load factor of a hash table is less than 1, then there are no collisions.<br>
+    1(f) A single rotation is sufficient to restore the AVL invariant after an insertion into an AVL tree.<br>
+    2(b) There exists a comparison-based algorithm to construct a BST from an unordered list of n elements in O(n) time.<br>
+    2(c) It is possible for a DFS on a directed graph with a positive number of edges to produce no tree edges.<br>
+    2(d) A max-heap can support both the INCREASE-KEY and DECREASE-KEY operations in Θ(lg n) time.<br>
+    2(f) Running a DFS on an undirected graph G = (V, E) always produces the same number of cross edges, no matter what order the vertex list V is in and no matter what order the adjacency lists for each vertex are in.
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <table><tr><th></th><th>Answer</th><th>Explanation</th></tr>
+      <tr><td>1(a)</td><td><b>F</b></td><td>The load factor is just an average. Two keys can still hash to the same slot even when the table is mostly empty. Example: size 10, keys 3 and 13 with h(x) = x % 10 – load factor 0.2, but they collide.</td></tr>
+      <tr><td>1(f)</td><td><b>F</b></td><td>The LL and RR cases need one rotation, but the <b>LR and RL cases need a double rotation</b>. Example: insert 30, 10, 20. 30 is unbalanced (LR). Rotating right at 30 gives 10 with 30 on its right and 20 under 30, which is still unbalanced. You must rotate left at 10 first, then right at 30, giving 20 as the root.</td></tr>
+      <tr><td>2(b)</td><td><b>F</b></td><td>If you could build a BST in O(n), an inorder traversal (O(n)) would then <b>sort</b> n elements in O(n) using comparisons. But comparison sorting needs Ω(n log n), so this is impossible.</td></tr>
+      <tr><td>2(c)</td><td><b>T</b></td><td>Example: vertices a, b and one edge a→b. If DFS starts at b, b has no outgoing edges, so it finishes alone. Then DFS starts at a: a→b leads to an already-finished vertex, so it is a <b>cross edge</b>, not a tree edge. There are no tree edges at all.</td></tr>
+      <tr><td>2(d)</td><td><b>T</b></td><td>Given the item's index: increase-key → <b>sift up</b> (it may now beat its parent). Decrease-key → <b>sift down</b> (a child may now beat it). Each walks one path of height log n.</td></tr>
+      <tr><td>2(f)</td><td><b>T</b></td><td>In an undirected graph, DFS never produces cross edges. Every non-tree edge goes to an ancestor (a back edge). So the number of cross edges is always 0, whatever the order.</td></tr></table>
+  </div>
+</div>
+
+<div class="q" id="mit08-3">
+  <div class="qhead"><span class="tag">Problem 3 (a, b, c, d)</span><span class="topic">Short answers – BST, hashing, BFS, DAG</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    You should be able to answer each question in no more than a few sentences.<br>
+    (a) Two binary search trees t1 and t2 are equivalent if they contain exactly the same elements. That is, for all x ∈ t1, x ∈ t2, and for all y ∈ t2, y ∈ t1. Devise an efficient algorithm to determine if BSTs t1 and t2 are equivalent. What is the running time of your algorithm, assuming |t1| = |t2| = n?<br>
+    (b) You are given a very long n-letter string, S, containing transcripts of phone calls obtained from a wiretap of a prominent politician. Describe, at a high level, an efficient algorithm for finding the 4-letter substring that appears most frequently within S.<br>
+    (c) A word ladder is a sequence of words such that each word is an English word, and each pair of consecutive words differs by replacing exactly one letter with another. Here is a simple example: TREE, FREE, FRET, FRAT, FEAT, HEAT, HEAP. Assume that you are supplied with a function GET-WORDS(w) that returns, in Θ(1) time, a list of all English words that differ from w by exactly one letter. Describe an efficient algorithm that finds a word ladder, beginning at w1 and ending at w2, of minimum length.<br>
+    (d) What procedure would you use to find a longest path from a given vertex s to a given vertex t in a weighted directed acyclic graph, when negative edge weights are present?
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">(a) Inorder-traverse both trees and compare the two lists: O(n)</div>
+    <p>An inorder traversal of a BST gives its keys in <b>sorted order</b>. Two trees with the same keys give the same sorted list, even if their shapes are different. Traverse t1 into array A and t2 into array B (O(n) each), then compare A[i] with B[i] for every i (O(n)).</p>
+    <div class="ans">(b) Count every 4-letter window in a hash table: O(n) expected</div>
+    <p>Slide a window of length 4 across S. That gives n−3 substrings. For each one, do <code>count[substring]++</code> in a hash table, and keep track of the largest count seen. Each substring has a constant length (4), so hashing it is O(1), and the total is O(n) expected time.</p>
+    <div class="ans">(c) BFS from w1, using GET-WORDS(w) as the neighbour list</div>
+    <p>Treat words as vertices, with an edge between words that differ by one letter. A ladder is a path, and the <b>shortest ladder is the shortest path in an unweighted graph, which BFS finds</b>. Store a parent for each discovered word, stop when w2 is reached, and follow the parents back to print the ladder. The time is O(V + E) over the words actually explored.</p>
+    <div class="ans">(d) Topological sort, then relax edges in that order with "max" instead of "min" (or negate all weights and find the shortest path): O(V + E)</div>
+    <p>Dijkstra can't be used here: it doesn't allow negative weights and it doesn't find longest paths. A DAG has no cycles, so process the vertices in <b>topological order</b>: when a vertex is processed, every path into it is already final. Set dist[s] = 0 and all others to −∞. For each u in order and each edge u→v: <code>dist[v] = max(dist[v], dist[u] + w)</code>.</p>
+  </div>
+</div>
+
+<div class="q" id="mit08-9">
+  <div class="qhead"><span class="tag">Problem 9</span><span class="topic">Dijkstra – modelling</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Star Power! Consider a directed, weighted graph G where all edge weights are positive. You have one Star, which lets you traverse the edge of your choice for free. In other words, you may change the weight of any one edge to zero. Give an efficient algorithm to find a lowest-cost path between two vertices s and t, given that you may set one edge weight to zero. Analyze your algorithm's running time. For full credit, your algorithm should have a running time of O(E + V lg V).
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">Run Dijkstra twice: from s on G, and from t on G with every edge reversed. Then try every edge as the free one.</div>
+    <ol><li><code>ds[v]</code> = shortest distance s → v (Dijkstra from s).</li>
+    <li><code>dt[v]</code> = shortest distance v → t (Dijkstra from t on the <b>reversed</b> graph).</li>
+    <li>If the free edge is (u, v), the best such path costs <code>ds[u] + 0 + dt[v]</code>.</li>
+    <li>Answer = min over all edges (u, v) of <code>ds[u] + dt[v]</code>. (Using the star never hurts, so this is at most <code>ds[t]</code>.)</li></ol>
+    <p><b>Time:</b> two Dijkstras, plus one pass over the E edges. That is O(E + V log V) with a Fibonacci heap, or O((V + E) log V) with the binary heap from your slides.</p>
+    <p><b>Other method:</b> make two copies of the graph, layer 0 (star unused) and layer 1 (star used). Add a weight-0 edge u₀ → v₁ for every edge u→v, then run one Dijkstra from s₀ and take min(t₀, t₁).</p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2 class="exam" id="mit10">MIT 6.006 – Final, Fall 2010</h2>
+<p class="examinfo">Your copy: <code>11.pdf</code>. Almost the whole exam is DP, NP and advanced algorithms; only one part is in your syllabus.</p>
+
+<div class="q" id="mit10-7a">
+  <div class="qhead"><span class="tag">Problem 7 (a)</span><span class="topic">Why Dijkstra can fail</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Arthur Dent has a map of the States represented as a directed graph G = (V, E). There is a directed edge e = (A, B) if there is some means of public transportation connecting the two towns, labeled with a pair (mₑ, tₑ): the cost in dollars and the time in hours. He wants a path minimizing the objective 5M² + 2T², where M is the cost of the trip and T is the duration. He tried modifying Dijkstra's algorithm as follows: if an edge e was labeled (mₑ, tₑ), he assigned it a weight wₑ = 5mₑ² + 2tₑ², and ran Dijkstra's algorithm on the resulting weighted directed graph. Show that Arthur's algorithm may return incorrect results, i.e. return a path that does not minimize the objective 5M² + 2T².
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">Counterexample: the square of a sum is not the sum of squares</div>
+    <p>Two routes from s to t:</p>
+    <table><tr><th>Route</th><th>Edges</th><th>Arthur's weight (sum of 5m²+2t²)</th><th>True objective 5M²+2T²</th></tr>
+      <tr><td>P1</td><td>s→x (m=1, t=0), x→t (m=1, t=0)</td><td>5 + 5 = <b>10</b></td><td>M = 2, T = 0 → 5·4 = <b>20</b></td></tr>
+      <tr><td>P2</td><td>s→t (m=0, t=3)</td><td>2·9 = <b>18</b></td><td>M = 0, T = 3 → 2·9 = <b>18</b></td></tr></table>
+    <p>Dijkstra picks P1 (10 &lt; 18), but the real best is P2 (18 &lt; 20). Dijkstra only works when the cost of a path is the <b>sum of its edge costs</b>. Here the objective squares the totals, so splitting the cost over two edges makes it look cheaper than it really is.</p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2 class="exam" id="ucb">UC Berkeley CS 61B – Final, Spring 2016</h2>
+<p class="examinfo">This PDF includes the official solutions. My answers match them.</p>
+
+<div class="q" id="ucb-1">
+  <div class="qhead"><span class="tag">Q1 (a, b, c)</span><span class="topic">DFS · BFS · Dijkstra (directed)</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Use the directed, weighted graph from the exam figure. These are its edges:
+    <table><tr><th>A→B</th><th>A→C</th><th>B→D</th><th>C→F</th><th>D→A</th><th>D→E</th><th>E→G</th><th>F→G</th><th>G→E</th></tr>
+    <tr><td>3</td><td>2</td><td>1</td><td>8</td><td>2</td><td>1</td><td>3</td><td>2</td><td>1</td></tr></table>
+    a. Give the vertices in the order they'd be visited by depth first search starting from vertex A, assuming that we always visit alphabetically earlier vertices first if there are multiple valid choices.<br>
+    b. Give the vertices in the order they'd be visited by breadth first search starting from vertex D, with the same alphabetical rule.<br>
+    c. Give the vertices in the order they'd be visited by Dijkstra's algorithm starting from vertex A, with the same alphabetical rule. Assume that "visiting a vertex v" means "relaxing all of the edges out of v".
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">(a) DFS from A: A B D E G C F</div>
+    <p>A → B (B comes before C alphabetically) → D. D's edges go to A (visited) and E → E → G. G → E is visited, so back up through E, D and B to A. A → C → F. F → G is visited. Done.</p>
+    <div class="ans">(b) BFS from D: D A E B C G F</div>
+    <p>D enqueues A, E. A enqueues B, C. E enqueues G. B → D is old. C enqueues F.</p>
+    <div class="ans">(c) Dijkstra from A: A C B D E G F</div>
+    <table><tr><th>Visit</th><th>dist</th><th>Relaxes</th></tr>
+      <tr><td>A</td><td>0</td><td>B = 3, C = 2</td></tr>
+      <tr><td>C</td><td>2</td><td>F = 10</td></tr>
+      <tr><td>B</td><td>3</td><td>D = 4</td></tr>
+      <tr><td>D</td><td>4</td><td>E = 5 (A already done)</td></tr>
+      <tr><td>E</td><td>5</td><td>G = 8</td></tr>
+      <tr><td>G</td><td>8</td><td>E is done</td></tr>
+      <tr><td>F</td><td>10</td><td>G via F = 12, not better</td></tr></table>
+    <p>Dijkstra always expands the vertex with the <b>smallest distance so far</b>. That's why C (2) comes before B (3), even though B is first alphabetically.</p>
+  </div>
+</div>
+
+<div class="q" id="ucb-3b">
+  <div class="qhead"><span class="tag">Q3 (b)</span><span class="topic">Topological sort → adjacency list</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Suppose we have a graph G. All of G's topological sorts are listed below. Fill in the adjacency list for G. There may be more than one right answer.
+<pre>1 2 3 4 5 6 7
+1 2 3 4 6 5 7
+1 3 2 4 5 6 7
+1 3 2 4 6 5 7</pre>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">1: 2, 3 · 2: 4 · 3: 4 · 4: 5, 6 · 5: 7 · 6: 7 · 7: (none)</div>
+<pre class="art">      2       5
+    ↗   ↘   ↗   ↘
+  1       4       7
+    ↘   ↗   ↘   ↗
+      3       6</pre>
+    <ul><li>1 is always first, so it must point (directly or not) to everything.</li>
+    <li>2 and 3 swap freely, so there is <b>no edge between them</b>, but both come before 4. The same goes for 5 and 6, which both come before 7.</li>
+    <li>4 is always 4th, so 2 → 4, 3 → 4, 4 → 5 and 4 → 6. 7 is always last.</li></ul>
+    <p>Any graph with the same "must come before" relationships is also accepted (for example adding 1 → 4). This is the minimal one.</p>
+  </div>
+</div>
+
+<div class="q" id="ucb-4b">
+  <div class="qhead"><span class="tag">Q4 (b)</span><span class="topic">Tree &amp; heap facts</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Answer True or False for each statement.<br>
+    1. Inserting a single item into a heap with N items takes Θ(log N) time in all cases.<br>
+    2. The height of a BST with N items is O(N). (Note the Big O.)<br>
+    3. Suppose X is a valid BST containing integers. If we square all values in X, the result is always a BST.<br>
+    4. The parent of the second largest item in a max heap is always the root.<br>
+    5. The parent of the parent of the third largest item in a max heap is always the root.
+    <p class="ref">The other statements (red-black trees, weighted quick union, quadtrees) are skipped – not in your syllabus.</p>
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <table><tr><th></th><th>Answer</th><th>Why</th></tr>
+      <tr><td>1</td><td><b>F</b></td><td>"In all cases" is the trap. If the new item is already in the right place (for example, smaller than its parent in a max-heap), there are no swaps, so the best case is Θ(1).</td></tr>
+      <tr><td>2</td><td><b>T</b></td><td>The worst case is a chain of N nodes, height N−1, so the height is always O(N). (O is only an upper bound.)</td></tr>
+      <tr><td>3</td><td><b>F</b></td><td>Negative numbers break it. With −3 left of 2, squaring gives 9 left of 4, which isn't a BST any more.</td></tr>
+      <tr><td>4</td><td><b>T</b>*</td><td>The second largest must be bigger than everything except the root. If its parent weren't the root, that parent would be bigger than it, which is a contradiction. (*Berkeley accepted either answer because of duplicates.)</td></tr>
+      <tr><td>5</td><td><b>F</b></td><td>The third largest can be a <b>direct child of the root</b> (for example, the root's two children are the 2nd and 3rd largest). Then its grandparent doesn't exist.</td></tr></table>
+  </div>
+</div>
+
+<div class="q" id="ucb-5">
+  <div class="qhead"><span class="tag">Q5</span><span class="topic">Graph algorithm claims – counterexamples</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    For each statement below, circle either TRUE or FALSE. If your answer is FALSE, draw a counterexample graph (5 vertices or less, unique edge weights) and, if applicable, provide a starting vertex.<br>
+    1. The last edge added to the MST by Prim's algorithm is always the highest weight edge in the MST.<br>
+    2. The largest edge in a graph is never part of a shortest paths tree (SPT).<br>
+    3. On a graph of 4 or more nodes, DFS and BFS never visit vertices in the same order when run from the same start vertex.<br>
+    4. Dijkstra's algorithm always finds the shortest path in a directed acyclic graph, even if there are negative edges.<br>
+    5. In any undirected graph, the shortest paths tree from any vertex always has total weight less than or equal to the weight of the MST for that graph.
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">All five are FALSE</div>
+    <p>These counterexamples are my own (Berkeley drew theirs by hand):</p>
+    <ol>
+      <li><b>Prim's last edge.</b> Path A –10– B –1– C, start at A. Prim adds A–B (10), then B–C (1). The last edge is 1, not the largest (10).</li>
+      <li><b>Largest edge in an SPT.</b> Path A –1– B –5– C, start at A. The only way to reach C uses B–C (5), the largest edge, so it must be in the SPT.</li>
+      <li><b>DFS = BFS order.</b> Star: A connected to B, C and D, start at A. DFS visits A B C D, and BFS also visits A B C D.</li>
+      <li><b>Dijkstra with negative edges.</b> A→B 2, A→C 3, C→B −5, start at A. Dijkstra finalizes B = 2 first, but A→C→B = −2 is shorter. Once B is "known", it is never fixed, so the answer is wrong.</li>
+      <li><b>SPT ≤ MST.</b> Triangle A–B 3, A–C 4, B–C 2, start at A. Shortest path to C is direct (4 &lt; 3+2), so the SPT = A–B (3) + A–C (4) = <b>7</b>. MST = B–C (2) + A–B (3) = <b>5</b>. The SPT is heavier. Each path in an SPT is short, but its total weight isn't minimized.</li>
+    </ol>
+  </div>
+</div>
+
+<div class="q" id="ucb-6">
+  <div class="qhead"><span class="tag">Q6</span><span class="topic">Hash table resizing</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    There are other ways to resize a hash table than the way discussed in lecture. For each scheme below, give the amortized best and worst case runtime for a single insertion operation in Θ notation in terms of N, the number of items in the hash table. If the operation could result in an infinite runtime, write "infinity". Assume the hashCode function takes constant time. "Best case" means items spread out nicely by their hashCode; "worst case" means items have the worst possible collisions. Define L to be the average number of items in each bucket. Assume resizing takes linear time.<br>
+    1. Quadruple # of buckets when L &gt; 1.<br>
+    2. Double # of buckets when L &gt; 1/100.<br>
+    3. Increase # of buckets by 10 when L &gt; 1.<br>
+    4. Double # of buckets until no bucket has more than 5 elements in it. (This may result in multiple doublings!)
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <table><tr><th>Scheme</th><th>Best</th><th>Worst</th></tr>
+      <tr><td>1. ×4 when L &gt; 1</td><td>Θ(1)</td><td>Θ(N)</td></tr>
+      <tr><td>2. ×2 when L &gt; 1/100</td><td>Θ(1)</td><td>Θ(N)</td></tr>
+      <tr><td>3. +10 buckets when L &gt; 1</td><td><b>Θ(N)</b></td><td>Θ(N)</td></tr>
+      <tr><td>4. ×2 until no bucket &gt; 5</td><td>Θ(1)</td><td><b>∞</b></td></tr></table>
+    <ul><li><b>1 and 2:</b> growing by a <b>multiple</b> means the expensive O(N) resizes get further and further apart, so the cost spread over all inserts is O(1) each (amortized). Worst case: all keys collide into one bucket, and an insert has to scan that chain, which is Θ(N).</li>
+    <li><b>3:</b> adding only 10 buckets means a resize happens about every 10 inserts, and each resize costs Θ(N). So each insert costs Θ(N) on average, even in the best case. This is why tables grow by a multiple.</li>
+    <li><b>4:</b> if 6 or more keys have the <b>same hash code</b>, no number of buckets will ever separate them, so it keeps doubling forever.</li></ul>
+  </div>
+</div>
+
+<div class="q" id="ucb-7">
+  <div class="qhead"><span class="tag">Q7 (a, b, c)</span><span class="topic">Asymptotics</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Assume that f runs in Θ(N) time (in all cases), g runs in Θ(N²) time (in all cases), and h runs in O(N²) time (in all cases). Assume that each function returns an array of the same length as its input.<br>
+    a. Give the runtime to complete doStuff1 in Θ notation if possible, or O notation otherwise.
+<pre>public static int[] doStuff1(int[] x) {
+    int N = x.length;
+    int[] effedX = f(x);
+    int[] newArray = new int[N];
+    for (int i = 0; i &lt; N; i += 1) {
+        newArray[i] = effedX[i] * 2;
+    }
+    int[] result = g(newArray);
+    return result;
+}</pre>
+    b. Give the runtime of each of these lines in Θ notation if possible, or O notation otherwise:
+<pre>int[] fx   = f(x);
+int[] gfx  = g(f(x));
+int[] hgfx = h(g(f(x)));
+int[] hfx  = h(f(x));
+int[] ddx  = f(f(x));</pre>
+    c. Will f(x) always take fewer seconds to execute than g(x), assuming we run them on the same computer? Briefly explain why or why not.
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <div class="ans">(a) Θ(N²)</div>
+    <p>f is Θ(N), the loop is Θ(N), and g is Θ(N²). Add them: Θ(N) + Θ(N) + Θ(N²) = Θ(N²). The biggest term wins.</p>
+    <table><tr><th>Line</th><th>Answer</th><th>Why</th></tr>
+      <tr><td>f(x)</td><td>Θ(N)</td><td>given</td></tr>
+      <tr><td>g(f(x))</td><td>Θ(N²)</td><td>Θ(N) + Θ(N²). Nested calls run one after the other, so their costs <b>add</b>, they don't multiply.</td></tr>
+      <tr><td>h(g(f(x)))</td><td>Θ(N²)</td><td>O(N²) + Θ(N²) + Θ(N). The Θ(N²) part guarantees it is at least N², and everything is at most N², so the total is Θ(N²).</td></tr>
+      <tr><td>h(f(x))</td><td>O(N²)</td><td>O(N²) + Θ(N). We only have an upper bound for h, so we can't say Θ.</td></tr>
+      <tr><td>f(f(x))</td><td>Θ(N)</td><td>Θ(N) + Θ(N)</td></tr></table>
+    <div class="ans">(c) No</div>
+    <p>Big-O and Θ describe growth for <b>large</b> N and ignore constants. For a small input, g might do 2N² steps while f does 1000N steps, and then g is faster.</p>
+  </div>
+</div>
+
+<div class="q" id="ucb-9">
+  <div class="qhead"><span class="tag">Q9</span><span class="topic">Check that an array is a min-heap</span></div>
+  <div class="qtext"><span class="label">Question</span>
+    Write a JUnit test to check a method <code>public void minheapify(int[] arr)</code> that is supposed to perform bottom-up min-heap heapification. This means ensuring that the array is actually a heap, and also that the array still has all the same items. Assume there will be no duplicates. Hint: index 0 is not left blank, so the left child of k is 2k + 1, and the right child is 2k + 2.
+  </div>
+  <div class="sol"><span class="label">Solution</span>
+    <p>Two checks: (1) every parent ≤ its children, and (2) every item after heapify was also in the original array. Written as C++ functions that return true/false (in JUnit each <code>return false</code> becomes an <code>assertTrue</code>):</p>
+<script type="text/x-cpp" data-title="C++">
+bool isMinHeap(int arr[], int n)
+{
+    for (int i = 0; i < n; i++)
+    {
+        int left = 2 * i + 1, right = 2 * i + 2;
+        if (left < n && arr[i] > arr[left])   return false;  // parent bigger than child
+        if (right < n && arr[i] > arr[right]) return false;
+    }
+    return true;
+}
+
+bool haveSameItems(int original[], int arr[], int n)        // no duplicates assumed
+{
+    for (int i = 0; i < n; i++)
+    {
+        bool found = false;
+        for (int j = 0; j < n; j++)
+            if (arr[i] == original[j]) found = true;
+        if (!found) return false;
+    }
+    return true;
+}
+
+// test: copy the array, call minheapify, then check both
+// int original[N]; copy arr into original; minheapify(arr);
+// assert(isMinHeap(arr, N) && haveSameItems(original, arr, N));
+</script>
+    <p>Tested: {1, 3, 2, 7, 4, 5} → is a heap; {3, 1, 2} → not a heap. A shorter way to check the items: sort copies of both arrays and compare them.</p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2 class="exam" id="princeton">Princeton COS 226 (Fall 2019, Spring 2022, Spring 2023, Fall 2024)</h2>
+<p class="examinfo">Your copies: <code>02.pdf</code> = Fall 2024, <code>03.pdf</code> = Spring 2023, <code>04.pdf</code> = Spring 2022, plus the Fall 2019 file.</p>
+<div class="box note"><b>Not solved here:</b> all four files are <b>answer keys only</b>. They list answers like "0 2 6 8 5 3 4 9 1 7", but the graphs, trees and question text are missing, so the questions can't be written out or explained. Their in-syllabus topics (DFS/BFS order, MST order, Dijkstra, heaps, hashing) are the same kinds of question as the ones above.</div>
+
+<!-- ============================================================ -->
+<h2 class="exam" id="skipped">Questions skipped (not in your syllabus)</h2>
+<table class="skip">
+  <tr><th>Exam</th><th>Skipped</th><th>Topic</th></tr>
+  <tr><td>Harvard E-22</td><td>I-8, II-1(b), Supp. 4</td><td>Huffman tree, 2-3 tree, B-tree</td></tr>
+  <tr><td>Harvard S-111</td><td>I-1, I-3, I-4, I-10, II-1(b, g), II-3 (2-3 part), II-6</td><td>basic Java if/loops, inheritance, Huffman, radix sort, Shellsort, 2-3 tree, backtracking</td></tr>
+  <tr><td>MIT 2011</td><td>1(a–c), 1(k–r), 3, 5, 7, 8, 9, 10</td><td>radix/counting theory, dynamic programming, NP, Newton's method, augmented-tree design, median-only sorting</td></tr>
+  <tr><td>MIT 2008</td><td>1(b–e), 2(a), 2(e), 4, 5, 6, 7, 8</td><td>NP, DP, Givens rotations, Bellman-Ford variants, external sorting</td></tr>
+  <tr><td>MIT 2010</td><td>2–6, 7(b)</td><td>sparse tables, NP reductions, closest pair, Johnson's APSP, DP</td></tr>
+  <tr><td>Berkeley 2016</td><td>1(d), 2, 3(a), 4(a), 4(b) partly, 8, 10–13</td><td>A*, radix sorts, red-black trees, DP, tries, Java equals/hashCode design</td></tr>
+</table>
+<p class="ref">If any of these topics turn out to be on your exam (for example, if your teacher covered 2-3 trees), ask and I'll add them.</p>
+
+</main>
+</div>
+
+<script>
+// Turn <script type="text/x-cpp"> blocks into highlighted <pre><code>
+document.querySelectorAll('script[type="text/x-cpp"]').forEach(function (s) {
+  var lines = s.textContent.replace(/^\n+|\s+$/g, '').split('\n');
+  var indent = Math.min.apply(null, lines.filter(function (l) { return l.trim(); })
+                 .map(function (l) { return l.match(/^ */)[0].length; }));
+  var text = lines.map(function (l) { return l.slice(indent); }).join('\n');
+  var esc = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  esc = esc.replace(/(\/\/[^\n]*)/g, '<span class="cm">$1</span>');
+  var wrap = document.createElement('div');
+  if (s.dataset.title) {
+    var t = document.createElement('div');
+    t.className = 'codetitle';
+    t.textContent = s.dataset.title;
+    wrap.appendChild(t);
+  }
+  var pre = document.createElement('pre');
+  pre.innerHTML = '<code>' + esc + '</code>';
+  wrap.appendChild(pre);
+  s.parentNode.replaceChild(wrap, s);
+});
+</script>
+</body>
+</html>
